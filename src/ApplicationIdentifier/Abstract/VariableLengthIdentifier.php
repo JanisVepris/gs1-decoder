@@ -8,7 +8,6 @@ use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\VariableLengthIdentifi
 
 abstract class VariableLengthIdentifier extends BaseIdentifier implements VariableLengthIdentifierInterface
 {
-    protected string $code;
     protected int $minLength;
     protected int $maxLength;
     protected string $value;

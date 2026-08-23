@@ -20,15 +20,15 @@ composer require janisvepris/gs1-decoder
 ```php
 <?php
 
-use JanisVepris\GS1Decoder\Decoder;
-use Janisvepris\Gs1Decoder\ApplicationIdentifier\Gtin;
+use Janisvepris\Gs1Decoder\Decoder\Decoder;
+use Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier;
 
 $barcode = '0112345678901234[FNC1]2140928049820384[FNC1]';
 $decoder = new Decoder();
 
 $decoded = $decoder->decode($barcode);
-$decoded->hasIdentifier(Gtin::CODE);
-$decoded->getIdentifier(Gtin::CODE)->getValue();
+$decoded->hasIdentifier(Gs1ApplicationIdentifier::Gtin);
+$decoded->getIdentifier(Gs1ApplicationIdentifier::Gtin)->getValue();
 ```
 
 ### Custom application identifier code -> class map
@@ -37,21 +37,22 @@ You can override it with your own.
 ```php
 <?php
 
-use JanisVepris\GS1Decoder\Decoder;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Gtin;
-use Janisvepris\Gs1Decoder\IdentifierMap;
+use Janisvepris\Gs1Decoder\Decoder\Decoder;
+use Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier;
+use Janisvepris\Gs1Decoder\IdentifierMap\IdentifierMap;
 
 $barcode = '0112345678901234';
 
 $decoder = new Decoder(new IdentifierMap([
-    '01' => Gtin::class,
+    Gs1ApplicationIdentifier::Gtin->value => Gtin::class,
 ]));
 
 // or
 
 $decoder = new Decoder();
 $decoder->setIdentifierMap(new IdentifierMap([
-    '01' => Gtin::class,
+    Gs1ApplicationIdentifier::Gtin->value => Gtin::class,
 ]));
 
 $decoded = $decoder->decode($barcode);
@@ -66,28 +67,40 @@ Multiple abstract identifier classes are available for extension:
 
 You can define your own as long as they implement `ApplicationIdentifierInterface`.
 
+Every identifier code is a case of the `Gs1ApplicationIdentifier` enum, so your class declares which code it decodes by
+assigning that case:
+
 ```php
 <?php
 
-use JanisVepris\GS1Decoder\Decoder;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Abstract\SimpleIdentifier;
+use Janisvepris\Gs1Decoder\Decoder\Decoder;
+use Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier;
+use Janisvepris\Gs1Decoder\IdentifierMap\IdentifierMap;
 
 class MyGtinIdentifier extends SimpleIdentifier
 {
-    protected $code = '01';
+    protected Gs1ApplicationIdentifier $code = Gs1ApplicationIdentifier::Gtin;
     protected int $length = 99;
     protected string $englishTitle = 'My awesome title';
 }
 
-// Replace the default identifier class map with your own 
+// Replace the default identifier class map with your own
 $decoder = new Decoder(new IdentifierMap([
-    '01' => MyGtinIdentifier::class,
+    Gs1ApplicationIdentifier::Gtin->value => MyGtinIdentifier::class,
 ]));
 
-// or add your own identifier class to the default map
+// or swap the class out in the default map. `addIdentifierClass()` throws
+// `DuplicateIdentifierCodeException` if the code is already mapped, so remove it first
 $decoder = new Decoder();
 $decoder->getIdentifierMap()
-    ->addIdentifierClass('01', MyGtinIdentifier::class)
+    ->removeIdentifierClass(Gs1ApplicationIdentifier::Gtin)
+    ->addIdentifierClass(Gs1ApplicationIdentifier::Gtin, MyGtinIdentifier::class);
 ```
+
+Because a code is an enum case rather than an arbitrary string, an identifier class can only decode a code the enum
+already lists. Decoding a GS1 code this package does not support yet means adding a case to `Gs1ApplicationIdentifier` —
+a map entry on its own will not be reached.
 
 ---
 

@@ -1,0 +1,48 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Janisvepris\Gs1Decoder\Enum;
+
+enum Gs1ApplicationIdentifier: string
+{
+    case Sscc = '00';
+    case Gtin = '01';
+    case GtinTradeItems = '02';
+    case GtinMadeToOrder = '03';
+    case BatchOrLotNumber = '10';
+
+    case ProductionDate = '11';
+    case DueDate = '12';
+    case PackagingDate = '13';
+    case BestBeforeDate = '15';
+    case SellByDate = '16';
+    case ExpirationDate = '17';
+
+    case InternalProductVariant = '20';
+    case SerialNumber = '21';
+    case ConsumerProductVariant = '22';
+
+    case NetWeightKg = '310';
+    case NetWeightPounds = '320';
+    case GrossWeightKg = '330';
+    case GrossWeightPounds = '340';
+
+    case OrderNumber = '400';
+    case Gsin = '402';
+    case RoutingCode = '403';
+
+    case ShipToGln = '410';
+    case BillToGln = '411';
+    case PurchasedFromGln = '412';
+    case ShipForGln = '413';
+    case PhysicalLocationGln = '414';
+    case InvoicingPartyGln = '415';
+    case ProductionOrServiceGln = '416';
+    case PartyGln = '417';
+
+    case CountryOfOrigin = '422';
+    case CountryOfInitialProcessing = '423';
+    case CountryOfProcessing = '424';
+    case CountryOfDisassembly = '425';
+}

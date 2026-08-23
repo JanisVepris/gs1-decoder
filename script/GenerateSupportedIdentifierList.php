@@ -25,7 +25,7 @@ foreach ($aiClasses as $aiClass) {
     $identifier = new $aiClass();
 
     $rows[] = [
-        'code' => $identifier->getCode(),
+        'code' => $identifier->getCode()->value,
         'title' => $identifier->getEnglishTitle(),
     ];
 }

@@ -7,10 +7,11 @@ namespace Janisvepris\Gs1Decoder\ApplicationIdentifier\Abstract;
 use DateTime;
 use DateTimeInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\ApplicationIdentifierInterface;
+use Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier;
 
 abstract class BaseIdentifier implements ApplicationIdentifierInterface
 {
-    protected string $code;
+    protected Gs1ApplicationIdentifier $code;
     protected string $englishTitle;
     protected string $rawValue;
 
@@ -24,7 +25,7 @@ abstract class BaseIdentifier implements ApplicationIdentifierInterface
         return $this->englishTitle;
     }
 
-    public function getCode(): string
+    public function getCode(): Gs1ApplicationIdentifier
     {
         return $this->code;
     }
@@ -38,7 +39,7 @@ abstract class BaseIdentifier implements ApplicationIdentifierInterface
         }
 
         return [
-            'code' => $this->getCode(),
+            'code' => $this->getCode()->value,
             'value' => $value,
             'rawValue' => $this->getRawValue(),
             'englishTitle' => $this->getEnglishTitle(),

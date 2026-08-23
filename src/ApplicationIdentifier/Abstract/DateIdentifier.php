@@ -31,7 +31,7 @@ abstract class DateIdentifier extends BaseIdentifier implements DateIdentifierIn
         $value = DateTime::createFromFormat('ymd', $value);
 
         if ($value === false) {
-            throw DateIdentifierException::couldNotParseDateIdentifier($this->getCode(), $this->getRawValue());
+            throw DateIdentifierException::couldNotParseDateIdentifier($this->getCode()->value, $this->getRawValue());
         }
 
         if ($endOfMonth) {

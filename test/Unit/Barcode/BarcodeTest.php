@@ -6,6 +6,7 @@ namespace Janisvepris\Gs1Decoder\Test\Unit\Barcode;
 
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\ApplicationIdentifierInterface;
 use Janisvepris\Gs1Decoder\Barcode\Barcode;
+use Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier;
 use PHPUnit\Framework\TestCase;
 
 class BarcodeTest extends TestCase
@@ -24,11 +25,11 @@ class BarcodeTest extends TestCase
         $subject = new Barcode('1234567890128');
 
         $mockIdentifier = static::createMock(ApplicationIdentifierInterface::class);
-        $mockIdentifier->method('getCode')->willReturn('01');
+        $mockIdentifier->method('getCode')->willReturn(Gs1ApplicationIdentifier::Gtin);
 
         $subject->addIdentifier($mockIdentifier);
 
-        static::assertTrue($subject->hasIdentifier('01'));
+        static::assertTrue($subject->hasIdentifier(Gs1ApplicationIdentifier::Gtin));
     }
 
     public function testGetIdentifier(): void
@@ -36,11 +37,11 @@ class BarcodeTest extends TestCase
         $subject = new Barcode('1234567890128');
 
         $mockIdentifier = static::createMock(ApplicationIdentifierInterface::class);
-        $mockIdentifier->method('getCode')->willReturn('01');
+        $mockIdentifier->method('getCode')->willReturn(Gs1ApplicationIdentifier::Gtin);
 
         $subject->addIdentifier($mockIdentifier);
 
-        static::assertSame($mockIdentifier, $subject->getIdentifier('01'));
+        static::assertSame($mockIdentifier, $subject->getIdentifier(Gs1ApplicationIdentifier::Gtin));
     }
 
     public function testHasIdentifier(): void
@@ -48,14 +49,14 @@ class BarcodeTest extends TestCase
         $subject = new Barcode('1234567890128');
 
         $mockIdentifier = static::createMock(ApplicationIdentifierInterface::class);
-        $mockIdentifier->method('getCode')->willReturn('01');
+        $mockIdentifier->method('getCode')->willReturn(Gs1ApplicationIdentifier::Gtin);
 
-        static::assertFalse($subject->hasIdentifier('01'));
+        static::assertFalse($subject->hasIdentifier(Gs1ApplicationIdentifier::Gtin));
 
         $subject->addIdentifier($mockIdentifier);
 
-        static::assertTrue($subject->hasIdentifier('01'));
-        static::assertFalse($subject->hasIdentifier('02'));
+        static::assertTrue($subject->hasIdentifier(Gs1ApplicationIdentifier::Gtin));
+        static::assertFalse($subject->hasIdentifier(Gs1ApplicationIdentifier::GtinTradeItems));
     }
 
     public function testGetAllIdentifiers(): void
@@ -63,11 +64,11 @@ class BarcodeTest extends TestCase
         $barcode = new Barcode('1234567890128');
 
         $mockIdentifier1 = static::createMock(ApplicationIdentifierInterface::class);
-        $mockIdentifier1->method('getCode')->willReturn('01');
+        $mockIdentifier1->method('getCode')->willReturn(Gs1ApplicationIdentifier::Gtin);
         $mockIdentifier2 = static::createMock(ApplicationIdentifierInterface::class);
-        $mockIdentifier2->method('getCode')->willReturn('02');
+        $mockIdentifier2->method('getCode')->willReturn(Gs1ApplicationIdentifier::GtinTradeItems);
         $mockIdentifier3 = static::createMock(ApplicationIdentifierInterface::class);
-        $mockIdentifier3->method('getCode')->willReturn('03');
+        $mockIdentifier3->method('getCode')->willReturn(Gs1ApplicationIdentifier::GtinMadeToOrder);
 
         $barcode
             ->addIdentifier($mockIdentifier1)

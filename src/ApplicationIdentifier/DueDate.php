@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Janisvepris\Gs1Decoder\ApplicationIdentifier;
 
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Abstract\DateIdentifier;
+use Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier;
 
 class DueDate extends DateIdentifier
 {
-    public const CODE = '12';
-    protected string $code = self::CODE;
+    protected Gs1ApplicationIdentifier $code = Gs1ApplicationIdentifier::DueDate;
     protected string $englishTitle = 'Due date';
 }

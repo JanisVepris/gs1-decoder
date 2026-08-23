@@ -6,9 +6,7 @@ namespace Janisvepris\Gs1Decoder\ApplicationIdentifier\Abstract;
 
 abstract class SimpleIdentifier extends BaseIdentifier
 {
-    protected string $code;
     protected int $length;
-    protected string $englishTitle;
     protected string $value;
 
     public function setValue(string $value): self
@@ -28,15 +26,5 @@ abstract class SimpleIdentifier extends BaseIdentifier
     public function getLength(): int
     {
         return $this->length;
-    }
-
-    public function getEnglishTitle(): string
-    {
-        return $this->englishTitle;
-    }
-
-    public function getCode(): string
-    {
-        return $this->code;
     }
 }

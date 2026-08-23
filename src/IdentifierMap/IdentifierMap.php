@@ -5,53 +5,55 @@ declare(strict_types=1);
 namespace Janisvepris\Gs1Decoder\IdentifierMap;
 
 use Janisvepris\Gs1Decoder\ApplicationIdentifier;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\ApplicationIdentifierInterface;
+use Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier;
 use Janisvepris\Gs1Decoder\IdentifierMap\Abstract\AbstractIdentifierMap;
 
 final class IdentifierMap extends AbstractIdentifierMap
 {
-    /** @param null|array<int|string, string> $map */
+    /** @param null|array<value-of<Gs1ApplicationIdentifier>, class-string<ApplicationIdentifierInterface>> $map */
     public function __construct(?array $map = null)
     {
         $this->map = $map ?? [
-            ApplicationIdentifier\Sscc::CODE => ApplicationIdentifier\Sscc::class,
-            ApplicationIdentifier\Gtin::CODE => ApplicationIdentifier\Gtin::class,
-            ApplicationIdentifier\GtinTradeItems::CODE => ApplicationIdentifier\GtinTradeItems::class,
-            ApplicationIdentifier\GtinMadeToOrder::CODE => ApplicationIdentifier\GtinMadeToOrder::class,
-            ApplicationIdentifier\BatchOrLotNumber::CODE => ApplicationIdentifier\BatchOrLotNumber::class,
+            Gs1ApplicationIdentifier::Sscc->value => ApplicationIdentifier\Sscc::class,
+            Gs1ApplicationIdentifier::Gtin->value => ApplicationIdentifier\Gtin::class,
+            Gs1ApplicationIdentifier::GtinTradeItems->value => ApplicationIdentifier\GtinTradeItems::class,
+            Gs1ApplicationIdentifier::GtinMadeToOrder->value => ApplicationIdentifier\GtinMadeToOrder::class,
+            Gs1ApplicationIdentifier::BatchOrLotNumber->value => ApplicationIdentifier\BatchOrLotNumber::class,
 
-            ApplicationIdentifier\ProductionDate::CODE => ApplicationIdentifier\ProductionDate::class,
-            ApplicationIdentifier\DueDate::CODE => ApplicationIdentifier\DueDate::class,
-            ApplicationIdentifier\PackagingDate::CODE => ApplicationIdentifier\PackagingDate::class,
-            ApplicationIdentifier\BestBeforeDate::CODE => ApplicationIdentifier\BestBeforeDate::class,
-            ApplicationIdentifier\SellByDate::CODE => ApplicationIdentifier\SellByDate::class,
-            ApplicationIdentifier\ExpirationDate::CODE => ApplicationIdentifier\ExpirationDate::class,
+            Gs1ApplicationIdentifier::ProductionDate->value => ApplicationIdentifier\ProductionDate::class,
+            Gs1ApplicationIdentifier::DueDate->value => ApplicationIdentifier\DueDate::class,
+            Gs1ApplicationIdentifier::PackagingDate->value => ApplicationIdentifier\PackagingDate::class,
+            Gs1ApplicationIdentifier::BestBeforeDate->value => ApplicationIdentifier\BestBeforeDate::class,
+            Gs1ApplicationIdentifier::SellByDate->value => ApplicationIdentifier\SellByDate::class,
+            Gs1ApplicationIdentifier::ExpirationDate->value => ApplicationIdentifier\ExpirationDate::class,
 
-            ApplicationIdentifier\InternalProductVariant::CODE => ApplicationIdentifier\InternalProductVariant::class,
-            ApplicationIdentifier\SerialNumber::CODE => ApplicationIdentifier\SerialNumber::class,
-            ApplicationIdentifier\ConsumerProductVariant::CODE => ApplicationIdentifier\ConsumerProductVariant::class,
+            Gs1ApplicationIdentifier::InternalProductVariant->value => ApplicationIdentifier\InternalProductVariant::class,
+            Gs1ApplicationIdentifier::SerialNumber->value => ApplicationIdentifier\SerialNumber::class,
+            Gs1ApplicationIdentifier::ConsumerProductVariant->value => ApplicationIdentifier\ConsumerProductVariant::class,
 
-            ApplicationIdentifier\NetWeightKg::CODE => ApplicationIdentifier\NetWeightKg::class,
-            ApplicationIdentifier\NetWeightPounds::CODE => ApplicationIdentifier\NetWeightPounds::class,
-            ApplicationIdentifier\GrossWeightKg::CODE => ApplicationIdentifier\GrossWeightKg::class,
-            ApplicationIdentifier\GrossWeightPounds::CODE => ApplicationIdentifier\GrossWeightPounds::class,
+            Gs1ApplicationIdentifier::NetWeightKg->value => ApplicationIdentifier\NetWeightKg::class,
+            Gs1ApplicationIdentifier::NetWeightPounds->value => ApplicationIdentifier\NetWeightPounds::class,
+            Gs1ApplicationIdentifier::GrossWeightKg->value => ApplicationIdentifier\GrossWeightKg::class,
+            Gs1ApplicationIdentifier::GrossWeightPounds->value => ApplicationIdentifier\GrossWeightPounds::class,
 
-            ApplicationIdentifier\OrderNumber::CODE => ApplicationIdentifier\OrderNumber::class,
-            ApplicationIdentifier\Gsin::CODE => ApplicationIdentifier\Gsin::class,
-            ApplicationIdentifier\RoutingCode::CODE => ApplicationIdentifier\RoutingCode::class,
+            Gs1ApplicationIdentifier::OrderNumber->value => ApplicationIdentifier\OrderNumber::class,
+            Gs1ApplicationIdentifier::Gsin->value => ApplicationIdentifier\Gsin::class,
+            Gs1ApplicationIdentifier::RoutingCode->value => ApplicationIdentifier\RoutingCode::class,
 
-            ApplicationIdentifier\ShipToGln::CODE => ApplicationIdentifier\ShipToGln::class,
-            ApplicationIdentifier\BillToGln::CODE => ApplicationIdentifier\BillToGln::class,
-            ApplicationIdentifier\PurchasedFromGln::CODE => ApplicationIdentifier\PurchasedFromGln::class,
-            ApplicationIdentifier\ShipForGln::CODE => ApplicationIdentifier\ShipForGln::class,
-            ApplicationIdentifier\PhysicalLocationGln::CODE => ApplicationIdentifier\PhysicalLocationGln::class,
-            ApplicationIdentifier\InvoicingPartyGln::CODE => ApplicationIdentifier\InvoicingPartyGln::class,
-            ApplicationIdentifier\ProductionOrServiceGln::CODE => ApplicationIdentifier\ProductionOrServiceGln::class,
-            ApplicationIdentifier\PartyGln::CODE => ApplicationIdentifier\PartyGln::class,
+            Gs1ApplicationIdentifier::ShipToGln->value => ApplicationIdentifier\ShipToGln::class,
+            Gs1ApplicationIdentifier::BillToGln->value => ApplicationIdentifier\BillToGln::class,
+            Gs1ApplicationIdentifier::PurchasedFromGln->value => ApplicationIdentifier\PurchasedFromGln::class,
+            Gs1ApplicationIdentifier::ShipForGln->value => ApplicationIdentifier\ShipForGln::class,
+            Gs1ApplicationIdentifier::PhysicalLocationGln->value => ApplicationIdentifier\PhysicalLocationGln::class,
+            Gs1ApplicationIdentifier::InvoicingPartyGln->value => ApplicationIdentifier\InvoicingPartyGln::class,
+            Gs1ApplicationIdentifier::ProductionOrServiceGln->value => ApplicationIdentifier\ProductionOrServiceGln::class,
+            Gs1ApplicationIdentifier::PartyGln->value => ApplicationIdentifier\PartyGln::class,
 
-            ApplicationIdentifier\CountryOfOrigin::CODE => ApplicationIdentifier\CountryOfOrigin::class,
-            ApplicationIdentifier\CountryOfInitialProcessing::CODE => ApplicationIdentifier\CountryOfInitialProcessing::class,
-            ApplicationIdentifier\CountryOfProcessing::CODE => ApplicationIdentifier\CountryOfProcessing::class,
-            ApplicationIdentifier\CountryOfDisassembly::CODE => ApplicationIdentifier\CountryOfDisassembly::class,
+            Gs1ApplicationIdentifier::CountryOfOrigin->value => ApplicationIdentifier\CountryOfOrigin::class,
+            Gs1ApplicationIdentifier::CountryOfInitialProcessing->value => ApplicationIdentifier\CountryOfInitialProcessing::class,
+            Gs1ApplicationIdentifier::CountryOfProcessing->value => ApplicationIdentifier\CountryOfProcessing::class,
+            Gs1ApplicationIdentifier::CountryOfDisassembly->value => ApplicationIdentifier\CountryOfDisassembly::class,
         ];
     }
 }

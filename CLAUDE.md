@@ -6,7 +6,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 `janisvepris/gs1-decoder` — a zero-dependency PHP library that decodes GS1 barcode strings into typed application identifier (AI) objects. Requires PHP `^8.2`; CI runs on 8.2 and PHPStan is pinned to `phpVersion: 80200`, so avoid syntax newer than 8.2 even if the local CLI is newer.
 
-Namespace is `Janisvepris\Gs1Decoder\` → `src/`, tests are `Janisvepris\Gs1Decoder\Test\` → `test/`. Note the README's usage examples use a wrong namespace casing (`JanisVepris\GS1Decoder\Decoder`) — the real entry point is `Janisvepris\Gs1Decoder\Decoder\Decoder`.
+Namespace is `Janisvepris\Gs1Decoder\` → `src/`, tests are `Janisvepris\Gs1Decoder\Test\` → `test/`. The entry point is `Decoder\Decoder`.
+
+AI codes are not strings anywhere in the public API: `Enum\Gs1ApplicationIdentifier` (`src/Enum/`) is a string-backed enum holding all 33 supported codes, and it is what `getCode()` returns and what `Barcode` and `IdentifierMap` take as parameters. Two consequences worth knowing before writing code against it:
+
+- PHP arrays cannot be keyed by an enum instance, so the internal arrays in `Barcode` and `AbstractIdentifierMap` are keyed by `$case->value` while their methods take the case. `toArray()` also emits `->value`, keeping the serialized `code` a plain string.
+- `Gs1ApplicationIdentifier::Gtin` is fine as a property default, but `Gs1ApplicationIdentifier::Gtin->value` is **fatal on PHP 8.2** inside any constant expression (a `const`, or a property default) — fetching properties in const expressions is 8.3+. `->value` may only appear in method bodies, which is why `IdentifierMap`'s default array lives in the constructor body rather than in a `const`. The local CLI is newer than 8.2, so `composer stan` is the only thing that catches this.
 
 ## Commands
 
@@ -37,7 +42,7 @@ PHPUnit is strict: `failOnRisky`, `failOnWarning`, `beStrictAboutOutputDuringTes
 
 Decoding is a single destructive left-to-right scan over the barcode string. `Decoder::decode()` (`src/Decoder/Decoder.php`) loops:
 
-1. `findNextIdentifier()` shifts characters one at a time (via `Util\Str::shift()`, which mutates the string by reference) and accumulates them into a candidate code, returning a **new instance** of the first class the `IdentifierMap` matches. This means **the shortest matching prefix wins** — a 2-char code in the map shadows every 3-char code starting with it. `310` is only reachable because neither `3` nor `31` is registered.
+1. `findNextIdentifier()` shifts characters one at a time (via `Util\Str::shift()`, which mutates the string by reference) into a string candidate, resolves it with `Gs1ApplicationIdentifier::tryFrom()`, and returns a **new instance** of the first class the `IdentifierMap` matches. This means **the shortest matching prefix wins** — a 2-char code shadows every 3-char code starting with it. `310` is only reachable because neither `3` nor `31` is a case. `tryFrom()` is only a pre-filter: the map still decides, so removing a code from the map still stops it decoding.
 2. For a `DecimalIdentifierInterface`, one extra character is consumed as the decimal position before the value.
 3. `getIdentifierValue()` consumes characters until it hits the delimiter (default `[FNC1]`, settable via `setDelimiter()`) or `getLength()` characters. For variable-length AIs `getLength()` returns `maxLength`, so an undelimited variable-length AI greedily eats up to `maxLength` characters and will swallow subsequent AIs.
 4. Result is a `Barcode` (`src/Barcode/Barcode.php`) — a map keyed by AI code, so a repeated AI code overwrites the earlier one (last wins).
@@ -46,7 +51,7 @@ The decoder deliberately does not validate; it decodes what it can and returns p
 
 ### Identifier shapes
 
-Concrete AIs in `src/ApplicationIdentifier/` are thin declarations — a `public const CODE`, a `$code` mirroring it, a `$englishTitle`, and length properties — extending one of the four abstracts in `Abstract/`:
+Concrete AIs in `src/ApplicationIdentifier/` are thin declarations — a `$code` assigned its `Gs1ApplicationIdentifier` case, a `$englishTitle`, and length properties — extending one of the four abstracts in `Abstract/`. Only `BaseIdentifier` declares `$code`/`$englishTitle` and `getCode()`/`getEnglishTitle()`; do not redeclare them in a subclass, since narrowing a typed property is a fatal error. The four abstracts are:
 
 - `SimpleIdentifier` — `string` value, fixed `$length`
 - `DateIdentifier` — `DateTime` value, fixed length 6, parsed as `ymd`; a `DD` of `00` resolves to the last day of the month, and the time is always pushed to `23:59:59.999999`
@@ -55,9 +60,11 @@ Concrete AIs in `src/ApplicationIdentifier/` are thin declarations — a `public
 
 `Contract/` interfaces are what the decoder branches on, not the abstracts — a custom AI only needs to implement `ApplicationIdentifierInterface` (plus the decimal/variable-length interfaces to get that behavior).
 
+Because `getCode()` returns an enum case, a custom AI class can only carry a code the enum already lists. Overriding a shipped identifier works; decoding a GS1 code the library does not support yet requires adding a case first — a map entry alone is unreachable, as `tryFrom()` returns `null` before the map is consulted.
+
 ### Identifier map
 
-`IdentifierMap\IdentifierMap` hard-codes the default `code => class` array in its constructor; passing an array to the constructor replaces it entirely. `addIdentifierClass()` throws `DuplicateIdentifierCodeException` on an existing code, so overriding a shipped AI means `removeIdentifierClass()` first.
+`IdentifierMap\IdentifierMap` hard-codes the default `code => class` array in its constructor, keyed by `Gs1ApplicationIdentifier::X->value`; passing an array to the constructor replaces it entirely. `addIdentifierClass()` throws `DuplicateIdentifierCodeException` on an existing code, so overriding a shipped AI means `removeIdentifierClass()` first. The enum and this array are two hand-maintained lists — `IdentifierMapTest::testEveryEnumCaseIsInDefaultMap` is the guard against them drifting apart.
 
 ### Docs generation
 
@@ -65,11 +72,12 @@ Concrete AIs in `src/ApplicationIdentifier/` are thin declarations — a `public
 
 ## Adding an application identifier
 
-1. Add the class to `src/ApplicationIdentifier/`, extending the fitting abstract, with `public const CODE`.
-2. Register it in `IdentifierMap`'s default map — a class in the directory is documented but not decoded until it is in the map.
-3. Check the prefix-shadowing rule above against existing codes.
-4. Run `composer generate-ai-list` and commit the regenerated doc.
-5. Cover decoding in `test/Integration/Decoder/DecoderTest.php`; `test/Unit/` mirrors `src/` for per-class behavior.
+1. Add a case to `Gs1ApplicationIdentifier`, named after the class and keeping the file's grouping and ascending code order.
+2. Add the class to `src/ApplicationIdentifier/`, extending the fitting abstract, assigning that case to `$code`.
+3. Register it in `IdentifierMap`'s default map — nothing decodes until the code is both a case and in the map.
+4. Check the prefix-shadowing rule above against existing codes.
+5. Run `composer generate-ai-list` and commit the regenerated doc.
+6. Cover decoding in `test/Integration/Decoder/DecoderTest.php`; `test/Unit/` mirrors `src/` for per-class behavior.
 
 ## Style
 

@@ -8,6 +8,7 @@ use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\ApplicationIdentifierI
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DecimalIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\VariableLengthIdentifierInterface;
 use Janisvepris\Gs1Decoder\Barcode\Barcode;
+use Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier;
 use Janisvepris\Gs1Decoder\Exception\Decoder\NotEnoughCharactersException;
 use Janisvepris\Gs1Decoder\Exception\Gs1DecoderException;
 use Janisvepris\Gs1Decoder\IdentifierMap\Contract\IdentifierMapInterface;
@@ -90,12 +91,14 @@ class Decoder
 
     private function findNextIdentifier(string &$barcode): ?ApplicationIdentifierInterface
     {
-        $identifierCode = null;
+        $candidate = '';
 
         while (strlen($barcode) > 0) {
-            $identifierCode .= Str::shift($barcode);
+            $candidate .= Str::shift($barcode);
 
-            if ($this->identifierMap->hasIdentifierClass($identifierCode)) {
+            $identifierCode = Gs1ApplicationIdentifier::tryFrom($candidate);
+
+            if ($identifierCode !== null && $this->identifierMap->hasIdentifierClass($identifierCode)) {
                 $identifierClass = $this->identifierMap->getIdentifierClass($identifierCode);
 
                 return new $identifierClass();
@@ -111,11 +114,11 @@ class Decoder
 
         if ($identifier instanceof VariableLengthIdentifierInterface
             && strlen($barcode) < $identifier->getMinLength()) {
-            throw NotEnoughCharactersException::notEnoughCharacters($identifier->getCode());
+            throw NotEnoughCharactersException::notEnoughCharacters($identifier->getCode()->value);
         }
         if (!$identifier instanceof VariableLengthIdentifierInterface
             && strlen($barcode) < $identifier->getLength()) {
-            throw NotEnoughCharactersException::notEnoughCharacters($identifier->getCode());
+            throw NotEnoughCharactersException::notEnoughCharacters($identifier->getCode()->value);
         }
 
         while (strlen($barcode) > 0) {
