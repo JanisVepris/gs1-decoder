@@ -35,3 +35,4 @@
 | 423 | Country of initial processing |
 | 424 | Country of processing |
 | 425 | Country of disassembly |
+| 426 | Country covering full process chain |

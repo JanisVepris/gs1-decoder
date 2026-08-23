@@ -214,4 +214,24 @@ class DecoderTest extends TestCase
         static::assertTrue($result->hasIdentifier(Gs1ApplicationIdentifier::NetWeightKg));
         static::assertFalse($result->hasIdentifier(Gs1ApplicationIdentifier::BestBeforeDate));
     }
+
+    public function testCountryCoveringFullProcessChainIdentifier(): void
+    {
+        $subject = new Decoder();
+
+        $input = Gs1ApplicationIdentifier::CountryCoveringFullProcessChain->value.'528'
+            .Gs1ApplicationIdentifier::Gtin->value.'98410843114508';
+
+        $result = $subject->decode($input);
+
+        static::assertSame($input, $result->getRawValue());
+        static::assertSame(2, $result->getIdentifierCount());
+
+        static::assertTrue($result->hasIdentifier(Gs1ApplicationIdentifier::CountryCoveringFullProcessChain));
+        $identifier = $result->getIdentifier(Gs1ApplicationIdentifier::CountryCoveringFullProcessChain);
+        static::assertNotNull($identifier);
+        static::assertSame('528', $identifier->getValue());
+
+        static::assertTrue($result->hasIdentifier(Gs1ApplicationIdentifier::Gtin));
+    }
 }

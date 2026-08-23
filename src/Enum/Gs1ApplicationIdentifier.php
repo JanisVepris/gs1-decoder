@@ -45,4 +45,5 @@ enum Gs1ApplicationIdentifier: string
     case CountryOfInitialProcessing = '423';
     case CountryOfProcessing = '424';
     case CountryOfDisassembly = '425';
+    case CountryCoveringFullProcessChain = '426';
 }

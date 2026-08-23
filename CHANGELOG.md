@@ -13,8 +13,10 @@ Application identifier codes are no longer plain strings. Every code is now a ca
 
 ### Added
 
-- `Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier` — a string-backed enum holding all 33 supported
+- `Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier` — a string-backed enum holding all supported
   application identifier codes.
+- Support for AI `426`, country covering full process chain, as `CountryCoveringFullProcessChain`
+  (fixed length 3).
 
 ### Changed
 
