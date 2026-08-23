@@ -1,0 +1,55 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+Releases before `2.0.0` predate this file; see the [git tags](https://github.com/JanisVepris/gs1-decoder/tags).
+
+## [2.0.0] - 2026-08-23
+
+Application identifier codes are no longer plain strings. Every code is now a case of the
+`Gs1ApplicationIdentifier` enum, which is what the decoder, the barcode and the identifier map speak.
+
+### Added
+
+- `Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier` — a string-backed enum holding all 33 supported
+  application identifier codes.
+
+### Changed
+
+- **Breaking:** `ApplicationIdentifierInterface::getCode()` returns `Gs1ApplicationIdentifier` instead of `string`.
+- **Breaking:** `Barcode::getIdentifier()` and `Barcode::hasIdentifier()` take a `Gs1ApplicationIdentifier`.
+- **Breaking:** every `IdentifierMapInterface` method takes a `Gs1ApplicationIdentifier`. A map passed to
+  `IdentifierMap::__construct()` is still keyed by the code string, now written as
+  `Gs1ApplicationIdentifier::Gtin->value`.
+- **Breaking:** identifier classes declare their code as `protected Gs1ApplicationIdentifier $code`.
+- **Breaking:** a custom identifier class can only carry a code the enum lists. The decoder resolves each
+  candidate with `Gs1ApplicationIdentifier::tryFrom()` before consulting the map, so decoding an unlisted
+  code now requires adding a case to the enum.
+
+`Barcode::toArray()` still emits codes as strings, so serialized output and `docs/SupportedIdentifiers.md`
+are unaffected.
+
+```php
+// before
+$decoded->getIdentifier(Gtin::CODE)->getValue();
+
+// after
+$decoded->getIdentifier(Gs1ApplicationIdentifier::Gtin)->getValue();
+```
+
+### Removed
+
+- **Breaking:** the `CODE` constant on all 33 identifier classes. Use the matching enum case:
+  `Gtin::CODE` becomes `Gs1ApplicationIdentifier::Gtin`, or `Gs1ApplicationIdentifier::Gtin->value` where
+  the raw string is needed.
+- Redundant `$code`/`$englishTitle` properties and `getCode()`/`getEnglishTitle()` methods on
+  `SimpleIdentifier` and `VariableLengthIdentifier`; all four are inherited from `BaseIdentifier`.
+
+### Fixed
+
+- README examples referenced a wrong namespace (`JanisVepris\GS1Decoder\Decoder`) and showed an
+  `addIdentifierClass()` call against the default map that would throw `DuplicateIdentifierCodeException`.
+
+[2.0.0]: https://github.com/JanisVepris/gs1-decoder/compare/1.1.3...2.0.0
