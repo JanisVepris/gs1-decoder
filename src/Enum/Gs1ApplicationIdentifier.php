@@ -116,4 +116,5 @@ enum Gs1ApplicationIdentifier: string
     case CountryOfDisassembly = '425';
     case CountryCoveringFullProcessChain = '426';
     case CountrySubdivisionOfOrigin = '427';
+    case ShipToCompanyName = '4300';
 }
