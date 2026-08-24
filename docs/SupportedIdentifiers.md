@@ -84,6 +84,7 @@
 | 390 | Applicable amount payable or coupon value, local currency |
 | 392 | Applicable amount payable, single monetary area |
 | 394 | Percentage discount of a coupon |
+| 395 | Amount payable per unit of measure, single monetary area |
 | 400 | Order number |
 | 402 | Global Shipment Identification Number (GSIN) |
 | 403 | Routing code (Route) |

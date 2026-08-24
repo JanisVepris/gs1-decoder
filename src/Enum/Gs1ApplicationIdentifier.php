@@ -91,6 +91,7 @@ enum Gs1ApplicationIdentifier: string
     case AmountPayableLocalCurrency = '390';
     case AmountPayableSingleMonetaryArea = '392';
     case CouponPercentageDiscount = '394';
+    case AmountPayablePerUnitOfMeasure = '395';
 
     case OrderNumber = '400';
     case Gsin = '402';
