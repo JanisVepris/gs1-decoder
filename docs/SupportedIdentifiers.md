@@ -195,3 +195,4 @@
 | 7258 | Baby birth sequence indicator |
 | 7259 | Baby of family name |
 | 8001 | Roll products (width, length, core diameter, direction, splices) |
+| 8002 | Cellular mobile telephone identifier |

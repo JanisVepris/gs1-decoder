@@ -205,4 +205,5 @@ enum Gs1ApplicationIdentifier: string
     case BabyBirthSequenceIndicator = '7258';
     case BabyOfFamilyName = '7259';
     case RollProducts = '8001';
+    case CellularMobileTelephoneIdentifier = '8002';
 }
