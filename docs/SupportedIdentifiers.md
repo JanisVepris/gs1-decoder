@@ -115,3 +115,4 @@
 | 4306 | Ship to / Deliver to region |
 | 4307 | Ship to / Deliver to country code |
 | 4308 | Ship to / Deliver to telephone number |
+| 4309 | Ship to / Deliver to GEO location |

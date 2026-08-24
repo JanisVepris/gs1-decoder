@@ -134,6 +134,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::ShipToRegion->value => ApplicationIdentifier\ShipToRegion::class,
             Gs1ApplicationIdentifier::ShipToCountryCode->value => ApplicationIdentifier\ShipToCountryCode::class,
             Gs1ApplicationIdentifier::ShipToTelephoneNumber->value => ApplicationIdentifier\ShipToTelephoneNumber::class,
+            Gs1ApplicationIdentifier::ShipToGeoLocation->value => ApplicationIdentifier\ShipToGeoLocation::class,
         ];
     }
 }
