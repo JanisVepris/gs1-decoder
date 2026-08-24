@@ -11,10 +11,19 @@ use Janisvepris\Gs1Decoder\IdentifierMap\Abstract\AbstractIdentifierMap;
 
 final class IdentifierMap extends AbstractIdentifierMap
 {
+    /**
+     * The default map is identical for every instance but costs real time to build, so it is assembled once
+     * and then copied on assignment. PHP arrays are copied on write, so an instance mutating its own map
+     * separates it from this cache rather than corrupting it for later instances.
+     *
+     * @var null|array<value-of<Gs1ApplicationIdentifier>, class-string<ApplicationIdentifierInterface>>
+     */
+    private static ?array $defaultMap = null;
+
     /** @param null|array<value-of<Gs1ApplicationIdentifier>, class-string<ApplicationIdentifierInterface>> $map */
     public function __construct(?array $map = null)
     {
-        $this->map = $map ?? [
+        $this->map = $map ?? self::$defaultMap ??= [
             Gs1ApplicationIdentifier::Sscc->value => ApplicationIdentifier\Sscc::class,
             Gs1ApplicationIdentifier::Gtin->value => ApplicationIdentifier\Gtin::class,
             Gs1ApplicationIdentifier::GtinTradeItems->value => ApplicationIdentifier\GtinTradeItems::class,
