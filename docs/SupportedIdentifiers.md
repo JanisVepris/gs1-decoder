@@ -211,6 +211,7 @@
 | 8018 | Global Service Relation Number (GSRN) - recipient |
 | 8019 | Service Relation Instance Number (SRIN) |
 | 8020 | Payment slip reference number |
+| 8026 | Identification of pieces of a trade item contained in a logistic unit (ITIP) |
 | 8030 | Digital Signature (DigSig) |
 | 8110 | Coupon code identification for use in North America |
 | 8111 | Loyalty points of a coupon |

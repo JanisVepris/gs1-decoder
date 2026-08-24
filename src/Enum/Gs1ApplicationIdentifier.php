@@ -221,6 +221,7 @@ enum Gs1ApplicationIdentifier: string
     case GsrnRecipient = '8018';
     case ServiceRelationInstanceNumber = '8019';
     case PaymentSlipReferenceNumber = '8020';
+    case ItipOfPiecesInLogisticUnit = '8026';
     case DigitalSignature = '8030';
     case CouponCodeNorthAmerica = '8110';
     case CouponLoyaltyPoints = '8111';

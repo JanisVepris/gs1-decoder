@@ -253,6 +253,7 @@ class IdentifierShapeTest extends TestCase
             '8018' => ['simple', 18, null],
             '8019' => ['variable', 1, 10],
             '8020' => ['variable', 1, 25],
+            '8026' => ['itip', 18, null],
             '8030' => ['variable', 1, 90],
             '8110' => ['variable', 1, 70],
             '8111' => ['simple', 4, null],
