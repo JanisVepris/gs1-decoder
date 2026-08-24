@@ -99,6 +99,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::CountOfTradeItems->value => ApplicationIdentifier\CountOfTradeItems::class,
             Gs1ApplicationIdentifier::AmountPayableLocalCurrency->value => ApplicationIdentifier\AmountPayableLocalCurrency::class,
             Gs1ApplicationIdentifier::AmountPayableSingleMonetaryArea->value => ApplicationIdentifier\AmountPayableSingleMonetaryArea::class,
+            Gs1ApplicationIdentifier::CouponPercentageDiscount->value => ApplicationIdentifier\CouponPercentageDiscount::class,
 
             Gs1ApplicationIdentifier::OrderNumber->value => ApplicationIdentifier\OrderNumber::class,
             Gs1ApplicationIdentifier::Gsin->value => ApplicationIdentifier\Gsin::class,
