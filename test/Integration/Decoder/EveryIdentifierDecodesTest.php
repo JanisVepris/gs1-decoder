@@ -14,6 +14,7 @@ use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DateIdentifierInterfac
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DateRangeIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DateTimeIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DecimalIdentifierInterface;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\ItipIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\LongDateIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\OptionalTimeDateIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\TemperatureIdentifierInterface;
@@ -124,6 +125,10 @@ class EveryIdentifierDecodesTest extends TestCase
 
         if ($identifier instanceof TemperatureIdentifierInterface) {
             return ['000123[FNC1]', 12.3];
+        }
+
+        if ($identifier instanceof ItipIdentifierInterface) {
+            return ['984108431145080203', '984108431145080203'];
         }
 
         if ($identifier instanceof AssetTypePrefixedIdentifier) {
