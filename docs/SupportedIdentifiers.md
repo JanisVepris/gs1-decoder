@@ -123,3 +123,4 @@
 | 4314 | Return to suburb |
 | 4315 | Return to locality |
 | 4316 | Return to region |
+| 4317 | Return to country code |
