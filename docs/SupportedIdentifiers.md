@@ -18,6 +18,7 @@
 | 22 | Consumer product variant |
 | 310 | Net weight, KG |
 | 311 | Length or first dimension, metres |
+| 312 | Width, diameter, or second dimension, metres |
 | 320 | Net weight, Pounds |
 | 330 | Logistics weight, kilograms |
 | 331 | Logistics length or first dimension, metres |
