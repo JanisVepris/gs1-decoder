@@ -189,6 +189,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::NhrnUnitedStatesNdc->value => ApplicationIdentifier\NhrnUnitedStatesNdc::class,
             Gs1ApplicationIdentifier::NhrnItalyAic->value => ApplicationIdentifier\NhrnItalyAic::class,
             Gs1ApplicationIdentifier::CertificationReference0->value => ApplicationIdentifier\CertificationReference0::class,
+            Gs1ApplicationIdentifier::CertificationReference1->value => ApplicationIdentifier\CertificationReference1::class,
             Gs1ApplicationIdentifier::ProtocolId->value => ApplicationIdentifier\ProtocolId::class,
             Gs1ApplicationIdentifier::AidcMediaType->value => ApplicationIdentifier\AidcMediaType::class,
             Gs1ApplicationIdentifier::VersionControlNumber->value => ApplicationIdentifier\VersionControlNumber::class,
