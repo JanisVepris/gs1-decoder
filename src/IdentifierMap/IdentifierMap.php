@@ -170,6 +170,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::FunctionalStatus->value => ApplicationIdentifier\FunctionalStatus::class,
             Gs1ApplicationIdentifier::RevisionStatus->value => ApplicationIdentifier\RevisionStatus::class,
             Gs1ApplicationIdentifier::GiaiOfAssembly->value => ApplicationIdentifier\GiaiOfAssembly::class,
+            Gs1ApplicationIdentifier::ProcessorApprovalNumber0->value => ApplicationIdentifier\ProcessorApprovalNumber0::class,
         ];
     }
 }

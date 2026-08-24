@@ -151,3 +151,4 @@
 | 7021 | Functional status |
 | 7022 | Revision status |
 | 7023 | Global Individual Asset Identifier (GIAI) of an assembly |
+| 7030 | Approval number of processor with ISO country code (0) |
