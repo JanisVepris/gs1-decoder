@@ -6,7 +6,9 @@ namespace Janisvepris\Gs1Decoder\Test\Integration\Decoder;
 
 use DateTime;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Abstract\DateIdentifier;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\CountryPrefixedIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\CurrencyIdentifierInterface;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\TemperatureIdentifierInterface;
 use Janisvepris\Gs1Decoder\Decoder\Decoder;
 use Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -350,6 +352,102 @@ class DecoderTest extends TestCase
 
         static::assertFalse($result->hasIdentifier(Gs1ApplicationIdentifier::AmountPayableWithIsoCurrency));
         static::assertTrue($result->hasIdentifier(Gs1ApplicationIdentifier::Gtin));
+    }
+
+    #[DataProvider('dpTestTemperatureIdentifier')]
+    public function testTemperatureIdentifier(string $input, float $expected, bool $negative): void
+    {
+        $subject = new Decoder();
+
+        $result = $subject->decode($input);
+
+        $identifier = $result->getIdentifier(Gs1ApplicationIdentifier::MaximumTemperatureCelsius);
+
+        static::assertNotNull($identifier);
+        static::assertInstanceOf(TemperatureIdentifierInterface::class, $identifier);
+        static::assertSame($expected, $identifier->getValue());
+        static::assertSame($negative, $identifier->isNegative());
+    }
+
+    /** @return array<string, array{input: string, expected: float, negative: bool}> */
+    public static function dpTestTemperatureIdentifier(): array
+    {
+        $temp = Gs1ApplicationIdentifier::MaximumTemperatureCelsius->value;
+        $gtin = Gs1ApplicationIdentifier::Gtin->value.'98410843114508';
+
+        return [
+            'Positive, delimited' => [
+                'input' => $temp.'000125[FNC1]'.$gtin,
+                'expected' => 12.5,
+                'negative' => false,
+            ],
+            'Negative, delimited' => [
+                'input' => $temp.'000125-[FNC1]'.$gtin,
+                'expected' => -12.5,
+                'negative' => true,
+            ],
+            'Positive, last in the barcode' => [
+                'input' => $gtin.$temp.'000200',
+                'expected' => 20.0,
+                'negative' => false,
+            ],
+            'Negative, last in the barcode' => [
+                'input' => $gtin.$temp.'000200-',
+                'expected' => -20.0,
+                'negative' => true,
+            ],
+        ];
+    }
+
+    public function testUndelimitedPositiveTemperatureConsumesTheFollowingIdentifier(): void
+    {
+        $subject = new Decoder();
+
+        // 4330-4333 are variable length, so a positive value must be terminated by the delimiter unless
+        // it is last: without one the decoder reads up to the seven character maximum and takes the
+        // first digit of the next identifier with it, leaving the rest of the barcode unparseable
+        $input = Gs1ApplicationIdentifier::MaximumTemperatureCelsius->value.'000125'
+            .Gs1ApplicationIdentifier::Gtin->value.'98410843114508';
+
+        $result = $subject->decode($input);
+
+        static::assertSame(0, $result->getIdentifierCount());
+    }
+
+    public function testCountryPrefixedIdentifier(): void
+    {
+        $subject = new Decoder();
+
+        $input = Gs1ApplicationIdentifier::ShipToPostalCodeWithCountryCode->value.'826NW16XE[FNC1]'
+            .Gs1ApplicationIdentifier::Gtin->value.'98410843114508';
+
+        $result = $subject->decode($input);
+
+        static::assertSame(2, $result->getIdentifierCount());
+
+        $identifier = $result->getIdentifier(Gs1ApplicationIdentifier::ShipToPostalCodeWithCountryCode);
+
+        static::assertNotNull($identifier);
+        static::assertInstanceOf(CountryPrefixedIdentifierInterface::class, $identifier);
+        static::assertSame('826', $identifier->getCountryCode());
+        static::assertSame('NW16XE', $identifier->getValue());
+    }
+
+    public function testDateTimeIdentifierKeepsTheTimeOfDay(): void
+    {
+        $subject = new Decoder();
+
+        $input = Gs1ApplicationIdentifier::NotBeforeDeliveryDateTime->value.'2508271430'
+            .Gs1ApplicationIdentifier::Gtin->value.'98410843114508';
+
+        $result = $subject->decode($input);
+
+        static::assertSame(2, $result->getIdentifierCount());
+
+        $identifier = $result->getIdentifier(Gs1ApplicationIdentifier::NotBeforeDeliveryDateTime);
+
+        static::assertNotNull($identifier);
+        static::assertEquals(new DateTime('2025-08-27 14:30:00'), $identifier->getValue());
     }
 
     #[DataProvider('dpTestMeasureIdentifier')]
