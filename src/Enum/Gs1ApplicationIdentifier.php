@@ -158,6 +158,7 @@ enum Gs1ApplicationIdentifier: string
     case AquaticSpecies = '7008';
     case FishingGearType = '7009';
     case ProductionMethod = '7010';
+    case TestByDate = '7011';
     case RefurbishmentLotId = '7020';
     case FunctionalStatus = '7021';
     case RevisionStatus = '7022';

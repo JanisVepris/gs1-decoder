@@ -167,6 +167,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::AquaticSpecies->value => ApplicationIdentifier\AquaticSpecies::class,
             Gs1ApplicationIdentifier::FishingGearType->value => ApplicationIdentifier\FishingGearType::class,
             Gs1ApplicationIdentifier::ProductionMethod->value => ApplicationIdentifier\ProductionMethod::class,
+            Gs1ApplicationIdentifier::TestByDate->value => ApplicationIdentifier\TestByDate::class,
             Gs1ApplicationIdentifier::RefurbishmentLotId->value => ApplicationIdentifier\RefurbishmentLotId::class,
             Gs1ApplicationIdentifier::FunctionalStatus->value => ApplicationIdentifier\FunctionalStatus::class,
             Gs1ApplicationIdentifier::RevisionStatus->value => ApplicationIdentifier\RevisionStatus::class,

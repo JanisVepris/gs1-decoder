@@ -148,6 +148,7 @@
 | 7008 | Species for fishery purposes |
 | 7009 | Fishing gear type |
 | 7010 | Production method |
+| 7011 | Test by date |
 | 7020 | Refurbishment lot ID |
 | 7021 | Functional status |
 | 7022 | Revision status |
