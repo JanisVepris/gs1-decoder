@@ -225,4 +225,5 @@ enum Gs1ApplicationIdentifier: string
     case PositiveOfferFileCouponCodeNorthAmerica = '8112';
     case ExtendedPackagingUrl = '8200';
     case MutuallyAgreedInformation = '90';
+    case CompanyInternalInformation1 = '91';
 }

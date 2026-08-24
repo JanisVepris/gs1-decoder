@@ -234,6 +234,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::PositiveOfferFileCouponCodeNorthAmerica->value => ApplicationIdentifier\PositiveOfferFileCouponCodeNorthAmerica::class,
             Gs1ApplicationIdentifier::ExtendedPackagingUrl->value => ApplicationIdentifier\ExtendedPackagingUrl::class,
             Gs1ApplicationIdentifier::MutuallyAgreedInformation->value => ApplicationIdentifier\MutuallyAgreedInformation::class,
+            Gs1ApplicationIdentifier::CompanyInternalInformation1->value => ApplicationIdentifier\CompanyInternalInformation1::class,
         ];
     }
 }
