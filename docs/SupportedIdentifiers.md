@@ -17,6 +17,7 @@
 | 21 | Serial number |
 | 22 | Consumer product variant |
 | 30 | Variable count of items |
+| 37 | Count of trade items or trade item pieces contained in a logistic unit |
 | 235 | Third party controlled, serialised extension of GTIN (TPX) |
 | 240 | Additional product identification assigned by the manufacturer |
 | 241 | Customer part number |

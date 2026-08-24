@@ -87,6 +87,7 @@ enum Gs1ApplicationIdentifier: string
     case LogisticsVolumeCubicInches = '367';
     case LogisticsVolumeCubicFeet = '368';
     case LogisticsVolumeCubicYards = '369';
+    case CountOfTradeItems = '37';
 
     case OrderNumber = '400';
     case Gsin = '402';
