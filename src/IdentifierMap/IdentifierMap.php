@@ -34,6 +34,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::ThirdPartyGtinExtension->value => ApplicationIdentifier\ThirdPartyGtinExtension::class,
             Gs1ApplicationIdentifier::AdditionalProductIdentification->value => ApplicationIdentifier\AdditionalProductIdentification::class,
             Gs1ApplicationIdentifier::CustomerPartNumber->value => ApplicationIdentifier\CustomerPartNumber::class,
+            Gs1ApplicationIdentifier::MadeToOrderVariationNumber->value => ApplicationIdentifier\MadeToOrderVariationNumber::class,
 
             Gs1ApplicationIdentifier::NetWeightKg->value => ApplicationIdentifier\NetWeightKg::class,
             Gs1ApplicationIdentifier::LengthMetres->value => ApplicationIdentifier\LengthMetres::class,

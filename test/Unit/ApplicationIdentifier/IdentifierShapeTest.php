@@ -98,6 +98,7 @@ class IdentifierShapeTest extends TestCase
             '235' => ['variable', 1, 28],
             '240' => ['variable', 1, 30],
             '241' => ['variable', 1, 30],
+            '242' => ['variable', 1, 6],
 
             // logistics and references
             '400' => ['variable', 1, 30],
