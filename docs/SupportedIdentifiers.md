@@ -34,6 +34,7 @@
 | 345 | Width, diameter, or second dimension, feet, logistic |
 | 346 | Width, diameter, or second dimension, yards, logistic |
 | 347 | Depth, thickness, height, or third dimension, inches, logistic |
+| 348 | Depth, thickness, height, or third dimension, feet, logistic |
 | 400 | Order number |
 | 402 | Global Shipment Identification Number (GSIN) |
 | 403 | Routing code (Route) |
