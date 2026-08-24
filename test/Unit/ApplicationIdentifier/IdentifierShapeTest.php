@@ -117,6 +117,7 @@ class IdentifierShapeTest extends TestCase
 
             // logistics and references
             '400' => ['variable', 1, 30],
+            '401' => ['variable', 1, 30],
             '402' => ['simple', 17, null],
             '403' => ['variable', 1, 30],
 

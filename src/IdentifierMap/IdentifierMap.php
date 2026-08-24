@@ -105,6 +105,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::AmountPayablePerUnitOfMeasure->value => ApplicationIdentifier\AmountPayablePerUnitOfMeasure::class,
 
             Gs1ApplicationIdentifier::OrderNumber->value => ApplicationIdentifier\OrderNumber::class,
+            Gs1ApplicationIdentifier::Ginc->value => ApplicationIdentifier\Ginc::class,
             Gs1ApplicationIdentifier::Gsin->value => ApplicationIdentifier\Gsin::class,
             Gs1ApplicationIdentifier::RoutingCode->value => ApplicationIdentifier\RoutingCode::class,
 

@@ -88,6 +88,7 @@
 | 394 | Percentage discount of a coupon |
 | 395 | Amount payable per unit of measure, single monetary area |
 | 400 | Order number |
+| 401 | Global Identification Number for Consignment (GINC) |
 | 402 | Global Shipment Identification Number (GSIN) |
 | 403 | Routing code (Route) |
 | 410 | Ship to / Deliver to Global Location Number (GLN) |

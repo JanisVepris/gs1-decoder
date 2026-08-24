@@ -96,6 +96,7 @@ enum Gs1ApplicationIdentifier: string
     case AmountPayablePerUnitOfMeasure = '395';
 
     case OrderNumber = '400';
+    case Ginc = '401';
     case Gsin = '402';
     case RoutingCode = '403';
 
