@@ -237,6 +237,7 @@ class IdentifierShapeTest extends TestCase
             '7259' => ['variable', 1, 40],
             '8001' => ['simple', 14, null],
             '8002' => ['variable', 1, 20],
+            '8003' => ['asset-type-prefixed', 14, 30],
             '8004' => ['variable', 1, 30],
             '8005' => ['simple', 6, null],
             '8007' => ['variable', 1, 34],

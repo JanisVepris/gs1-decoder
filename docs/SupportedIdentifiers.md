@@ -196,6 +196,7 @@
 | 7259 | Baby of family name |
 | 8001 | Roll products (width, length, core diameter, direction, splices) |
 | 8002 | Cellular mobile telephone identifier |
+| 8003 | Global Returnable Asset Identifier (GRAI) |
 | 8004 | Global Individual Asset Identifier (GIAI) |
 | 8005 | Price per unit of measure |
 | 8007 | International Bank Account Number (IBAN) |

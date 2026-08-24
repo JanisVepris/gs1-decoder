@@ -206,6 +206,7 @@ enum Gs1ApplicationIdentifier: string
     case BabyOfFamilyName = '7259';
     case RollProducts = '8001';
     case CellularMobileTelephoneIdentifier = '8002';
+    case Grai = '8003';
     case Giai = '8004';
     case PricePerUnitOfMeasure = '8005';
     case Iban = '8007';
