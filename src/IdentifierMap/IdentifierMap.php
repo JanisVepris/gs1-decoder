@@ -194,6 +194,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::BiologicalSex->value => ApplicationIdentifier\BiologicalSex::class,
             Gs1ApplicationIdentifier::FamilyName->value => ApplicationIdentifier\FamilyName::class,
             Gs1ApplicationIdentifier::GivenName->value => ApplicationIdentifier\GivenName::class,
+            Gs1ApplicationIdentifier::NameSuffix->value => ApplicationIdentifier\NameSuffix::class,
         ];
     }
 }

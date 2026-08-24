@@ -185,4 +185,5 @@ enum Gs1ApplicationIdentifier: string
     case BiologicalSex = '7252';
     case FamilyName = '7253';
     case GivenName = '7254';
+    case NameSuffix = '7255';
 }

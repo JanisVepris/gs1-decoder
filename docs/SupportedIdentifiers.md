@@ -175,3 +175,4 @@
 | 7252 | Biological sex |
 | 7253 | Family name of person |
 | 7254 | Given name of person |
+| 7255 | Name suffix of person |
