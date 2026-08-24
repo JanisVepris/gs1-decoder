@@ -12,6 +12,7 @@ use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\CurrencyIdentifierInte
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DateIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DateTimeIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DecimalIdentifierInterface;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\LongDateIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\TemperatureIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\VariableLengthIdentifierInterface;
 use Janisvepris\Gs1Decoder\Decoder\Decoder;
@@ -134,6 +135,18 @@ class EveryIdentifierDecodesTest extends TestCase
                 self::DECIMAL_POSITION.self::CURRENCY_CODE.'000123[FNC1]',
                 123 / (10 ** self::DECIMAL_POSITION),
             ];
+        }
+
+        if ($identifier instanceof LongDateIdentifierInterface) {
+            $input = $identifier->getLength() === 8 ? '20250827' : '202508271430';
+            $expected = DateTime::createFromFormat(
+                'Y-m-d H:i:s.u',
+                $identifier->getLength() === 8 ? '2025-08-27 00:00:00.000000' : '2025-08-27 14:30:00.000000',
+            );
+
+            static::assertInstanceOf(DateTime::class, $expected);
+
+            return [$input, $expected];
         }
 
         if ($identifier instanceof DateTimeIdentifierInterface) {

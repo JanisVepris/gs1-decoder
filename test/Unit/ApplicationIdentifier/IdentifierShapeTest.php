@@ -11,6 +11,7 @@ use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\CurrencyIdentifierInte
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DateIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DateTimeIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DecimalIdentifierInterface;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\LongDateIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\TemperatureIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\VariableLengthIdentifierInterface;
 use Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier;
@@ -262,6 +263,9 @@ class IdentifierShapeTest extends TestCase
         }
         if ($identifier instanceof DecimalIdentifierInterface) {
             return $identifier instanceof VariableLengthIdentifierInterface ? 'variable-decimal' : 'decimal';
+        }
+        if ($identifier instanceof LongDateIdentifierInterface) {
+            return 'long-date';
         }
         if ($identifier instanceof DateTimeIdentifierInterface) {
             return 'date-time';
