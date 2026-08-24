@@ -10,9 +10,11 @@ use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\CertificationReference
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\CountryPrefixedIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\CurrencyIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DateIdentifierInterface;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DateRangeIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DateTimeIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DecimalIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\LongDateIdentifierInterface;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\OptionalTimeDateIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\TemperatureIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\VariableLengthIdentifierInterface;
 use Janisvepris\Gs1Decoder\Decoder\Decoder;
@@ -135,6 +137,22 @@ class EveryIdentifierDecodesTest extends TestCase
                 self::DECIMAL_POSITION.self::CURRENCY_CODE.'000123[FNC1]',
                 123 / (10 ** self::DECIMAL_POSITION),
             ];
+        }
+
+        if ($identifier instanceof DateRangeIdentifierInterface) {
+            $expected = DateTime::createFromFormat('Y-m-d H:i:s.u', '2025-08-27 00:00:00.000000');
+
+            static::assertInstanceOf(DateTime::class, $expected);
+
+            return ['250827[FNC1]', $expected];
+        }
+
+        if ($identifier instanceof OptionalTimeDateIdentifierInterface) {
+            $expected = DateTime::createFromFormat('Y-m-d H:i:s.u', self::DATE_EXPECTED);
+
+            static::assertInstanceOf(DateTime::class, $expected);
+
+            return [self::DATE_INPUT.'[FNC1]', $expected];
         }
 
         if ($identifier instanceof LongDateIdentifierInterface) {

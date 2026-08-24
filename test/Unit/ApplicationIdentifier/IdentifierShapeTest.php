@@ -9,9 +9,11 @@ use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\CertificationReference
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\CountryPrefixedIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\CurrencyIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DateIdentifierInterface;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DateRangeIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DateTimeIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DecimalIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\LongDateIdentifierInterface;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\OptionalTimeDateIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\TemperatureIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\VariableLengthIdentifierInterface;
 use Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier;
@@ -265,6 +267,12 @@ class IdentifierShapeTest extends TestCase
         }
         if ($identifier instanceof DecimalIdentifierInterface) {
             return $identifier instanceof VariableLengthIdentifierInterface ? 'variable-decimal' : 'decimal';
+        }
+        if ($identifier instanceof DateRangeIdentifierInterface) {
+            return 'date-range';
+        }
+        if ($identifier instanceof OptionalTimeDateIdentifierInterface) {
+            return 'optional-time-date';
         }
         if ($identifier instanceof LongDateIdentifierInterface) {
             return 'long-date';
