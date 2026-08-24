@@ -314,6 +314,11 @@ class DecoderTest extends TestCase
                 'englishTitle' => 'Kilograms per square metre',
                 'expected' => 12.3,
             ],
+            'AI 341' => [
+                'code' => '341',
+                'englishTitle' => 'Length or first dimension, inches, logistic',
+                'expected' => 12.3,
+            ],
         ];
     }
 }
