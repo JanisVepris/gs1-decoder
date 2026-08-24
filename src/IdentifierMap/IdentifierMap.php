@@ -118,6 +118,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::ProductionOrServiceGln->value => ApplicationIdentifier\ProductionOrServiceGln::class,
             Gs1ApplicationIdentifier::PartyGln->value => ApplicationIdentifier\PartyGln::class,
             Gs1ApplicationIdentifier::ShipToPostalCode->value => ApplicationIdentifier\ShipToPostalCode::class,
+            Gs1ApplicationIdentifier::ShipToPostalCodeWithCountryCode->value => ApplicationIdentifier\ShipToPostalCodeWithCountryCode::class,
 
             Gs1ApplicationIdentifier::CountryOfOrigin->value => ApplicationIdentifier\CountryOfOrigin::class,
             Gs1ApplicationIdentifier::CountryOfInitialProcessing->value => ApplicationIdentifier\CountryOfInitialProcessing::class,

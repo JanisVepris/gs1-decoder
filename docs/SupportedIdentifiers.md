@@ -100,6 +100,7 @@
 | 416 | Global Location Number (GLN) of the production or service location |
 | 417 | Party Global Location Number (GLN) |
 | 420 | Ship to / Deliver to postal code within a single postal authority |
+| 421 | Ship to / Deliver to postal code with ISO country code |
 | 422 | Country of origin of a trade item |
 | 423 | Country of initial processing |
 | 424 | Country of processing |

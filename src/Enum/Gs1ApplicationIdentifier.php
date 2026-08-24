@@ -109,6 +109,7 @@ enum Gs1ApplicationIdentifier: string
     case ProductionOrServiceGln = '416';
     case PartyGln = '417';
     case ShipToPostalCode = '420';
+    case ShipToPostalCodeWithCountryCode = '421';
 
     case CountryOfOrigin = '422';
     case CountryOfInitialProcessing = '423';
