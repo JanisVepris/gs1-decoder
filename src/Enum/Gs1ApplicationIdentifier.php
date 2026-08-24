@@ -140,4 +140,5 @@ enum Gs1ApplicationIdentifier: string
     case DangerousGoodsFlag = '4321';
     case AuthorityToLeaveFlag = '4322';
     case SignatureRequiredFlag = '4323';
+    case ReleaseDate = '4326';
 }
