@@ -24,6 +24,25 @@ Application identifier codes are no longer plain strings. Every code is now a ca
   with troy-ounce and ounce weights (`350`-`357`); and trade and logistic volumes (`360`-`369`). All are
   decimal identifiers, so the digit following the code is the decimal point position. Cases carrying a
   `Logistics` prefix distinguish these from their trade counterparts in the `31nn`/`32nn` ranges.
+- Support for all 56 AIs beginning with `7`: `7001`-`7011` (NSN, meat cut classification, expiration
+  date and time, active potency, catch area, first freeze date, harvest date, aquatic species, fishing
+  gear type, production method, test by date), `7020`-`7023` (refurbishment lot, functional status,
+  revision status, GIAI of an assembly), `7030`-`7039` processor approval numbers, `7040` UIC extension,
+  `710`-`716` national healthcare reimbursement numbers, `7230`-`7239` certification references,
+  `7240`-`7242` (protocol ID, AIDC media type, VCN) and `7250`-`7259` person identifiers. The `7nn` range
+  is now complete.
+- `Abstract\CertificationReferenceIdentifier` and `Contract\CertificationReferenceIdentifierInterface`
+  for `X2+X..28` references (`7230`-`7239`). `getSchemeId()` returns the two character scheme, `getValue()`
+  the reference, and `toArray()` gains a `schemeId` key.
+- `Abstract\LongDateIdentifier` and `Contract\LongDateIdentifierInterface` for dates with a four digit
+  year (`7250` YYYYMMDD, `7251` YYYYMMDDHHMM). Subclasses declare the format; the time is kept as given
+  rather than pushed to the end of the day.
+- `Abstract\OptionalTimeDateIdentifier` and `Contract\OptionalTimeDateIdentifierInterface` for `N6..10`
+  (`7011`): a bare date runs to the end of the day, a date with a time is kept as given, and `hasTime()`
+  reports which was supplied.
+- `Abstract\DateRangeIdentifier` and `Contract\DateRangeIdentifierInterface` for `N6..12` (`7007`).
+  `getValue()` is the start of the range and opens at midnight, `getEndDate()` is the end and closes at
+  the end of its day, or null when only a start date was given.
 - Support for the 34 remaining AIs beginning with `4`: `401` GINC, `420` and `421` ship-to postal codes,
   the full `4300`-`4326` shipping and return address block (company, contact, address, suburb, locality,
   region, country code, telephone, GEO location, service description, the dangerous goods / authority to

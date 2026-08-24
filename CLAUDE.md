@@ -71,6 +71,17 @@ Concrete AIs in `src/ApplicationIdentifier/` are thin declarations — a `$code`
   `BaseIdentifier`, not `VariableLengthIdentifier`, because a subclass cannot narrow that class's
   `string $value` to `float`.
 
+- `CertificationReferenceIdentifier` — `X2+X..28` (`7230`-`7239`): a 2-char scheme prefix plus reference.
+  `getSchemeId()` / `getValue()`. Duplicates the prefix-splitting of `CountryPrefixedIdentifier`; if a third
+  prefixed shape appears, extract a shared base rather than copying again.
+- `LongDateIdentifier` — four-digit-year dates (`7250`/`7251`). Subclasses declare `$dateFormat` (`!Ymd`,
+  `!YmdHi`) and `$length`.
+- `OptionalTimeDateIdentifier` — `N6..10` (`7011`): bare date runs to end-of-day, date+time kept as given,
+  `hasTime()` says which.
+- `DateRangeIdentifier` — `N6..12` (`7007`): `getValue()` opens the range at midnight, `getEndDate()` closes
+  it at end-of-day, or null. Note the deliberate asymmetry with `DateIdentifier`, which pushes a lone date
+  to end-of-day because it closes a deadline rather than opening a range.
+
 Each of these shapes has a `Contract/` interface, and `IdentifierShapeTest::kindOf()` uses those interfaces
 to name the kind. Adding a shape means adding an interface, a `kindOf()` branch, and a `payloadFor()` branch
 in `EveryIdentifierDecodesTest` — that last one is easy to forget, and the generic decode test will fail
