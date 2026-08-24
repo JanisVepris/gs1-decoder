@@ -164,3 +164,4 @@
 | 7040 | UIC extension for GIAI and CPID |
 | 710 | National Healthcare Reimbursement Number (NHRN) - Germany PZN |
 | 711 | National Healthcare Reimbursement Number (NHRN) - France CIP |
+| 712 | National Healthcare Reimbursement Number (NHRN) - Spain CN |
