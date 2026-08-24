@@ -23,6 +23,7 @@
 | 243 | Packaging component number |
 | 250 | Secondary serial number |
 | 251 | Reference to source entity |
+| 253 | Global Document Type Identifier (GDTI) |
 | 310 | Net weight, KG |
 | 311 | Length or first dimension, metres |
 | 312 | Width, diameter, or second dimension, metres |
