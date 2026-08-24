@@ -242,6 +242,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::CompanyInternalInformation6->value => ApplicationIdentifier\CompanyInternalInformation6::class,
             Gs1ApplicationIdentifier::CompanyInternalInformation7->value => ApplicationIdentifier\CompanyInternalInformation7::class,
             Gs1ApplicationIdentifier::CompanyInternalInformation8->value => ApplicationIdentifier\CompanyInternalInformation8::class,
+            Gs1ApplicationIdentifier::CompanyInternalInformation9->value => ApplicationIdentifier\CompanyInternalInformation9::class,
         ];
     }
 }
