@@ -24,6 +24,11 @@ Application identifier codes are no longer plain strings. Every code is now a ca
   with troy-ounce and ounce weights (`350`-`357`); and trade and logistic volumes (`360`-`369`). All are
   decimal identifiers, so the digit following the code is the decimal point position. Cases carrying a
   `Logistics` prefix distinguish these from their trade counterparts in the `31nn`/`32nn` ranges.
+- Support for 15 trade measure AIs in the `31nn`/`32nn` ranges: length, width, depth, area and net volume
+  in metric units (`311`-`316`), and length, width and depth in imperial units (`321`-`329`). These are the
+  trade counterparts of the logistics measures above and carry no prefix, so `311` is
+  `LengthMetres`/"Length or first dimension, metres" against `331`'s `LogisticsLengthMetres`/"Logistics
+  length or first dimension, metres". The `31nn`-`36nn` measure ranges are now complete.
 
 ### Changed
 
