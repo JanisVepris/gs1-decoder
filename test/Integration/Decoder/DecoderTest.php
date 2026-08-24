@@ -255,6 +255,50 @@ class DecoderTest extends TestCase
         static::assertTrue($result->hasIdentifier(Gs1ApplicationIdentifier::Gtin));
     }
 
+    #[DataProvider('dpTestVariableLengthDecimalIdentifier')]
+    public function testVariableLengthDecimalIdentifier(string $input, float $expected, int $count): void
+    {
+        $subject = new Decoder();
+
+        $result = $subject->decode($input);
+
+        static::assertSame($count, $result->getIdentifierCount());
+
+        $identifier = $result->getIdentifier(Gs1ApplicationIdentifier::AmountPayableLocalCurrency);
+
+        static::assertNotNull($identifier);
+        static::assertSame($expected, $identifier->getValue());
+    }
+
+    /** @return array<string, array{input: string, expected: float, count: int}> */
+    public static function dpTestVariableLengthDecimalIdentifier(): array
+    {
+        $amount = Gs1ApplicationIdentifier::AmountPayableLocalCurrency->value;
+
+        return [
+            'Short with delimiter' => [
+                'input' => $amount.'2012345[FNC1]',
+                'expected' => 123.45,
+                'count' => 1,
+            ],
+            'Zero decimal position' => [
+                'input' => $amount.'0999[FNC1]',
+                'expected' => 999.0,
+                'count' => 1,
+            ],
+            'Full max length without delimiter' => [
+                'input' => $amount.'4000000000012345',
+                'expected' => 1.2345,
+                'count' => 1,
+            ],
+            'Delimited then followed by another identifier' => [
+                'input' => $amount.'21234[FNC1]'.Gs1ApplicationIdentifier::Gtin->value.'98410843114508',
+                'expected' => 12.34,
+                'count' => 2,
+            ],
+        ];
+    }
+
     #[DataProvider('dpTestMeasureIdentifier')]
     public function testMeasureIdentifier(string $code, string $englishTitle, float $expected): void
     {
