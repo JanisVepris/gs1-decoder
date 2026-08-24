@@ -61,6 +61,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::NetWeightTroyOunces->value => ApplicationIdentifier\NetWeightTroyOunces::class,
             Gs1ApplicationIdentifier::NetWeightOunces->value => ApplicationIdentifier\NetWeightOunces::class,
             Gs1ApplicationIdentifier::NetVolumeQuarts->value => ApplicationIdentifier\NetVolumeQuarts::class,
+            Gs1ApplicationIdentifier::NetVolumeGallons->value => ApplicationIdentifier\NetVolumeGallons::class,
 
             Gs1ApplicationIdentifier::OrderNumber->value => ApplicationIdentifier\OrderNumber::class,
             Gs1ApplicationIdentifier::Gsin->value => ApplicationIdentifier\Gsin::class,

@@ -404,6 +404,11 @@ class DecoderTest extends TestCase
                 'englishTitle' => 'Net volume, quarts',
                 'expected' => 12.3,
             ],
+            'AI 361' => [
+                'code' => '361',
+                'englishTitle' => 'Net volume, gallons U.S.',
+                'expected' => 12.3,
+            ],
         ];
     }
 }
