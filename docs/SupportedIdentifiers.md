@@ -112,3 +112,4 @@
 | 4303 | Ship to / Deliver to address line 2 |
 | 4304 | Ship to / Deliver to suburb |
 | 4305 | Ship to / Deliver to locality |
+| 4306 | Ship to / Deliver to region |

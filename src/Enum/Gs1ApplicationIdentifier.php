@@ -122,4 +122,5 @@ enum Gs1ApplicationIdentifier: string
     case ShipToAddressLine2 = '4303';
     case ShipToSuburb = '4304';
     case ShipToLocality = '4305';
+    case ShipToRegion = '4306';
 }
