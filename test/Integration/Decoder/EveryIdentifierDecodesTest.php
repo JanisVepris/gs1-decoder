@@ -6,7 +6,10 @@ namespace Janisvepris\Gs1Decoder\Test\Integration\Decoder;
 
 use DateTime;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\ApplicationIdentifierInterface;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\CountryPrefixedIdentifierInterface;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\CurrencyIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DateIdentifierInterface;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DateTimeIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DecimalIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\VariableLengthIdentifierInterface;
 use Janisvepris\Gs1Decoder\Decoder\Decoder;
@@ -27,6 +30,10 @@ class EveryIdentifierDecodesTest extends TestCase
     private const DECIMAL_POSITION = 1;
     private const DATE_INPUT = '250827';
     private const DATE_EXPECTED = '2025-08-27 23:59:59.999999';
+    private const DATE_TIME_INPUT = '2508271430';
+    private const DATE_TIME_EXPECTED = '2025-08-27 14:30:00.000000';
+    private const COUNTRY_CODE = '826';
+    private const CURRENCY_CODE = '978';
 
     #[DataProvider('dpTestIdentifierDecodes')]
     public function testIdentifierDecodes(Gs1ApplicationIdentifier $identifierCode): void
@@ -103,6 +110,30 @@ class EveryIdentifierDecodesTest extends TestCase
      */
     private static function payloadFor(ApplicationIdentifierInterface $identifier): array
     {
+        // the shapes that carry a fixed prefix inside the field, or a longer date format, have to come
+        // first: they also satisfy the decimal, variable length and date contracts checked below
+        if ($identifier instanceof CountryPrefixedIdentifierInterface) {
+            $length = $identifier->getMinLength() - strlen(self::COUNTRY_CODE);
+            $value = str_repeat('7', $length > 0 ? $length : 1);
+
+            return [self::COUNTRY_CODE.$value.'[FNC1]', $value];
+        }
+
+        if ($identifier instanceof CurrencyIdentifierInterface) {
+            return [
+                self::DECIMAL_POSITION.self::CURRENCY_CODE.'000123[FNC1]',
+                123 / (10 ** self::DECIMAL_POSITION),
+            ];
+        }
+
+        if ($identifier instanceof DateTimeIdentifierInterface) {
+            $expected = DateTime::createFromFormat('Y-m-d H:i:s.u', self::DATE_TIME_EXPECTED);
+
+            static::assertInstanceOf(DateTime::class, $expected);
+
+            return [self::DATE_TIME_INPUT, $expected];
+        }
+
         if ($identifier instanceof DecimalIdentifierInterface) {
             $digits = str_pad('123', $identifier->getLength(), '0', STR_PAD_LEFT);
 
