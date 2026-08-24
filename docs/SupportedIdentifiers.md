@@ -53,6 +53,7 @@
 | 366 | Net volume, cubic yards |
 | 367 | Logistic volume, cubic inches |
 | 368 | Logistic volume, cubic feet |
+| 369 | Logistic volume, cubic yards |
 | 400 | Order number |
 | 402 | Global Shipment Identification Number (GSIN) |
 | 403 | Routing code (Route) |

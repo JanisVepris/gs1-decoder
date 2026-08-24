@@ -69,6 +69,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::NetVolumeCubicYards->value => ApplicationIdentifier\NetVolumeCubicYards::class,
             Gs1ApplicationIdentifier::LogisticVolumeCubicInches->value => ApplicationIdentifier\LogisticVolumeCubicInches::class,
             Gs1ApplicationIdentifier::LogisticVolumeCubicFeet->value => ApplicationIdentifier\LogisticVolumeCubicFeet::class,
+            Gs1ApplicationIdentifier::LogisticVolumeCubicYards->value => ApplicationIdentifier\LogisticVolumeCubicYards::class,
 
             Gs1ApplicationIdentifier::OrderNumber->value => ApplicationIdentifier\OrderNumber::class,
             Gs1ApplicationIdentifier::Gsin->value => ApplicationIdentifier\Gsin::class,
