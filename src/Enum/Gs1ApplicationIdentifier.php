@@ -212,4 +212,5 @@ enum Gs1ApplicationIdentifier: string
     case OpticallyReadableSensorIndicator = '8009';
     case Cpid = '8010';
     case CpidSerialNumber = '8011';
+    case SoftwareVersion = '8012';
 }
