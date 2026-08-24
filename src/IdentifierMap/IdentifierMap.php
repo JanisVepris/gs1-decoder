@@ -63,6 +63,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::NetVolumeQuarts->value => ApplicationIdentifier\NetVolumeQuarts::class,
             Gs1ApplicationIdentifier::NetVolumeGallons->value => ApplicationIdentifier\NetVolumeGallons::class,
             Gs1ApplicationIdentifier::LogisticVolumeQuarts->value => ApplicationIdentifier\LogisticVolumeQuarts::class,
+            Gs1ApplicationIdentifier::LogisticVolumeGallons->value => ApplicationIdentifier\LogisticVolumeGallons::class,
 
             Gs1ApplicationIdentifier::OrderNumber->value => ApplicationIdentifier\OrderNumber::class,
             Gs1ApplicationIdentifier::Gsin->value => ApplicationIdentifier\Gsin::class,
