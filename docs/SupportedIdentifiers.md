@@ -107,3 +107,4 @@
 | 426 | Country covering full process chain |
 | 427 | Country subdivision of origin code |
 | 4300 | Ship to / Deliver to company name |
+| 4301 | Ship to / Deliver to contact |
