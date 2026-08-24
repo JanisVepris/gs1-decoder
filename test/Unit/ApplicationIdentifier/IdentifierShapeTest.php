@@ -243,6 +243,7 @@ class IdentifierShapeTest extends TestCase
             '8010' => ['variable', 1, 30],
             '8011' => ['variable', 1, 12],
             '8012' => ['variable', 1, 20],
+            '8013' => ['variable', 1, 25],
         ];
 
         // every trade and logistics measure is N6 following the decimal point position

@@ -213,4 +213,5 @@ enum Gs1ApplicationIdentifier: string
     case Cpid = '8010';
     case CpidSerialNumber = '8011';
     case SoftwareVersion = '8012';
+    case Gmn = '8013';
 }

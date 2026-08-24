@@ -222,6 +222,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::Cpid->value => ApplicationIdentifier\Cpid::class,
             Gs1ApplicationIdentifier::CpidSerialNumber->value => ApplicationIdentifier\CpidSerialNumber::class,
             Gs1ApplicationIdentifier::SoftwareVersion->value => ApplicationIdentifier\SoftwareVersion::class,
+            Gs1ApplicationIdentifier::Gmn->value => ApplicationIdentifier\Gmn::class,
         ];
     }
 }
