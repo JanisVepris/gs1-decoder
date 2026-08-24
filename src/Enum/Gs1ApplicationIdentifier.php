@@ -185,6 +185,7 @@ enum Gs1ApplicationIdentifier: string
     case CertificationReference3 = '7233';
     case CertificationReference4 = '7234';
     case CertificationReference5 = '7235';
+    case CertificationReference6 = '7236';
     case ProtocolId = '7240';
     case AidcMediaType = '7241';
     case VersionControlNumber = '7242';
