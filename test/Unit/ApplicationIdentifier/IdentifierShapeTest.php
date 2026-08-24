@@ -166,6 +166,7 @@ class IdentifierShapeTest extends TestCase
             '4321' => ['simple', 1, null],
             '4322' => ['simple', 1, null],
             '4323' => ['simple', 1, null],
+            '4324' => ['date-time', 10, null],
             '4326' => ['date', 6, null],
         ];
 

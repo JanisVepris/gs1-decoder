@@ -150,6 +150,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::DangerousGoodsFlag->value => ApplicationIdentifier\DangerousGoodsFlag::class,
             Gs1ApplicationIdentifier::AuthorityToLeaveFlag->value => ApplicationIdentifier\AuthorityToLeaveFlag::class,
             Gs1ApplicationIdentifier::SignatureRequiredFlag->value => ApplicationIdentifier\SignatureRequiredFlag::class,
+            Gs1ApplicationIdentifier::NotBeforeDeliveryDateTime->value => ApplicationIdentifier\NotBeforeDeliveryDateTime::class,
             Gs1ApplicationIdentifier::ReleaseDate->value => ApplicationIdentifier\ReleaseDate::class,
         ];
     }

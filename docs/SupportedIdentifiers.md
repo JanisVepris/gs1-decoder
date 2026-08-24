@@ -131,4 +131,5 @@
 | 4321 | Dangerous goods flag |
 | 4322 | Authority to leave flag |
 | 4323 | Signature required flag |
+| 4324 | Not before delivery date and time |
 | 4326 | Release date |
