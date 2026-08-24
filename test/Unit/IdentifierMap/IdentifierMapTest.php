@@ -13,17 +13,13 @@ use Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier;
 use Janisvepris\Gs1Decoder\Exception\IdentifierMap\DuplicateIdentifierCodeException;
 use Janisvepris\Gs1Decoder\IdentifierMap\IdentifierMap;
 use Janisvepris\Gs1Decoder\Util\AiFinder;
-use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
 
 class IdentifierMapTest extends TestCase
 {
     public function testAllIdentifiersAreInDefaultMap(): void
     {
-        $identifierClasses = array_filter(
-            AiFinder::all(),
-            fn (string $classString) => !is_subclass_of($classString, MockObject::class),
-        );
+        $identifierClasses = AiFinder::all();
 
         $subject = new IdentifierMap();
 

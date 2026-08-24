@@ -152,7 +152,7 @@ class IdentifierShapeTest extends TestCase
     private static function kindOf(ApplicationIdentifierInterface $identifier): string
     {
         if ($identifier instanceof DecimalIdentifierInterface) {
-            return 'decimal';
+            return $identifier instanceof VariableLengthIdentifierInterface ? 'variable-decimal' : 'decimal';
         }
         if ($identifier instanceof DateIdentifierInterface) {
             return 'date';
