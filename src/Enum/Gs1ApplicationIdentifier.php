@@ -120,4 +120,5 @@ enum Gs1ApplicationIdentifier: string
     case ShipToContact = '4301';
     case ShipToAddressLine1 = '4302';
     case ShipToAddressLine2 = '4303';
+    case ShipToSuburb = '4304';
 }
