@@ -186,4 +186,5 @@ enum Gs1ApplicationIdentifier: string
     case FamilyName = '7253';
     case GivenName = '7254';
     case NameSuffix = '7255';
+    case FullName = '7256';
 }
