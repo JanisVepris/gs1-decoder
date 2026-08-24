@@ -12,7 +12,7 @@ class AiFinder
 {
     private const APPLICATION_IDENTIFIER_DIR = __DIR__.'/../ApplicationIdentifier/';
 
-    /** @return string[] */
+    /** @return list<class-string<ApplicationIdentifierInterface>> */
     public static function all(): array
     {
         $aiClasses = [];
@@ -21,6 +21,12 @@ class AiFinder
 
         if ($phpFiles === false) {
             throw new Gs1DecoderException('Failed to glob application identifier directory');
+        }
+
+        $directory = realpath(self::APPLICATION_IDENTIFIER_DIR);
+
+        if ($directory === false) {
+            throw new Gs1DecoderException('Application identifier directory does not exist');
         }
 
         foreach ($phpFiles as $phpFile) {
@@ -37,6 +43,14 @@ class AiFinder
             $reflection = new ReflectionClass($className);
 
             if ($reflection->isAbstract() || $reflection->isInterface()) {
+                continue;
+            }
+
+            // get_declared_classes() also sees test doubles and anonymous subclasses declared
+            // elsewhere, so keep only the identifiers that ship in the directory itself
+            $fileName = $reflection->getFileName();
+
+            if ($fileName === false || \dirname($fileName) !== $directory) {
                 continue;
             }
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract;
 
 use DateTime;
+use Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier;
 
 interface ApplicationIdentifierInterface
 {
@@ -16,7 +17,7 @@ interface ApplicationIdentifierInterface
 
     public function getEnglishTitle(): string;
 
-    public function getCode(): string;
+    public function getCode(): Gs1ApplicationIdentifier;
 
     public function getLength(): int;
 

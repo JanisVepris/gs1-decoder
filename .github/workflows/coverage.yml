@@ -1,47 +1,50 @@
 name: Coverage
 
 on:
-    schedule:
-        - cron: '0 8 * * *'
+  schedule:
+    - cron: '0 8 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  perform-checks:
-
+  coverage:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
-    - name: Setup PHP with JIT in tracing mode
-      uses: shivammathur/setup-php@v2
-      with:
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
           php-version: '8.2'
           coverage: pcov
+          tools: composer:v2
 
-    - name: Validate composer.json and composer.lock
-      run: composer validate --strict
+      - name: Validate composer.json
+        run: composer validate --strict
 
-    - name: Cache Composer packages
-      id: composer-cache
-      uses: actions/cache@v3
-      with:
-        path: ./vendor
-        key: ${{ runner.os }}-composer-vendor-${{ hashFiles('**/composer.lock') }}
-        restore-keys: |
-            ${{ runner.os }}-composer-vendor-
+      - name: Get Composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
 
-    - name: Install dependencies
-      run: composer install --no-progress
+      - name: Cache Composer dependencies
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-php-8.2-composer-${{ hashFiles('**/composer.json') }}
+          restore-keys: ${{ runner.os }}-php-8.2-composer-
 
-    - name: Run tests
-      run: php ./vendor/bin/phpunit --coverage-clover coverage.xml
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-progress --no-interaction
 
-    - name: Upload coverage reports to Codecov
-      uses: codecov/codecov-action@v4.0.1
-      with:
-        token: ${{ secrets.CODECOV_TOKEN }}
-        file: ./coverage.xml
-        verbose: true
+      - name: Run tests with coverage
+        run: php ./vendor/bin/phpunit --coverage-clover coverage.xml
+
+      - name: Upload coverage reports to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          files: ./coverage.xml
+          verbose: true

@@ -5,10 +5,11 @@ declare(strict_types=1);
 namespace Janisvepris\Gs1Decoder\Barcode;
 
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\ApplicationIdentifierInterface;
+use Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier;
 
 class Barcode
 {
-    /** @var array<string, ApplicationIdentifierInterface> */
+    /** @var array<value-of<Gs1ApplicationIdentifier>, ApplicationIdentifierInterface> */
     private array $applicationIdentifiers = [];
 
     public function __construct(
@@ -22,19 +23,19 @@ class Barcode
 
     public function addIdentifier(ApplicationIdentifierInterface $applicationIdentifier): self
     {
-        $this->applicationIdentifiers[$applicationIdentifier->getCode()] = $applicationIdentifier;
+        $this->applicationIdentifiers[$applicationIdentifier->getCode()->value] = $applicationIdentifier;
 
         return $this;
     }
 
-    public function getIdentifier(string $identifierCode): ?ApplicationIdentifierInterface
+    public function getIdentifier(Gs1ApplicationIdentifier $identifierCode): ?ApplicationIdentifierInterface
     {
-        return $this->applicationIdentifiers[$identifierCode] ?? null;
+        return $this->applicationIdentifiers[$identifierCode->value] ?? null;
     }
 
-    public function hasIdentifier(string $identifierCode): bool
+    public function hasIdentifier(Gs1ApplicationIdentifier $identifierCode): bool
     {
-        return array_key_exists($identifierCode, $this->applicationIdentifiers);
+        return array_key_exists($identifierCode->value, $this->applicationIdentifiers);
     }
 
     public function getIdentifierCount(): int
