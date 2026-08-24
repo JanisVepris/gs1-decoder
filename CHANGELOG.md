@@ -19,6 +19,12 @@ Application identifier codes are no longer plain strings. Every code is now a ca
   (fixed length 3).
 - Support for AI `427`, country subdivision of origin code, as `CountrySubdivisionOfOrigin`
   (alphanumeric, variable length 1-3).
+- Support for 34 further measure AIs in the `33nn`-`36nn` ranges: logistic length, width, depth, area and
+  volume in metric units (`331`-`337`) and imperial units (`341`-`349`); trade and logistic areas together
+  with troy-ounce and ounce weights (`350`-`357`); and trade and logistic volumes (`360`-`369`). All are
+  decimal identifiers, so the digit following the code is the decimal point position. Cases carrying a
+  `Logistic` prefix distinguish these from the trade measures in the `31nn`/`32nn` ranges, which remain
+  unsupported.
 
 ### Changed
 
