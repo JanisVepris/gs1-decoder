@@ -207,4 +207,5 @@ enum Gs1ApplicationIdentifier: string
     case RollProducts = '8001';
     case CellularMobileTelephoneIdentifier = '8002';
     case Giai = '8004';
+    case PricePerUnitOfMeasure = '8005';
 }

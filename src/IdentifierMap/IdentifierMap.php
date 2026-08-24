@@ -216,6 +216,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::RollProducts->value => ApplicationIdentifier\RollProducts::class,
             Gs1ApplicationIdentifier::CellularMobileTelephoneIdentifier->value => ApplicationIdentifier\CellularMobileTelephoneIdentifier::class,
             Gs1ApplicationIdentifier::Giai->value => ApplicationIdentifier\Giai::class,
+            Gs1ApplicationIdentifier::PricePerUnitOfMeasure->value => ApplicationIdentifier\PricePerUnitOfMeasure::class,
         ];
     }
 }

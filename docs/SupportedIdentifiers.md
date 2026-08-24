@@ -197,3 +197,4 @@
 | 8001 | Roll products (width, length, core diameter, direction, splices) |
 | 8002 | Cellular mobile telephone identifier |
 | 8004 | Global Individual Asset Identifier (GIAI) |
+| 8005 | Price per unit of measure |
