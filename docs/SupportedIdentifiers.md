@@ -178,6 +178,7 @@
 | 7236 | Certification reference (6) |
 | 7237 | Certification reference (7) |
 | 7238 | Certification reference (8) |
+| 7239 | Certification reference (9) |
 | 7240 | Protocol ID |
 | 7241 | AIDC media type |
 | 7242 | Version Control Number (VCN) |
