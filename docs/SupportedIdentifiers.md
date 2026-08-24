@@ -24,6 +24,7 @@
 | 333 | Depth, thickness, height, or third dimension, metres, logistic |
 | 334 | Area, square metres, logistic |
 | 335 | Logistic volume, litres |
+| 336 | Logistic volume, cubic metres |
 | 340 | Gross weight, Pounds |
 | 400 | Order number |
 | 402 | Global Shipment Identification Number (GSIN) |

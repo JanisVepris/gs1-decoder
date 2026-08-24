@@ -40,6 +40,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::LogisticDepthMetres->value => ApplicationIdentifier\LogisticDepthMetres::class,
             Gs1ApplicationIdentifier::LogisticAreaSquareMetres->value => ApplicationIdentifier\LogisticAreaSquareMetres::class,
             Gs1ApplicationIdentifier::LogisticVolumeLitres->value => ApplicationIdentifier\LogisticVolumeLitres::class,
+            Gs1ApplicationIdentifier::LogisticVolumeCubicMetres->value => ApplicationIdentifier\LogisticVolumeCubicMetres::class,
             Gs1ApplicationIdentifier::GrossWeightPounds->value => ApplicationIdentifier\GrossWeightPounds::class,
 
             Gs1ApplicationIdentifier::OrderNumber->value => ApplicationIdentifier\OrderNumber::class,

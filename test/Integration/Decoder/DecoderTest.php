@@ -304,6 +304,11 @@ class DecoderTest extends TestCase
                 'englishTitle' => 'Logistic volume, litres',
                 'expected' => 12.3,
             ],
+            'AI 336' => [
+                'code' => '336',
+                'englishTitle' => 'Logistic volume, cubic metres',
+                'expected' => 12.3,
+            ],
         ];
     }
 }
