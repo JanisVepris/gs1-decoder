@@ -215,4 +215,5 @@ enum Gs1ApplicationIdentifier: string
     case SoftwareVersion = '8012';
     case Gmn = '8013';
     case Mudi = '8014';
+    case GsrnProvider = '8017';
 }

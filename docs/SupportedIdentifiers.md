@@ -205,3 +205,4 @@
 | 8012 | Software version |
 | 8013 | Global Model Number (GMN) |
 | 8014 | Highly Individualised Device Registration Identifier (MUDI) |
+| 8017 | Global Service Relation Number (GSRN) - provider |
