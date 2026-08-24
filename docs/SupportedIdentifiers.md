@@ -142,3 +142,4 @@
 | 7002 | UN/ECE meat carcasses and cuts classification |
 | 7003 | Expiration date and time |
 | 7004 | Active potency |
+| 7005 | Catch area |

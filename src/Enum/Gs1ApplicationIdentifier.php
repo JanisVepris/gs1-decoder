@@ -152,4 +152,5 @@ enum Gs1ApplicationIdentifier: string
     case MeatCarcassesAndCutsClassification = '7002';
     case ExpirationDateAndTime = '7003';
     case ActivePotency = '7004';
+    case CatchArea = '7005';
 }

@@ -161,6 +161,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::MeatCarcassesAndCutsClassification->value => ApplicationIdentifier\MeatCarcassesAndCutsClassification::class,
             Gs1ApplicationIdentifier::ExpirationDateAndTime->value => ApplicationIdentifier\ExpirationDateAndTime::class,
             Gs1ApplicationIdentifier::ActivePotency->value => ApplicationIdentifier\ActivePotency::class,
+            Gs1ApplicationIdentifier::CatchArea->value => ApplicationIdentifier\CatchArea::class,
         ];
     }
 }
