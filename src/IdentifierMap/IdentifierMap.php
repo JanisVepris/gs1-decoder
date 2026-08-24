@@ -230,6 +230,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::PaymentSlipReferenceNumber->value => ApplicationIdentifier\PaymentSlipReferenceNumber::class,
             Gs1ApplicationIdentifier::DigitalSignature->value => ApplicationIdentifier\DigitalSignature::class,
             Gs1ApplicationIdentifier::CouponCodeNorthAmerica->value => ApplicationIdentifier\CouponCodeNorthAmerica::class,
+            Gs1ApplicationIdentifier::CouponLoyaltyPoints->value => ApplicationIdentifier\CouponLoyaltyPoints::class,
         ];
     }
 }

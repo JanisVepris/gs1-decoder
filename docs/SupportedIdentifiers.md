@@ -211,3 +211,4 @@
 | 8020 | Payment slip reference number |
 | 8030 | Digital Signature (DigSig) |
 | 8110 | Coupon code identification for use in North America |
+| 8111 | Loyalty points of a coupon |
