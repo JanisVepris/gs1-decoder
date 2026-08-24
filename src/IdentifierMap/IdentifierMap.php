@@ -40,6 +40,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::ReferenceToSourceEntity->value => ApplicationIdentifier\ReferenceToSourceEntity::class,
             Gs1ApplicationIdentifier::Gdti->value => ApplicationIdentifier\Gdti::class,
             Gs1ApplicationIdentifier::GlnExtensionComponent->value => ApplicationIdentifier\GlnExtensionComponent::class,
+            Gs1ApplicationIdentifier::Gcn->value => ApplicationIdentifier\Gcn::class,
 
             Gs1ApplicationIdentifier::NetWeightKg->value => ApplicationIdentifier\NetWeightKg::class,
             Gs1ApplicationIdentifier::LengthMetres->value => ApplicationIdentifier\LengthMetres::class,
