@@ -6,6 +6,7 @@ namespace Janisvepris\Gs1Decoder\Test\Integration\Decoder;
 
 use DateTime;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\ApplicationIdentifierInterface;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\CertificationReferenceIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\CountryPrefixedIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\CurrencyIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DateIdentifierInterface;
@@ -113,6 +114,10 @@ class EveryIdentifierDecodesTest extends TestCase
     {
         // the shapes that carry a fixed prefix inside the field, or a longer date format, have to come
         // first: they also satisfy the decimal, variable length and date contracts checked below
+        if ($identifier instanceof CertificationReferenceIdentifierInterface) {
+            return ['EC7777[FNC1]', '7777'];
+        }
+
         if ($identifier instanceof TemperatureIdentifierInterface) {
             return ['000123[FNC1]', 12.3];
         }
