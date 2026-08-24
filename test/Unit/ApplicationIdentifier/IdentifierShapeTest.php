@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Janisvepris\Gs1Decoder\Test\Unit\ApplicationIdentifier;
 
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\ApplicationIdentifierInterface;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\CurrencyIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DateIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DecimalIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\VariableLengthIdentifierInterface;
@@ -155,6 +156,9 @@ class IdentifierShapeTest extends TestCase
 
     private static function kindOf(ApplicationIdentifierInterface $identifier): string
     {
+        if ($identifier instanceof CurrencyIdentifierInterface) {
+            return 'currency-amount';
+        }
         if ($identifier instanceof DecimalIdentifierInterface) {
             return $identifier instanceof VariableLengthIdentifierInterface ? 'variable-decimal' : 'decimal';
         }
