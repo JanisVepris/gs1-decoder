@@ -162,4 +162,5 @@ enum Gs1ApplicationIdentifier: string
     case RevisionStatus = '7022';
     case GiaiOfAssembly = '7023';
     case ProcessorApprovalNumber0 = '7030';
+    case ProcessorApprovalNumber1 = '7031';
 }
