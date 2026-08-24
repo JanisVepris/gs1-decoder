@@ -131,6 +131,27 @@ $decoded->getIdentifier(Gs1ApplicationIdentifier::Gtin)->getValue();
   `new Decoder()` effectively free. A map is still copied into each instance, so mutating one instance's map
   leaves every other instance untouched.
 
+Both changes together, measured on an Apple M4 under PHP 8.5 with OPcache enabled, best of five runs. The
+ratios held across PHP configurations; the absolute figures will not match other hardware.
+
+|                                                 |    before |    after |       |
+|-------------------------------------------------|----------:|---------:|------:|
+| GTIN only, 16 characters                        |   4.54 µs |  1.19 µs |  3.8x |
+| GTIN, lot, expiry and serial, 53 characters     |  14.17 µs |  5.02 µs |  2.8x |
+| eleven AIs on a logistics label, 173 characters |  44.16 µs | 14.30 µs |  3.1x |
+| unreadable leading characters, 216 characters   |  42.57 µs |  0.58 µs |   73x |
+| `new IdentifierMap()`                           |   4.80 µs |  0.10 µs |   49x |
+| `new Decoder()`                                 |   4.87 µs |  0.16 µs |   30x |
+| 100 barcodes, a new `Decoder` for each          |   1908 µs |   511 µs |  3.7x |
+
+The first four rows reuse one decoder, so they isolate the scan itself. The next two are construction alone,
+and the last is the worst case of the two combined: constructing a decoder per barcode, as decoding a single
+barcode in isolation does.
+
+Cost per character also no longer climbs with the length of the input. It was 0.27 µs at 1,600 characters
+rising to 1.23 µs at 102,400, and is now 0.060 µs rising only to 0.109 µs. Real barcodes are far shorter than
+that, so this last part matters only for pathological input.
+
 ### Removed
 
 - **Breaking:** the `CODE` constant on all 33 identifier classes. Use the matching enum case:
