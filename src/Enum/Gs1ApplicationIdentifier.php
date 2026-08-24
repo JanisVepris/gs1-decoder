@@ -171,4 +171,5 @@ enum Gs1ApplicationIdentifier: string
     case ProcessorApprovalNumber7 = '7037';
     case ProcessorApprovalNumber8 = '7038';
     case ProcessorApprovalNumber9 = '7039';
+    case UicExtension = '7040';
 }
