@@ -48,6 +48,7 @@ enum Gs1ApplicationIdentifier: string
     case AreaSquareYards = '352';
     case LogisticAreaSquareInches = '353';
     case LogisticAreaSquareFeet = '354';
+    case LogisticAreaSquareYards = '355';
 
     case OrderNumber = '400';
     case Gsin = '402';
