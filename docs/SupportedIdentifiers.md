@@ -139,3 +139,4 @@
 | 4332 | Minimum temperature in Fahrenheit |
 | 4333 | Minimum temperature in Celsius |
 | 7001 | NATO Stock Number (NSN) |
+| 7002 | UN/ECE meat carcasses and cuts classification |

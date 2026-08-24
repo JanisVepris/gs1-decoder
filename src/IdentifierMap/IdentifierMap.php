@@ -158,6 +158,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::MinimumTemperatureFahrenheit->value => ApplicationIdentifier\MinimumTemperatureFahrenheit::class,
             Gs1ApplicationIdentifier::MinimumTemperatureCelsius->value => ApplicationIdentifier\MinimumTemperatureCelsius::class,
             Gs1ApplicationIdentifier::NatoStockNumber->value => ApplicationIdentifier\NatoStockNumber::class,
+            Gs1ApplicationIdentifier::MeatCarcassesAndCutsClassification->value => ApplicationIdentifier\MeatCarcassesAndCutsClassification::class,
         ];
     }
 }
