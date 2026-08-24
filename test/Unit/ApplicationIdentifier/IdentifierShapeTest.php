@@ -244,6 +244,7 @@ class IdentifierShapeTest extends TestCase
             '8005' => ['simple', 6, null],
             '8006' => ['itip', 18, null],
             '8007' => ['variable', 1, 34],
+            '8008' => ['production-date-time', 8, 12],
             '8009' => ['variable', 1, 50],
             '8010' => ['variable', 1, 30],
             '8011' => ['variable', 1, 12],

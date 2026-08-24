@@ -211,6 +211,7 @@ enum Gs1ApplicationIdentifier: string
     case PricePerUnitOfMeasure = '8005';
     case Itip = '8006';
     case Iban = '8007';
+    case ProductionDateAndTime = '8008';
     case OpticallyReadableSensorIndicator = '8009';
     case Cpid = '8010';
     case CpidSerialNumber = '8011';

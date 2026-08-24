@@ -220,6 +220,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::PricePerUnitOfMeasure->value => ApplicationIdentifier\PricePerUnitOfMeasure::class,
             Gs1ApplicationIdentifier::Itip->value => ApplicationIdentifier\Itip::class,
             Gs1ApplicationIdentifier::Iban->value => ApplicationIdentifier\Iban::class,
+            Gs1ApplicationIdentifier::ProductionDateAndTime->value => ApplicationIdentifier\ProductionDateAndTime::class,
             Gs1ApplicationIdentifier::OpticallyReadableSensorIndicator->value => ApplicationIdentifier\OpticallyReadableSensorIndicator::class,
             Gs1ApplicationIdentifier::Cpid->value => ApplicationIdentifier\Cpid::class,
             Gs1ApplicationIdentifier::CpidSerialNumber->value => ApplicationIdentifier\CpidSerialNumber::class,

@@ -201,6 +201,7 @@
 | 8005 | Price per unit of measure |
 | 8006 | Identification of an individual trade item piece (ITIP) |
 | 8007 | International Bank Account Number (IBAN) |
+| 8008 | Date and time of production |
 | 8009 | Optically readable sensor indicator |
 | 8010 | Component / Part Identifier (CPID) |
 | 8011 | Component / Part Identifier serial number |
