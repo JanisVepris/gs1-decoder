@@ -53,6 +53,7 @@ enum Gs1ApplicationIdentifier: string
     case NetWeightOunces = '357';
     case NetVolumeQuarts = '360';
     case NetVolumeGallons = '361';
+    case LogisticVolumeQuarts = '362';
 
     case OrderNumber = '400';
     case Gsin = '402';
