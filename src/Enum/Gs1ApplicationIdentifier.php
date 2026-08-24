@@ -132,4 +132,5 @@ enum Gs1ApplicationIdentifier: string
     case ReturnToAddressLine2 = '4313';
     case ReturnToSuburb = '4314';
     case ReturnToLocality = '4315';
+    case ReturnToRegion = '4316';
 }
