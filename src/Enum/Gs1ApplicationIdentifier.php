@@ -148,4 +148,5 @@ enum Gs1ApplicationIdentifier: string
     case MaximumTemperatureCelsius = '4331';
     case MinimumTemperatureFahrenheit = '4332';
     case MinimumTemperatureCelsius = '4333';
+    case NatoStockNumber = '7001';
 }

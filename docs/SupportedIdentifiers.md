@@ -138,3 +138,4 @@
 | 4331 | Maximum temperature in Celsius |
 | 4332 | Minimum temperature in Fahrenheit |
 | 4333 | Minimum temperature in Celsius |
+| 7001 | NATO Stock Number (NSN) |
