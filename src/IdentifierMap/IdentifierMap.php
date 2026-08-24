@@ -46,6 +46,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::LogisticLengthInches->value => ApplicationIdentifier\LogisticLengthInches::class,
             Gs1ApplicationIdentifier::LogisticLengthFeet->value => ApplicationIdentifier\LogisticLengthFeet::class,
             Gs1ApplicationIdentifier::LogisticLengthYards->value => ApplicationIdentifier\LogisticLengthYards::class,
+            Gs1ApplicationIdentifier::LogisticWidthInches->value => ApplicationIdentifier\LogisticWidthInches::class,
 
             Gs1ApplicationIdentifier::OrderNumber->value => ApplicationIdentifier\OrderNumber::class,
             Gs1ApplicationIdentifier::Gsin->value => ApplicationIdentifier\Gsin::class,
