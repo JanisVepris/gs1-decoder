@@ -190,6 +190,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::NhrnItalyAic->value => ApplicationIdentifier\NhrnItalyAic::class,
             Gs1ApplicationIdentifier::ProtocolId->value => ApplicationIdentifier\ProtocolId::class,
             Gs1ApplicationIdentifier::AidcMediaType->value => ApplicationIdentifier\AidcMediaType::class,
+            Gs1ApplicationIdentifier::VersionControlNumber->value => ApplicationIdentifier\VersionControlNumber::class,
         ];
     }
 }
