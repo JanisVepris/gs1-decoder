@@ -11,6 +11,7 @@ use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\CurrencyIdentifierInte
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DateIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DateTimeIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DecimalIdentifierInterface;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\TemperatureIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\VariableLengthIdentifierInterface;
 use Janisvepris\Gs1Decoder\Decoder\Decoder;
 use Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier;
@@ -112,6 +113,10 @@ class EveryIdentifierDecodesTest extends TestCase
     {
         // the shapes that carry a fixed prefix inside the field, or a longer date format, have to come
         // first: they also satisfy the decimal, variable length and date contracts checked below
+        if ($identifier instanceof TemperatureIdentifierInterface) {
+            return ['000123[FNC1]', 12.3];
+        }
+
         if ($identifier instanceof CountryPrefixedIdentifierInterface) {
             $length = $identifier->getMinLength() - strlen(self::COUNTRY_CODE);
             $value = str_repeat('7', $length > 0 ? $length : 1);

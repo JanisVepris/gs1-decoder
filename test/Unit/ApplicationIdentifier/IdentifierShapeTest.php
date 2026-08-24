@@ -10,6 +10,7 @@ use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\CurrencyIdentifierInte
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DateIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DateTimeIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DecimalIdentifierInterface;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\TemperatureIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\VariableLengthIdentifierInterface;
 use Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier;
 use Janisvepris\Gs1Decoder\IdentifierMap\IdentifierMap;
@@ -190,6 +191,9 @@ class IdentifierShapeTest extends TestCase
 
     private static function kindOf(ApplicationIdentifierInterface $identifier): string
     {
+        if ($identifier instanceof TemperatureIdentifierInterface) {
+            return 'temperature';
+        }
         if ($identifier instanceof CountryPrefixedIdentifierInterface) {
             return 'country-prefixed';
         }
