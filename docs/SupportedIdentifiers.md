@@ -121,3 +121,4 @@
 | 4312 | Return to address line 1 |
 | 4313 | Return to address line 2 |
 | 4314 | Return to suburb |
+| 4315 | Return to locality |
