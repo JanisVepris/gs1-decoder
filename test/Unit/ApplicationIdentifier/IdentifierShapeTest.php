@@ -130,6 +130,7 @@ class IdentifierShapeTest extends TestCase
             '415' => ['simple', 13, null],
             '416' => ['simple', 13, null],
             '417' => ['simple', 13, null],
+            '420' => ['variable', 1, 20],
 
             // countries
             '422' => ['simple', 3, null],
