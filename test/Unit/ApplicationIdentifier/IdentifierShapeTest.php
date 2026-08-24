@@ -16,6 +16,7 @@ use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DecimalIdentifierInter
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\ItipIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\LongDateIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\OptionalTimeDateIdentifierInterface;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\ProductionDateTimeIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\TemperatureIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\VariableLengthIdentifierInterface;
 use Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier;
@@ -310,6 +311,9 @@ class IdentifierShapeTest extends TestCase
         }
         if ($identifier instanceof DecimalIdentifierInterface) {
             return $identifier instanceof VariableLengthIdentifierInterface ? 'variable-decimal' : 'decimal';
+        }
+        if ($identifier instanceof ProductionDateTimeIdentifierInterface) {
+            return 'production-date-time';
         }
         if ($identifier instanceof DateRangeIdentifierInterface) {
             return 'date-range';
