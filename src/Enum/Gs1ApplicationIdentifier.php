@@ -226,4 +226,5 @@ enum Gs1ApplicationIdentifier: string
     case ExtendedPackagingUrl = '8200';
     case MutuallyAgreedInformation = '90';
     case CompanyInternalInformation1 = '91';
+    case CompanyInternalInformation2 = '92';
 }

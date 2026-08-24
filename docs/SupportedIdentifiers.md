@@ -216,3 +216,4 @@
 | 8200 | Extended packaging URL |
 | 90 | Information mutually agreed between trading partners |
 | 91 | Company internal information (1) |
+| 92 | Company internal information (2) |

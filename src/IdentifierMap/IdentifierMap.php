@@ -235,6 +235,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::ExtendedPackagingUrl->value => ApplicationIdentifier\ExtendedPackagingUrl::class,
             Gs1ApplicationIdentifier::MutuallyAgreedInformation->value => ApplicationIdentifier\MutuallyAgreedInformation::class,
             Gs1ApplicationIdentifier::CompanyInternalInformation1->value => ApplicationIdentifier\CompanyInternalInformation1::class,
+            Gs1ApplicationIdentifier::CompanyInternalInformation2->value => ApplicationIdentifier\CompanyInternalInformation2::class,
         ];
     }
 }
