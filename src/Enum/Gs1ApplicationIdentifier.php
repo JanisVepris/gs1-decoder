@@ -172,4 +172,5 @@ enum Gs1ApplicationIdentifier: string
     case ProcessorApprovalNumber8 = '7038';
     case ProcessorApprovalNumber9 = '7039';
     case UicExtension = '7040';
+    case NhrnGermanyPzn = '710';
 }

@@ -181,6 +181,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::ProcessorApprovalNumber8->value => ApplicationIdentifier\ProcessorApprovalNumber8::class,
             Gs1ApplicationIdentifier::ProcessorApprovalNumber9->value => ApplicationIdentifier\ProcessorApprovalNumber9::class,
             Gs1ApplicationIdentifier::UicExtension->value => ApplicationIdentifier\UicExtension::class,
+            Gs1ApplicationIdentifier::NhrnGermanyPzn->value => ApplicationIdentifier\NhrnGermanyPzn::class,
         ];
     }
 }

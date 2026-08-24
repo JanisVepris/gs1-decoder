@@ -162,3 +162,4 @@
 | 7038 | Approval number of processor with ISO country code (8) |
 | 7039 | Approval number of processor with ISO country code (9) |
 | 7040 | UIC extension for GIAI and CPID |
+| 710 | National Healthcare Reimbursement Number (NHRN) - Germany PZN |
