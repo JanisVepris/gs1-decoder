@@ -48,6 +48,7 @@
 | 361 | Net volume, gallons U.S. |
 | 362 | Logistic volume, quarts |
 | 363 | Logistic volume, gallons U.S. |
+| 364 | Net volume, cubic inches |
 | 400 | Order number |
 | 402 | Global Shipment Identification Number (GSIN) |
 | 403 | Routing code (Route) |
