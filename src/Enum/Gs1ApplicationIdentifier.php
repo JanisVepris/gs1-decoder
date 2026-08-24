@@ -30,6 +30,7 @@ enum Gs1ApplicationIdentifier: string
     case LogisticWidthMetres = '332';
     case LogisticDepthMetres = '333';
     case LogisticAreaSquareMetres = '334';
+    case LogisticVolumeLitres = '335';
     case GrossWeightPounds = '340';
 
     case OrderNumber = '400';
