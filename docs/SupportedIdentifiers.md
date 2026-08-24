@@ -207,3 +207,4 @@
 | 8014 | Highly Individualised Device Registration Identifier (MUDI) |
 | 8017 | Global Service Relation Number (GSRN) - provider |
 | 8018 | Global Service Relation Number (GSRN) - recipient |
+| 8019 | Service Relation Instance Number (SRIN) |
