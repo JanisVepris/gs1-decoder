@@ -209,4 +209,5 @@ enum Gs1ApplicationIdentifier: string
     case Giai = '8004';
     case PricePerUnitOfMeasure = '8005';
     case Iban = '8007';
+    case OpticallyReadableSensorIndicator = '8009';
 }

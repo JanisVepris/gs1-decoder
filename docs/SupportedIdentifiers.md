@@ -199,3 +199,4 @@
 | 8004 | Global Individual Asset Identifier (GIAI) |
 | 8005 | Price per unit of measure |
 | 8007 | International Bank Account Number (IBAN) |
+| 8009 | Optically readable sensor indicator |
