@@ -7,7 +7,7 @@ namespace Janisvepris\Gs1Decoder\Test\Unit\ApplicationIdentifier;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Abstract\CertificationReferenceIdentifier;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\CertificationReferenceIdentifierInterface;
 use Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier;
-use Janisvepris\Gs1Decoder\Exception\Identifier\CertificationReferenceIdentifierException;
+use Janisvepris\Gs1Decoder\Exception\Identifier\PrefixedIdentifierException;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -40,7 +40,7 @@ class CertificationReferenceIdentifierTest extends TestCase
     {
         $subject = self::subject();
 
-        static::expectException(CertificationReferenceIdentifierException::class);
+        static::expectException(PrefixedIdentifierException::class);
 
         $subject->setValue('EC');
     }
@@ -49,7 +49,7 @@ class CertificationReferenceIdentifierTest extends TestCase
     {
         $subject = self::subject();
 
-        static::expectException(CertificationReferenceIdentifierException::class);
+        static::expectException(PrefixedIdentifierException::class);
 
         $subject->getSchemeId();
     }

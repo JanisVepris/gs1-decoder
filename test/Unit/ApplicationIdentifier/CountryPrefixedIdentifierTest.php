@@ -8,7 +8,7 @@ use Janisvepris\Gs1Decoder\ApplicationIdentifier\Abstract\CountryPrefixedIdentif
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\CountryPrefixedIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\VariableLengthIdentifierInterface;
 use Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier;
-use Janisvepris\Gs1Decoder\Exception\Identifier\CountryPrefixedIdentifierException;
+use Janisvepris\Gs1Decoder\Exception\Identifier\PrefixedIdentifierException;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -56,7 +56,7 @@ class CountryPrefixedIdentifierTest extends TestCase
     {
         $subject = self::subject();
 
-        static::expectException(CountryPrefixedIdentifierException::class);
+        static::expectException(PrefixedIdentifierException::class);
 
         $subject->setValue('826');
     }
@@ -65,7 +65,7 @@ class CountryPrefixedIdentifierTest extends TestCase
     {
         $subject = self::subject();
 
-        static::expectException(CountryPrefixedIdentifierException::class);
+        static::expectException(PrefixedIdentifierException::class);
 
         $subject->getCountryCode();
     }

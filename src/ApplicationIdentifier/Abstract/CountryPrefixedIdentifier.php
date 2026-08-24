@@ -5,39 +5,18 @@ declare(strict_types=1);
 namespace Janisvepris\Gs1Decoder\ApplicationIdentifier\Abstract;
 
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\CountryPrefixedIdentifierInterface;
-use Janisvepris\Gs1Decoder\Exception\Identifier\CountryPrefixedIdentifierException;
 
 /**
  * A variable length value preceded by a three digit ISO 3166 country code, as used by the postal code
- * with country code AI (421). `getValue()` returns the value without the country code.
+ * with country code AI (421) and the processor approval numbers (7030-7039).
  */
-abstract class CountryPrefixedIdentifier extends VariableLengthIdentifier implements CountryPrefixedIdentifierInterface
+abstract class CountryPrefixedIdentifier extends PrefixedIdentifier implements CountryPrefixedIdentifierInterface
 {
-    private const COUNTRY_CODE_LENGTH = 3;
-
-    protected string $countryCode;
-
-    public function setValue(string $value): self
-    {
-        if (strlen($value) <= self::COUNTRY_CODE_LENGTH) {
-            throw CountryPrefixedIdentifierException::missingValue($this->getCode()->value, $value);
-        }
-
-        $this->countryCode = substr($value, 0, self::COUNTRY_CODE_LENGTH);
-        $this->value = substr($value, self::COUNTRY_CODE_LENGTH);
-
-        $this->setRawValue($value);
-
-        return $this;
-    }
+    protected int $prefixLength = 3;
 
     public function getCountryCode(): string
     {
-        if (!isset($this->countryCode)) {
-            throw CountryPrefixedIdentifierException::noCountryCodeValue();
-        }
-
-        return $this->countryCode;
+        return $this->getPrefix();
     }
 
     public function toArray(): array
