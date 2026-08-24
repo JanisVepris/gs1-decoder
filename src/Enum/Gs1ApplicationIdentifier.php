@@ -229,4 +229,5 @@ enum Gs1ApplicationIdentifier: string
     case CompanyInternalInformation2 = '92';
     case CompanyInternalInformation3 = '93';
     case CompanyInternalInformation4 = '94';
+    case CompanyInternalInformation5 = '95';
 }
