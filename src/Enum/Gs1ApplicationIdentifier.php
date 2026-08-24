@@ -51,6 +51,7 @@ enum Gs1ApplicationIdentifier: string
     case LogisticAreaSquareYards = '355';
     case NetWeightTroyOunces = '356';
     case NetWeightOunces = '357';
+    case NetVolumeQuarts = '360';
 
     case OrderNumber = '400';
     case Gsin = '402';
