@@ -89,6 +89,7 @@ enum Gs1ApplicationIdentifier: string
     case LogisticsVolumeCubicYards = '369';
     case CountOfTradeItems = '37';
     case AmountPayableLocalCurrency = '390';
+    case AmountPayableWithIsoCurrency = '391';
     case AmountPayableSingleMonetaryArea = '392';
     case CouponPercentageDiscount = '394';
     case AmountPayablePerUnitOfMeasure = '395';

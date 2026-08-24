@@ -98,6 +98,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::LogisticsVolumeCubicYards->value => ApplicationIdentifier\LogisticsVolumeCubicYards::class,
             Gs1ApplicationIdentifier::CountOfTradeItems->value => ApplicationIdentifier\CountOfTradeItems::class,
             Gs1ApplicationIdentifier::AmountPayableLocalCurrency->value => ApplicationIdentifier\AmountPayableLocalCurrency::class,
+            Gs1ApplicationIdentifier::AmountPayableWithIsoCurrency->value => ApplicationIdentifier\AmountPayableWithIsoCurrency::class,
             Gs1ApplicationIdentifier::AmountPayableSingleMonetaryArea->value => ApplicationIdentifier\AmountPayableSingleMonetaryArea::class,
             Gs1ApplicationIdentifier::CouponPercentageDiscount->value => ApplicationIdentifier\CouponPercentageDiscount::class,
             Gs1ApplicationIdentifier::AmountPayablePerUnitOfMeasure->value => ApplicationIdentifier\AmountPayablePerUnitOfMeasure::class,
