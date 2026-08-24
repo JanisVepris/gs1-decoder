@@ -164,6 +164,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::CatchArea->value => ApplicationIdentifier\CatchArea::class,
             Gs1ApplicationIdentifier::FirstFreezeDate->value => ApplicationIdentifier\FirstFreezeDate::class,
             Gs1ApplicationIdentifier::AquaticSpecies->value => ApplicationIdentifier\AquaticSpecies::class,
+            Gs1ApplicationIdentifier::FishingGearType->value => ApplicationIdentifier\FishingGearType::class,
         ];
     }
 }
