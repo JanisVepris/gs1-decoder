@@ -22,6 +22,7 @@ enum Gs1ApplicationIdentifier: string
     case InternalProductVariant = '20';
     case SerialNumber = '21';
     case ConsumerProductVariant = '22';
+    case ThirdPartyGtinExtension = '235';
 
     case NetWeightKg = '310';
     case LengthMetres = '311';
