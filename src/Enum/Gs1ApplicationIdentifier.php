@@ -146,4 +146,5 @@ enum Gs1ApplicationIdentifier: string
     case ReleaseDate = '4326';
     case MaximumTemperatureFahrenheit = '4330';
     case MaximumTemperatureCelsius = '4331';
+    case MinimumTemperatureFahrenheit = '4332';
 }
