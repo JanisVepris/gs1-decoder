@@ -143,3 +143,4 @@
 | 7003 | Expiration date and time |
 | 7004 | Active potency |
 | 7005 | Catch area |
+| 7006 | First freeze date |

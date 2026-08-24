@@ -179,6 +179,7 @@ class IdentifierShapeTest extends TestCase
             '7003' => ['date-time', 10, null],
             '7004' => ['variable', 1, 4],
             '7005' => ['variable', 1, 12],
+            '7006' => ['date', 6, null],
         ];
 
         // every trade and logistics measure is N6 following the decimal point position
