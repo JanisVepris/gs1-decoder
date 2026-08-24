@@ -25,6 +25,7 @@
 | 316 | Net volume, cubic metres |
 | 320 | Net weight, Pounds |
 | 321 | Length or first dimension, inches |
+| 322 | Length or first dimension, feet |
 | 330 | Logistics weight, kilograms |
 | 331 | Logistics length or first dimension, metres |
 | 332 | Logistics width, diameter, or second dimension, metres |
