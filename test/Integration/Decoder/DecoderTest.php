@@ -424,6 +424,11 @@ class DecoderTest extends TestCase
                 'englishTitle' => 'Net volume, cubic inches',
                 'expected' => 12.3,
             ],
+            'AI 365' => [
+                'code' => '365',
+                'englishTitle' => 'Net volume, cubic feet',
+                'expected' => 12.3,
+            ],
         ];
     }
 }
