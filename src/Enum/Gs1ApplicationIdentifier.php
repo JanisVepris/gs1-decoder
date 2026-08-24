@@ -27,6 +27,7 @@ enum Gs1ApplicationIdentifier: string
     case CustomerPartNumber = '241';
     case MadeToOrderVariationNumber = '242';
     case PackagingComponentNumber = '243';
+    case SecondarySerialNumber = '250';
 
     case NetWeightKg = '310';
     case LengthMetres = '311';
