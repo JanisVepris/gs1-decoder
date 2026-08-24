@@ -174,6 +174,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::ProcessorApprovalNumber1->value => ApplicationIdentifier\ProcessorApprovalNumber1::class,
             Gs1ApplicationIdentifier::ProcessorApprovalNumber2->value => ApplicationIdentifier\ProcessorApprovalNumber2::class,
             Gs1ApplicationIdentifier::ProcessorApprovalNumber3->value => ApplicationIdentifier\ProcessorApprovalNumber3::class,
+            Gs1ApplicationIdentifier::ProcessorApprovalNumber4->value => ApplicationIdentifier\ProcessorApprovalNumber4::class,
         ];
     }
 }
