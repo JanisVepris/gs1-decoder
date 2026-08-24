@@ -62,6 +62,19 @@ Concrete AIs in `src/ApplicationIdentifier/` are thin declarations — a `$code`
   decoder consume the decimal position and then read to the delimiter or `maxLength`; no decoder change needed.
 - `CurrencyAmountIdentifier` — an amount preceded by a 3-digit ISO 4217 currency code (`391`/`393`).
   `getValue()` is the amount, `getCurrencyCode()` the code.
+- `CountryPrefixedIdentifier` — a value preceded by a 3-digit ISO 3166 country code (`421`). `getValue()`
+  excludes the code, `getCountryCode()` returns it.
+- `DateTimeIdentifier` — `YYMMDDHHMM` (`4324`/`4325`). Parsed with `!ymdHi` so seconds and microseconds are
+  zeroed rather than taken from the current time; the time is *not* pushed to end-of-day like `DateIdentifier`.
+- `TemperatureIdentifier` — `N6+X1` (`4330`-`4333`): six digits with one implied decimal place plus an
+  optional trailing `-`. `getValue()` is a signed float, `isNegative()` reports the sign. It extends
+  `BaseIdentifier`, not `VariableLengthIdentifier`, because a subclass cannot narrow that class's
+  `string $value` to `float`.
+
+Each of these shapes has a `Contract/` interface, and `IdentifierShapeTest::kindOf()` uses those interfaces
+to name the kind. Adding a shape means adding an interface, a `kindOf()` branch, and a `payloadFor()` branch
+in `EveryIdentifierDecodesTest` — that last one is easy to forget, and the generic decode test will fail
+loudly for the new identifier if you do.
 
 `Contract/` interfaces are what the decoder branches on, not the abstracts — a custom AI only needs to implement `ApplicationIdentifierInterface` (plus the decimal/variable-length interfaces to get that behavior).
 

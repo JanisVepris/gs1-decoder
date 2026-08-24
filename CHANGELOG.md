@@ -24,6 +24,20 @@ Application identifier codes are no longer plain strings. Every code is now a ca
   with troy-ounce and ounce weights (`350`-`357`); and trade and logistic volumes (`360`-`369`). All are
   decimal identifiers, so the digit following the code is the decimal point position. Cases carrying a
   `Logistics` prefix distinguish these from their trade counterparts in the `31nn`/`32nn` ranges.
+- Support for the 34 remaining AIs beginning with `4`: `401` GINC, `420` and `421` ship-to postal codes,
+  the full `4300`-`4326` shipping and return address block (company, contact, address, suburb, locality,
+  region, country code, telephone, GEO location, service description, the dangerous goods / authority to
+  leave / signature required flags, the not-before and not-after delivery date-times and the release date),
+  and the `4330`-`4333` minimum and maximum temperatures. The `4nn` range is now complete.
+- `Abstract\CountryPrefixedIdentifier` and `Contract\CountryPrefixedIdentifierInterface` for values
+  preceded by a three digit ISO 3166 country code (`421`). `getValue()` returns the value without the
+  country code, `getCountryCode()` returns the code, and `toArray()` gains a `countryCode` key.
+- `Abstract\DateTimeIdentifier` and `Contract\DateTimeIdentifierInterface` for `YYMMDDHHMM` identifiers
+  (`4324`, `4325`). The time comes from the data, so unlike `DateIdentifier` it is kept as given rather
+  than pushed to the end of the day; seconds and microseconds are zeroed.
+- `Abstract\TemperatureIdentifier` and `Contract\TemperatureIdentifierInterface` for the `N6+X1`
+  temperatures (`4330`-`4333`). `getValue()` returns a signed float with the one implied decimal place
+  applied, `isNegative()` reports the trailing sign character, and `toArray()` gains a `negative` key.
 - Support for the 8 remaining AIs beginning with `3`: `30` variable count of items and `37` count of trade
   items (both `N..8`), the amount payable AIs `390` and `392` (`N..15`), `391` and `393` (`N3+N..15`, an ISO
   4217 currency code followed by the amount), `394` coupon percentage discount (`N4`) and `395` amount
