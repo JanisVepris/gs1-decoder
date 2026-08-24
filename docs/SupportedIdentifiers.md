@@ -113,3 +113,4 @@
 | 4304 | Ship to / Deliver to suburb |
 | 4305 | Ship to / Deliver to locality |
 | 4306 | Ship to / Deliver to region |
+| 4307 | Ship to / Deliver to country code |
