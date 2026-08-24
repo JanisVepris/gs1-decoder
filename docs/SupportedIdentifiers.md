@@ -29,6 +29,7 @@
 | 340 | Gross weight, Pounds |
 | 341 | Length or first dimension, inches, logistic |
 | 342 | Length or first dimension, feet, logistic |
+| 343 | Length or first dimension, yards, logistic |
 | 400 | Order number |
 | 402 | Global Shipment Identification Number (GSIN) |
 | 403 | Routing code (Route) |
