@@ -156,4 +156,5 @@ enum Gs1ApplicationIdentifier: string
     case FirstFreezeDate = '7006';
     case AquaticSpecies = '7008';
     case FishingGearType = '7009';
+    case ProductionMethod = '7010';
 }

@@ -146,3 +146,4 @@
 | 7006 | First freeze date |
 | 7008 | Species for fishery purposes |
 | 7009 | Fishing gear type |
+| 7010 | Production method |
