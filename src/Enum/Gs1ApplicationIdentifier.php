@@ -144,4 +144,5 @@ enum Gs1ApplicationIdentifier: string
     case NotBeforeDeliveryDateTime = '4324';
     case NotAfterDeliveryDateTime = '4325';
     case ReleaseDate = '4326';
+    case MaximumTemperatureFahrenheit = '4330';
 }

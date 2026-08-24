@@ -153,6 +153,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::NotBeforeDeliveryDateTime->value => ApplicationIdentifier\NotBeforeDeliveryDateTime::class,
             Gs1ApplicationIdentifier::NotAfterDeliveryDateTime->value => ApplicationIdentifier\NotAfterDeliveryDateTime::class,
             Gs1ApplicationIdentifier::ReleaseDate->value => ApplicationIdentifier\ReleaseDate::class,
+            Gs1ApplicationIdentifier::MaximumTemperatureFahrenheit->value => ApplicationIdentifier\MaximumTemperatureFahrenheit::class,
         ];
     }
 }

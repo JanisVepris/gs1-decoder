@@ -134,3 +134,4 @@
 | 4324 | Not before delivery date and time |
 | 4325 | Not after delivery date and time |
 | 4326 | Release date |
+| 4330 | Maximum temperature in Fahrenheit |
