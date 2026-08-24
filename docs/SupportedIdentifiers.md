@@ -20,6 +20,7 @@
 | 240 | Additional product identification assigned by the manufacturer |
 | 241 | Customer part number |
 | 242 | Made-to-Order variation number |
+| 243 | Packaging component number |
 | 310 | Net weight, KG |
 | 311 | Length or first dimension, metres |
 | 312 | Width, diameter, or second dimension, metres |
