@@ -192,6 +192,7 @@ enum Gs1ApplicationIdentifier: string
     case ProtocolId = '7240';
     case AidcMediaType = '7241';
     case VersionControlNumber = '7242';
+    case DateOfBirth = '7250';
     case BiologicalSex = '7252';
     case FamilyName = '7253';
     case GivenName = '7254';

@@ -201,6 +201,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::ProtocolId->value => ApplicationIdentifier\ProtocolId::class,
             Gs1ApplicationIdentifier::AidcMediaType->value => ApplicationIdentifier\AidcMediaType::class,
             Gs1ApplicationIdentifier::VersionControlNumber->value => ApplicationIdentifier\VersionControlNumber::class,
+            Gs1ApplicationIdentifier::DateOfBirth->value => ApplicationIdentifier\DateOfBirth::class,
             Gs1ApplicationIdentifier::BiologicalSex->value => ApplicationIdentifier\BiologicalSex::class,
             Gs1ApplicationIdentifier::FamilyName->value => ApplicationIdentifier\FamilyName::class,
             Gs1ApplicationIdentifier::GivenName->value => ApplicationIdentifier\GivenName::class,

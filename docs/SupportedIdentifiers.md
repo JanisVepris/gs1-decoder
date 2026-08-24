@@ -182,6 +182,7 @@
 | 7240 | Protocol ID |
 | 7241 | AIDC media type |
 | 7242 | Version Control Number (VCN) |
+| 7250 | Date of birth |
 | 7252 | Biological sex |
 | 7253 | Family name of person |
 | 7254 | Given name of person |
