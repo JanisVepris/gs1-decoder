@@ -216,4 +216,5 @@ enum Gs1ApplicationIdentifier: string
     case Gmn = '8013';
     case Mudi = '8014';
     case GsrnProvider = '8017';
+    case GsrnRecipient = '8018';
 }

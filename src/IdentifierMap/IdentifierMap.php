@@ -225,6 +225,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::Gmn->value => ApplicationIdentifier\Gmn::class,
             Gs1ApplicationIdentifier::Mudi->value => ApplicationIdentifier\Mudi::class,
             Gs1ApplicationIdentifier::GsrnProvider->value => ApplicationIdentifier\GsrnProvider::class,
+            Gs1ApplicationIdentifier::GsrnRecipient->value => ApplicationIdentifier\GsrnRecipient::class,
         ];
     }
 }
