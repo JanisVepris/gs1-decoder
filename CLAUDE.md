@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-`janisvepris/gs1-decoder` — a zero-dependency PHP library that decodes GS1 barcode strings into typed application identifier (AI) objects. Requires PHP `^8.2`; CI runs on 8.2 and PHPStan is pinned to `phpVersion: 80200`, so avoid syntax newer than 8.2 even if the local CLI is newer.
+`janisvepris/gs1-decoder` — a zero-dependency PHP library that decodes GS1 barcode strings into typed application identifier (AI) objects. Requires PHP `^8.2`; CI runs `cs`, `stan` and `test` against 8.2, 8.3, 8.4 and 8.5, and PHPStan is pinned to `phpVersion: 80200`, so avoid syntax newer than 8.2 even if the local CLI is newer. `composer.lock` is deliberately not tracked, so each CI job resolves the dev dependencies its own PHP version supports.
 
 Namespace is `Janisvepris\Gs1Decoder\` → `src/`, tests are `Janisvepris\Gs1Decoder\Test\` → `test/`. The entry point is `Decoder\Decoder`.
 
