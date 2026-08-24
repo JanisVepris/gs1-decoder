@@ -234,4 +234,24 @@ class DecoderTest extends TestCase
 
         static::assertTrue($result->hasIdentifier(Gs1ApplicationIdentifier::Gtin));
     }
+
+    public function testCountrySubdivisionOfOriginIdentifier(): void
+    {
+        $subject = new Decoder();
+
+        $input = Gs1ApplicationIdentifier::CountrySubdivisionOfOrigin->value.'CA[FNC1]'
+            .Gs1ApplicationIdentifier::Gtin->value.'98410843114508';
+
+        $result = $subject->decode($input);
+
+        static::assertSame($input, $result->getRawValue());
+        static::assertSame(2, $result->getIdentifierCount());
+
+        static::assertTrue($result->hasIdentifier(Gs1ApplicationIdentifier::CountrySubdivisionOfOrigin));
+        $identifier = $result->getIdentifier(Gs1ApplicationIdentifier::CountrySubdivisionOfOrigin);
+        static::assertNotNull($identifier);
+        static::assertSame('CA', $identifier->getValue());
+
+        static::assertTrue($result->hasIdentifier(Gs1ApplicationIdentifier::Gtin));
+    }
 }

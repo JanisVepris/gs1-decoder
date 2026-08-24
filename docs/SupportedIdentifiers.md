@@ -36,3 +36,4 @@
 | 424 | Country of processing |
 | 425 | Country of disassembly |
 | 426 | Country covering full process chain |
+| 427 | Country subdivision of origin code |

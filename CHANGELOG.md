@@ -17,6 +17,8 @@ Application identifier codes are no longer plain strings. Every code is now a ca
   application identifier codes.
 - Support for AI `426`, country covering full process chain, as `CountryCoveringFullProcessChain`
   (fixed length 3).
+- Support for AI `427`, country subdivision of origin code, as `CountrySubdivisionOfOrigin`
+  (alphanumeric, variable length 1-3).
 
 ### Changed
 

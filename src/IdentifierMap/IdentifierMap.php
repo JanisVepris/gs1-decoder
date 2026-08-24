@@ -55,6 +55,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::CountryOfProcessing->value => ApplicationIdentifier\CountryOfProcessing::class,
             Gs1ApplicationIdentifier::CountryOfDisassembly->value => ApplicationIdentifier\CountryOfDisassembly::class,
             Gs1ApplicationIdentifier::CountryCoveringFullProcessChain->value => ApplicationIdentifier\CountryCoveringFullProcessChain::class,
+            Gs1ApplicationIdentifier::CountrySubdivisionOfOrigin->value => ApplicationIdentifier\CountrySubdivisionOfOrigin::class,
         ];
     }
 }
