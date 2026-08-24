@@ -228,6 +228,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::GsrnRecipient->value => ApplicationIdentifier\GsrnRecipient::class,
             Gs1ApplicationIdentifier::ServiceRelationInstanceNumber->value => ApplicationIdentifier\ServiceRelationInstanceNumber::class,
             Gs1ApplicationIdentifier::PaymentSlipReferenceNumber->value => ApplicationIdentifier\PaymentSlipReferenceNumber::class,
+            Gs1ApplicationIdentifier::DigitalSignature->value => ApplicationIdentifier\DigitalSignature::class,
         ];
     }
 }
