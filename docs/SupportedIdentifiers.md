@@ -213,3 +213,4 @@
 | 8110 | Coupon code identification for use in North America |
 | 8111 | Loyalty points of a coupon |
 | 8112 | Positive offer file coupon code identification for use in North America |
+| 8200 | Extended packaging URL |
