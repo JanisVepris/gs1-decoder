@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Releases before `2.0.0` predate this file; see the [git tags](https://github.com/JanisVepris/gs1-decoder/tags).
 
-## [2.0.0] - 2026-08-23
+## [2.0.0] - 2026-08-24
 
 Application identifier codes are no longer plain strings. Every code is now a case of the
 `Gs1ApplicationIdentifier` enum, which is what the decoder, the barcode and the identifier map speak.
