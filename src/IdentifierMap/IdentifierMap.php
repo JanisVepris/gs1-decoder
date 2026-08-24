@@ -193,6 +193,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::CertificationReference2->value => ApplicationIdentifier\CertificationReference2::class,
             Gs1ApplicationIdentifier::CertificationReference3->value => ApplicationIdentifier\CertificationReference3::class,
             Gs1ApplicationIdentifier::CertificationReference4->value => ApplicationIdentifier\CertificationReference4::class,
+            Gs1ApplicationIdentifier::CertificationReference5->value => ApplicationIdentifier\CertificationReference5::class,
             Gs1ApplicationIdentifier::ProtocolId->value => ApplicationIdentifier\ProtocolId::class,
             Gs1ApplicationIdentifier::AidcMediaType->value => ApplicationIdentifier\AidcMediaType::class,
             Gs1ApplicationIdentifier::VersionControlNumber->value => ApplicationIdentifier\VersionControlNumber::class,
