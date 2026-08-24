@@ -187,4 +187,5 @@ enum Gs1ApplicationIdentifier: string
     case GivenName = '7254';
     case NameSuffix = '7255';
     case FullName = '7256';
+    case PersonAddress = '7257';
 }
