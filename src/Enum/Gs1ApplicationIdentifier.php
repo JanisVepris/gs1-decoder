@@ -137,4 +137,5 @@ enum Gs1ApplicationIdentifier: string
     case ReturnToPostalCode = '4318';
     case ReturnToTelephoneNumber = '4319';
     case ServiceCodeDescription = '4320';
+    case DangerousGoodsFlag = '4321';
 }

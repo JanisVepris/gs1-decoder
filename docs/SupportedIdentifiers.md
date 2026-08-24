@@ -127,3 +127,4 @@
 | 4318 | Return to postal code |
 | 4319 | Return to telephone number |
 | 4320 | Service code description |
+| 4321 | Dangerous goods flag |

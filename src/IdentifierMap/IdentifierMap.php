@@ -146,6 +146,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::ReturnToPostalCode->value => ApplicationIdentifier\ReturnToPostalCode::class,
             Gs1ApplicationIdentifier::ReturnToTelephoneNumber->value => ApplicationIdentifier\ReturnToTelephoneNumber::class,
             Gs1ApplicationIdentifier::ServiceCodeDescription->value => ApplicationIdentifier\ServiceCodeDescription::class,
+            Gs1ApplicationIdentifier::DangerousGoodsFlag->value => ApplicationIdentifier\DangerousGoodsFlag::class,
         ];
     }
 }
