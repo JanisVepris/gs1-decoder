@@ -279,6 +279,11 @@ class DecoderTest extends TestCase
     public static function dpTestMeasureIdentifier(): array
     {
         return [
+            'AI 311' => [
+                'code' => '311',
+                'englishTitle' => 'Length or first dimension, metres',
+                'expected' => 12.3,
+            ],
             'AI 331' => [
                 'code' => '331',
                 'englishTitle' => 'Length or first dimension, metres, logistic',

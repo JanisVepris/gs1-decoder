@@ -17,6 +17,7 @@
 | 21 | Serial number |
 | 22 | Consumer product variant |
 | 310 | Net weight, KG |
+| 311 | Length or first dimension, metres |
 | 320 | Net weight, Pounds |
 | 330 | Gross weight, KG |
 | 331 | Length or first dimension, metres, logistic |
