@@ -394,6 +394,11 @@ class DecoderTest extends TestCase
                 'englishTitle' => 'Net weight, troy ounces',
                 'expected' => 12.3,
             ],
+            'AI 357' => [
+                'code' => '357',
+                'englishTitle' => 'Net weight (or volume), ounces',
+                'expected' => 12.3,
+            ],
         ];
     }
 }

@@ -43,6 +43,7 @@
 | 354 | Area, square feet, logistic |
 | 355 | Area, square yards, logistic |
 | 356 | Net weight, troy ounces |
+| 357 | Net weight (or volume), ounces |
 | 400 | Order number |
 | 402 | Global Shipment Identification Number (GSIN) |
 | 403 | Routing code (Route) |
