@@ -169,3 +169,4 @@
 | 714 | National Healthcare Reimbursement Number (NHRN) - Portugal AIM |
 | 715 | National Healthcare Reimbursement Number (NHRN) - United States NDC |
 | 716 | National Healthcare Reimbursement Number (NHRN) - Italy AIC |
+| 7240 | Protocol ID |
