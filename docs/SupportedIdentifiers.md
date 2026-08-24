@@ -125,3 +125,4 @@
 | 4316 | Return to region |
 | 4317 | Return to country code |
 | 4318 | Return to postal code |
+| 4319 | Return to telephone number |
