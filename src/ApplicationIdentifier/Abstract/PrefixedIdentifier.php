@@ -20,9 +20,14 @@ abstract class PrefixedIdentifier extends VariableLengthIdentifier implements Pr
     protected int $prefixLength;
     protected string $prefix;
 
+    /** AI 8003 carries an optional serial after its prefix; the rest require a value. */
+    protected bool $requiresValueAfterPrefix = true;
+
     public function setValue(string $value): self
     {
-        if (strlen($value) <= $this->prefixLength) {
+        $minimumLength = $this->requiresValueAfterPrefix ? $this->prefixLength + 1 : $this->prefixLength;
+
+        if (strlen($value) < $minimumLength) {
             throw PrefixedIdentifierException::missingValue($this->getCode()->value, $value);
         }
 

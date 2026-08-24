@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Janisvepris\Gs1Decoder\Test\Unit\ApplicationIdentifier;
 
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Abstract\AssetTypePrefixedIdentifier;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\ApplicationIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\CertificationReferenceIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\CountryPrefixedIdentifierInterface;
@@ -290,6 +291,9 @@ class IdentifierShapeTest extends TestCase
         }
         if ($identifier instanceof TemperatureIdentifierInterface) {
             return 'temperature';
+        }
+        if ($identifier instanceof AssetTypePrefixedIdentifier) {
+            return 'asset-type-prefixed';
         }
         if ($identifier instanceof CountryPrefixedIdentifierInterface) {
             return 'country-prefixed';

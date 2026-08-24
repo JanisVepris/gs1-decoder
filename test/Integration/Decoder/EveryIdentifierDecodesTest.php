@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Janisvepris\Gs1Decoder\Test\Integration\Decoder;
 
 use DateTime;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Abstract\AssetTypePrefixedIdentifier;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\ApplicationIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\CertificationReferenceIdentifierInterface;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\CountryPrefixedIdentifierInterface;
@@ -123,6 +124,10 @@ class EveryIdentifierDecodesTest extends TestCase
 
         if ($identifier instanceof TemperatureIdentifierInterface) {
             return ['000123[FNC1]', 12.3];
+        }
+
+        if ($identifier instanceof AssetTypePrefixedIdentifier) {
+            return ['01234567890123SERIAL[FNC1]', 'SERIAL'];
         }
 
         if ($identifier instanceof CountryPrefixedIdentifierInterface) {
