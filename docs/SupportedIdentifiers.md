@@ -167,3 +167,4 @@
 | 712 | National Healthcare Reimbursement Number (NHRN) - Spain CN |
 | 713 | National Healthcare Reimbursement Number (NHRN) - Brazil DRN |
 | 714 | National Healthcare Reimbursement Number (NHRN) - Portugal AIM |
+| 715 | National Healthcare Reimbursement Number (NHRN) - United States NDC |
