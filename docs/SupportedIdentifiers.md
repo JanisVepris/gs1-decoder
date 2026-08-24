@@ -173,3 +173,4 @@
 | 7241 | AIDC media type |
 | 7242 | Version Control Number (VCN) |
 | 7252 | Biological sex |
+| 7253 | Family name of person |

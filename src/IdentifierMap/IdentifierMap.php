@@ -192,6 +192,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::AidcMediaType->value => ApplicationIdentifier\AidcMediaType::class,
             Gs1ApplicationIdentifier::VersionControlNumber->value => ApplicationIdentifier\VersionControlNumber::class,
             Gs1ApplicationIdentifier::BiologicalSex->value => ApplicationIdentifier\BiologicalSex::class,
+            Gs1ApplicationIdentifier::FamilyName->value => ApplicationIdentifier\FamilyName::class,
         ];
     }
 }
