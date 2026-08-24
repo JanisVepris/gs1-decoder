@@ -180,4 +180,5 @@ enum Gs1ApplicationIdentifier: string
     case NhrnUnitedStatesNdc = '715';
     case NhrnItalyAic = '716';
     case ProtocolId = '7240';
+    case AidcMediaType = '7241';
 }
