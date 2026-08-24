@@ -21,6 +21,7 @@
 | 330 | Gross weight, KG |
 | 331 | Length or first dimension, metres, logistic |
 | 332 | Width, diameter, or second dimension, metres, logistic |
+| 333 | Depth, thickness, height, or third dimension, metres, logistic |
 | 340 | Gross weight, Pounds |
 | 400 | Order number |
 | 402 | Global Shipment Identification Number (GSIN) |
