@@ -31,7 +31,9 @@ foreach ($aiClasses as $aiClass) {
 }
 
 usort($rows, static function (array $a, array $b) {
-    return $a['code'] <=> $b['code'];
+    // Codes are digit strings, not numbers - `<=>` would compare them numerically and put AI 30
+    // between 22 and 235. Sorting as strings matches the GS1 AI table, where 30 follows 255.
+    return strcmp($a['code'], $b['code']);
 });
 
 foreach ($rows as $row) {

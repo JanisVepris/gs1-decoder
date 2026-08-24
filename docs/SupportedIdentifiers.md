@@ -16,8 +16,6 @@
 | 20 | Internal product variant |
 | 21 | Serial number |
 | 22 | Consumer product variant |
-| 30 | Variable count of items |
-| 37 | Count of trade items or trade item pieces contained in a logistic unit |
 | 235 | Third party controlled, serialised extension of GTIN (TPX) |
 | 240 | Additional product identification assigned by the manufacturer |
 | 241 | Customer part number |
@@ -28,6 +26,7 @@
 | 253 | Global Document Type Identifier (GDTI) |
 | 254 | GLN extension component |
 | 255 | Global Coupon Number (GCN) |
+| 30 | Variable count of items |
 | 310 | Net weight, KG |
 | 311 | Length or first dimension, metres |
 | 312 | Width, diameter, or second dimension, metres |
@@ -81,6 +80,7 @@
 | 367 | Logistics volume, cubic inches |
 | 368 | Logistics volume, cubic feet |
 | 369 | Logistics volume, cubic yards |
+| 37 | Count of trade items or trade item pieces contained in a logistic unit |
 | 400 | Order number |
 | 402 | Global Shipment Identification Number (GSIN) |
 | 403 | Routing code (Route) |
