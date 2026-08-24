@@ -130,4 +130,5 @@ enum Gs1ApplicationIdentifier: string
     case ReturnToContact = '4311';
     case ReturnToAddressLine1 = '4312';
     case ReturnToAddressLine2 = '4313';
+    case ReturnToSuburb = '4314';
 }

@@ -139,6 +139,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::ReturnToContact->value => ApplicationIdentifier\ReturnToContact::class,
             Gs1ApplicationIdentifier::ReturnToAddressLine1->value => ApplicationIdentifier\ReturnToAddressLine1::class,
             Gs1ApplicationIdentifier::ReturnToAddressLine2->value => ApplicationIdentifier\ReturnToAddressLine2::class,
+            Gs1ApplicationIdentifier::ReturnToSuburb->value => ApplicationIdentifier\ReturnToSuburb::class,
         ];
     }
 }
