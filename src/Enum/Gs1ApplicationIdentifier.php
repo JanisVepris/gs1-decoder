@@ -142,5 +142,6 @@ enum Gs1ApplicationIdentifier: string
     case AuthorityToLeaveFlag = '4322';
     case SignatureRequiredFlag = '4323';
     case NotBeforeDeliveryDateTime = '4324';
+    case NotAfterDeliveryDateTime = '4325';
     case ReleaseDate = '4326';
 }
