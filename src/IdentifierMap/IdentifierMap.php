@@ -169,6 +169,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::RefurbishmentLotId->value => ApplicationIdentifier\RefurbishmentLotId::class,
             Gs1ApplicationIdentifier::FunctionalStatus->value => ApplicationIdentifier\FunctionalStatus::class,
             Gs1ApplicationIdentifier::RevisionStatus->value => ApplicationIdentifier\RevisionStatus::class,
+            Gs1ApplicationIdentifier::GiaiOfAssembly->value => ApplicationIdentifier\GiaiOfAssembly::class,
         ];
     }
 }

@@ -160,4 +160,5 @@ enum Gs1ApplicationIdentifier: string
     case RefurbishmentLotId = '7020';
     case FunctionalStatus = '7021';
     case RevisionStatus = '7022';
+    case GiaiOfAssembly = '7023';
 }
