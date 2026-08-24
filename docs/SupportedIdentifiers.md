@@ -18,6 +18,7 @@
 | 22 | Consumer product variant |
 | 235 | Third party controlled, serialised extension of GTIN (TPX) |
 | 240 | Additional product identification assigned by the manufacturer |
+| 241 | Customer part number |
 | 310 | Net weight, KG |
 | 311 | Length or first dimension, metres |
 | 312 | Width, diameter, or second dimension, metres |
