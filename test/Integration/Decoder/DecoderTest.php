@@ -255,8 +255,8 @@ class DecoderTest extends TestCase
         static::assertTrue($result->hasIdentifier(Gs1ApplicationIdentifier::Gtin));
     }
 
-    #[DataProvider('dpTestLogisticMeasureIdentifier')]
-    public function testLogisticMeasureIdentifier(string $code, string $englishTitle, float $expected): void
+    #[DataProvider('dpTestMeasureIdentifier')]
+    public function testMeasureIdentifier(string $code, string $englishTitle, float $expected): void
     {
         $identifierCode = Gs1ApplicationIdentifier::tryFrom($code);
 
@@ -276,7 +276,7 @@ class DecoderTest extends TestCase
     }
 
     /** @return array<string, array{code: string, englishTitle: string, expected: float}> */
-    public static function dpTestLogisticMeasureIdentifier(): array
+    public static function dpTestMeasureIdentifier(): array
     {
         return [
             'AI 331' => [
