@@ -135,3 +135,4 @@
 | 4325 | Not after delivery date and time |
 | 4326 | Release date |
 | 4330 | Maximum temperature in Fahrenheit |
+| 4331 | Maximum temperature in Celsius |

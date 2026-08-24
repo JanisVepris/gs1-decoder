@@ -145,4 +145,5 @@ enum Gs1ApplicationIdentifier: string
     case NotAfterDeliveryDateTime = '4325';
     case ReleaseDate = '4326';
     case MaximumTemperatureFahrenheit = '4330';
+    case MaximumTemperatureCelsius = '4331';
 }
