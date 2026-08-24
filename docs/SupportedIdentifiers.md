@@ -19,6 +19,7 @@
 | 310 | Net weight, KG |
 | 320 | Net weight, Pounds |
 | 330 | Gross weight, KG |
+| 331 | Length or first dimension, metres, logistic |
 | 340 | Gross weight, Pounds |
 | 400 | Order number |
 | 402 | Global Shipment Identification Number (GSIN) |

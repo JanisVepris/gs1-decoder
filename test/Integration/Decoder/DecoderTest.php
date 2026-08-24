@@ -254,4 +254,36 @@ class DecoderTest extends TestCase
 
         static::assertTrue($result->hasIdentifier(Gs1ApplicationIdentifier::Gtin));
     }
+
+    #[DataProvider('dpTestLogisticMeasureIdentifier')]
+    public function testLogisticMeasureIdentifier(string $code, string $englishTitle, float $expected): void
+    {
+        $identifierCode = Gs1ApplicationIdentifier::tryFrom($code);
+
+        static::assertNotNull($identifierCode, sprintf('AI "%s" is not a known application identifier', $code));
+
+        $subject = new Decoder();
+
+        $result = $subject->decode($code.'1000123');
+
+        static::assertSame(1, $result->getIdentifierCount());
+
+        $identifier = $result->getIdentifier($identifierCode);
+
+        static::assertNotNull($identifier);
+        static::assertSame($expected, $identifier->getValue());
+        static::assertSame($englishTitle, $identifier->getEnglishTitle());
+    }
+
+    /** @return array<string, array{code: string, englishTitle: string, expected: float}> */
+    public static function dpTestLogisticMeasureIdentifier(): array
+    {
+        return [
+            'AI 331' => [
+                'code' => '331',
+                'englishTitle' => 'Length or first dimension, metres, logistic',
+                'expected' => 12.3,
+            ],
+        ];
+    }
 }
