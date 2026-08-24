@@ -159,3 +159,4 @@
 | 7035 | Approval number of processor with ISO country code (5) |
 | 7036 | Approval number of processor with ISO country code (6) |
 | 7037 | Approval number of processor with ISO country code (7) |
+| 7038 | Approval number of processor with ISO country code (8) |
