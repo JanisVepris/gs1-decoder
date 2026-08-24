@@ -57,6 +57,11 @@ Concrete AIs in `src/ApplicationIdentifier/` are thin declarations — a `$code`
 - `DateIdentifier` — `DateTime` value, fixed length 6, parsed as `ymd`; a `DD` of `00` resolves to the last day of the month, and the time is always pushed to `23:59:59.999999`
 - `DecimalIdentifier` — `float` value; the value is divided by `10 ** decimalPosition`, and `setValue()` throws if the decimal position was not set first
 - `VariableLengthIdentifier` — `string` value, `$minLength`/`$maxLength`
+- `VariableLengthDecimalIdentifier` — `float` value that is *also* variable length (the amount AIs `390`/`392`).
+  Implementing both `DecimalIdentifierInterface` and `VariableLengthIdentifierInterface` is what makes the
+  decoder consume the decimal position and then read to the delimiter or `maxLength`; no decoder change needed.
+- `CurrencyAmountIdentifier` — an amount preceded by a 3-digit ISO 4217 currency code (`391`/`393`).
+  `getValue()` is the amount, `getCurrencyCode()` the code.
 
 `Contract/` interfaces are what the decoder branches on, not the abstracts — a custom AI only needs to implement `ApplicationIdentifierInterface` (plus the decimal/variable-length interfaces to get that behavior).
 

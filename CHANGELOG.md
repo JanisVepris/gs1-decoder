@@ -24,6 +24,16 @@ Application identifier codes are no longer plain strings. Every code is now a ca
   with troy-ounce and ounce weights (`350`-`357`); and trade and logistic volumes (`360`-`369`). All are
   decimal identifiers, so the digit following the code is the decimal point position. Cases carrying a
   `Logistics` prefix distinguish these from their trade counterparts in the `31nn`/`32nn` ranges.
+- Support for the 8 remaining AIs beginning with `3`: `30` variable count of items and `37` count of trade
+  items (both `N..8`), the amount payable AIs `390` and `392` (`N..15`), `391` and `393` (`N3+N..15`, an ISO
+  4217 currency code followed by the amount), `394` coupon percentage discount (`N4`) and `395` amount
+  payable per unit of measure (`N6`). The `3nn` range is now complete.
+- `Abstract\VariableLengthDecimalIdentifier` for identifiers that carry both a decimal point position and a
+  variable length, which no previous abstract covered.
+- `Abstract\CurrencyAmountIdentifier` and `Contract\CurrencyIdentifierInterface` for amounts preceded by an
+  ISO 4217 currency code. `getValue()` returns the amount as a float and `getCurrencyCode()` returns the
+  three digit code; `toArray()` gains a `currencyCode` key. A field with no amount after the currency code
+  throws `CurrencyIdentifierException`, which the decoder skips like any other malformed field.
 - Support for the 10 remaining AIs beginning with `2`, all variable length: `235` third party controlled
   serialised GTIN extension (TPX), `240` additional product identification, `241` customer part number,
   `242` Made-to-Order variation number, `243` packaging component number, `250` secondary serial number,
@@ -72,6 +82,13 @@ $decoded->getIdentifier(Gs1ApplicationIdentifier::Gtin)->getValue();
 
 ### Fixed
 
+- `Util\AiFinder::all()` scanned every declared class, so a concrete identifier declared outside
+  `src/ApplicationIdentifier/` — a test double or an anonymous subclass — was reported as a supported
+  identifier and would have been written into `docs/SupportedIdentifiers.md`. It now returns only the
+  identifiers declared in that directory.
+- `docs/SupportedIdentifiers.md` was sorted with `<=>`, which compares numeric strings as numbers and so
+  placed AI `30` between `22` and `235`. Codes now sort as digit strings, matching the GS1 AI table, where
+  `30` follows `255` and `37` follows `369`.
 - AI `402` (GSIN) was declared as 14 digits instead of the 17 the GS1 General Specifications require, so a
   real GSIN was silently truncated and its last three digits were left to be mis-parsed as a further
   identifier. Present since `1.0.0`.
