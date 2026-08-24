@@ -218,4 +218,5 @@ enum Gs1ApplicationIdentifier: string
     case GsrnProvider = '8017';
     case GsrnRecipient = '8018';
     case ServiceRelationInstanceNumber = '8019';
+    case PaymentSlipReferenceNumber = '8020';
 }

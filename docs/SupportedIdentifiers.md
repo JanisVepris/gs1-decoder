@@ -208,3 +208,4 @@
 | 8017 | Global Service Relation Number (GSRN) - provider |
 | 8018 | Global Service Relation Number (GSRN) - recipient |
 | 8019 | Service Relation Instance Number (SRIN) |
+| 8020 | Payment slip reference number |
