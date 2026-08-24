@@ -721,4 +721,27 @@ class DecoderTest extends TestCase
             ],
         ];
     }
+
+    /**
+     * The scan stops growing a candidate identifier code at Decoder::MAX_IDENTIFIER_CODE_LENGTH characters.
+     * A longer code added to the enum would therefore never be found, so the constant has to keep up.
+     */
+    public function testTheLongestIdentifierCodeIsNotLongerThanTheScanLookahead(): void
+    {
+        $longest = 0;
+
+        foreach (Gs1ApplicationIdentifier::cases() as $case) {
+            $longest = max($longest, strlen($case->value));
+        }
+
+        static::assertSame(
+            Decoder::MAX_IDENTIFIER_CODE_LENGTH,
+            $longest,
+            sprintf(
+                'The longest identifier code is %d characters but the scan only looks %d ahead.',
+                $longest,
+                Decoder::MAX_IDENTIFIER_CODE_LENGTH,
+            ),
+        );
+    }
 }

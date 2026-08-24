@@ -13,10 +13,17 @@ use Janisvepris\Gs1Decoder\Exception\Decoder\NotEnoughCharactersException;
 use Janisvepris\Gs1Decoder\Exception\Gs1DecoderException;
 use Janisvepris\Gs1Decoder\IdentifierMap\Contract\IdentifierMapInterface;
 use Janisvepris\Gs1Decoder\IdentifierMap\IdentifierMap;
-use Janisvepris\Gs1Decoder\Util\Str;
 
 class Decoder
 {
+    /**
+     * The longest application identifier code there is. No candidate longer than this can ever resolve, so
+     * the scan stops growing one at this point instead of walking the rest of the barcode.
+     *
+     * `DecoderTest::testTheLongestIdentifierCodeIsNotLongerThanTheScanLookahead` keeps this honest.
+     */
+    public const MAX_IDENTIFIER_CODE_LENGTH = 4;
+
     private IdentifierMapInterface $identifierMap;
     private string $delimiter = '[FNC1]';
 
@@ -27,28 +34,31 @@ class Decoder
 
     public function decode(string $barcode): Barcode
     {
-        $rawBarcode = $barcode;
+        $parsedBarcode = new Barcode($barcode);
 
-        $parsedBarcode = new Barcode($rawBarcode);
+        $length = strlen($barcode);
+        $position = 0;
 
-        while (strlen($barcode) > 0) {
-            $identifier = $this->findNextIdentifier($barcode);
+        while ($position < $length) {
+            $identifier = $this->findNextIdentifier($barcode, $position);
 
             if ($identifier === null) {
                 break;
             }
 
             if ($identifier instanceof DecimalIdentifierInterface) {
-                if (strlen($barcode) === 0) {
+                if ($position >= $length) {
                     break;
                 }
 
-                $decimalPosition = (int) Str::shift($barcode);
+                $decimalPosition = (int) $barcode[$position];
+                ++$position;
+
                 $identifier->setDecimalPosition($decimalPosition);
             }
 
             try {
-                $value = $this->getIdentifierValue($identifier, $barcode);
+                $value = $this->getIdentifierValue($identifier, $barcode, $position);
 
                 if ($value === '') {
                     continue;
@@ -89,52 +99,79 @@ class Decoder
         return $this;
     }
 
-    private function findNextIdentifier(string &$barcode): ?ApplicationIdentifierInterface
+    /**
+     * Resolves the identifier starting at $position, advancing $position past its code.
+     *
+     * The candidate grows a character at a time and the shortest match wins, so a two-character code shadows
+     * every longer code starting with it. A code the map does not hold is not a match, which lets a longer
+     * code behind it resolve instead. Nothing matching within the lookahead means the rest of the barcode is
+     * unreadable, since the scan has no way to resynchronise.
+     */
+    private function findNextIdentifier(string $barcode, int &$position): ?ApplicationIdentifierInterface
     {
-        $candidate = '';
+        $lookahead = min(self::MAX_IDENTIFIER_CODE_LENGTH, strlen($barcode) - $position);
 
-        while (strlen($barcode) > 0) {
-            $candidate .= Str::shift($barcode);
+        for ($codeLength = 1; $codeLength <= $lookahead; ++$codeLength) {
+            $identifierCode = Gs1ApplicationIdentifier::tryFrom(substr($barcode, $position, $codeLength));
 
-            $identifierCode = Gs1ApplicationIdentifier::tryFrom($candidate);
-
-            if ($identifierCode !== null && $this->identifierMap->hasIdentifierClass($identifierCode)) {
-                $identifierClass = $this->identifierMap->getIdentifierClass($identifierCode);
-
-                return new $identifierClass();
+            if ($identifierCode === null) {
+                continue;
             }
+
+            $identifierClass = $this->identifierMap->getIdentifierClass($identifierCode);
+
+            if ($identifierClass === null) {
+                continue;
+            }
+
+            $position += $codeLength;
+
+            return new $identifierClass();
         }
 
         return null;
     }
 
-    private function getIdentifierValue(ApplicationIdentifierInterface $identifier, string &$barcode): string
-    {
-        $content = '';
+    /**
+     * Reads the value starting at $position, advancing $position past it and past the delimiter that closed
+     * it, if any.
+     *
+     * A delimiter within the identifier's length closes the value and is consumed; one beyond that length is
+     * left where it is, because the identifier's own length has already been reached. An empty delimiter
+     * therefore matches immediately and yields an empty value.
+     */
+    private function getIdentifierValue(
+        ApplicationIdentifierInterface $identifier,
+        string $barcode,
+        int &$position,
+    ): string {
+        $remaining = strlen($barcode) - $position;
 
-        if ($identifier instanceof VariableLengthIdentifierInterface
-            && strlen($barcode) < $identifier->getMinLength()) {
+        $requiredLength = $identifier instanceof VariableLengthIdentifierInterface
+            ? $identifier->getMinLength()
+            : $identifier->getLength();
+
+        if ($remaining < $requiredLength) {
             throw NotEnoughCharactersException::notEnoughCharacters($identifier->getCode()->value);
         }
-        if (!$identifier instanceof VariableLengthIdentifierInterface
-            && strlen($barcode) < $identifier->getLength()) {
-            throw NotEnoughCharactersException::notEnoughCharacters($identifier->getCode()->value);
+
+        $maxLength = $identifier->getLength();
+        $delimiterPosition = strpos($barcode, $this->delimiter, $position);
+
+        if ($delimiterPosition !== false && $delimiterPosition - $position <= $maxLength) {
+            $value = substr($barcode, $position, $delimiterPosition - $position);
+
+            $position = $delimiterPosition + strlen($this->delimiter);
+
+            return $value;
         }
 
-        while (strlen($barcode) > 0) {
-            if (str_starts_with($barcode, $this->delimiter)) {
-                Str::shift($barcode, strlen($this->delimiter));
+        $valueLength = min($maxLength, $remaining);
 
-                return $content;
-            }
+        $value = substr($barcode, $position, $valueLength);
 
-            if (strlen($content) >= $identifier->getLength()) {
-                return $content;
-            }
+        $position += $valueLength;
 
-            $content .= Str::shift($barcode);
-        }
-
-        return $content;
+        return $value;
     }
 }
