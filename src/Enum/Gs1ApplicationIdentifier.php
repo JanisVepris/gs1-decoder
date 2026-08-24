@@ -118,4 +118,5 @@ enum Gs1ApplicationIdentifier: string
     case CountrySubdivisionOfOrigin = '427';
     case ShipToCompanyName = '4300';
     case ShipToContact = '4301';
+    case ShipToAddressLine1 = '4302';
 }
