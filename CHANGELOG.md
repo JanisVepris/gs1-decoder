@@ -15,6 +15,9 @@ Application identifier codes are no longer plain strings. Every code is now a ca
 
 - `Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier` — a string-backed enum holding all supported
   application identifier codes.
+- `Decoder::MAX_IDENTIFIER_CODE_LENGTH`, the number of characters the scan looks ahead when resolving an
+  identifier code. An identifier code longer than this could never be found, which
+  `DecoderTest::testTheLongestIdentifierCodeIsNotLongerThanTheScanLookahead` guards against.
 - Support for AI `426`, country covering full process chain, as `CountryCoveringFullProcessChain`
   (fixed length 3).
 - Support for AI `427`, country subdivision of origin code, as `CountrySubdivisionOfOrigin`
@@ -118,6 +121,15 @@ $decoded->getIdentifier(Gtin::CODE)->getValue();
 // after
 $decoded->getIdentifier(Gs1ApplicationIdentifier::Gtin)->getValue();
 ```
+
+- The decoder scans with an integer cursor over the barcode instead of repeatedly shifting characters off
+  the front of it, and resolves an identifier code by looking no further ahead than the longest code there
+  is. Decoding is roughly three times faster for a typical barcode and no longer slows down disproportionately
+  on long input; a barcode whose first characters are unreadable is rejected outright rather than after
+  walking the whole string. What decodes is unchanged.
+- `IdentifierMap` builds its default map once per process rather than once per instance, making
+  `new Decoder()` effectively free. A map is still copied into each instance, so mutating one instance's map
+  leaves every other instance untouched.
 
 ### Removed
 

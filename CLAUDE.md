@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Namespace is `Janisvepris\Gs1Decoder\` → `src/`, tests are `Janisvepris\Gs1Decoder\Test\` → `test/`. The entry point is `Decoder\Decoder`.
 
-AI codes are not strings anywhere in the public API: `Enum\Gs1ApplicationIdentifier` (`src/Enum/`) is a string-backed enum holding all 33 supported codes, and it is what `getCode()` returns and what `Barcode` and `IdentifierMap` take as parameters. Two consequences worth knowing before writing code against it:
+AI codes are not strings anywhere in the public API: `Enum\Gs1ApplicationIdentifier` (`src/Enum/`) is a string-backed enum holding all 226 supported codes, and it is what `getCode()` returns and what `Barcode` and `IdentifierMap` take as parameters. Two consequences worth knowing before writing code against it:
 
 - PHP arrays cannot be keyed by an enum instance, so the internal arrays in `Barcode` and `AbstractIdentifierMap` are keyed by `$case->value` while their methods take the case. `toArray()` also emits `->value`, keeping the serialized `code` a plain string.
 - `Gs1ApplicationIdentifier::Gtin` is fine as a property default, but `Gs1ApplicationIdentifier::Gtin->value` is **fatal on PHP 8.2** inside any constant expression (a `const`, or a property default) — fetching properties in const expressions is 8.3+. `->value` may only appear in method bodies, which is why `IdentifierMap`'s default array lives in the constructor body rather than in a `const`. The local CLI is newer than 8.2, so `composer stan` is the only thing that catches this.
@@ -40,12 +40,15 @@ PHPUnit is strict: `failOnRisky`, `failOnWarning`, `beStrictAboutOutputDuringTes
 
 ## Architecture
 
-Decoding is a single destructive left-to-right scan over the barcode string. `Decoder::decode()` (`src/Decoder/Decoder.php`) loops:
+Decoding is a single left-to-right scan over the barcode string. The string is never modified: `decode()` holds an integer `$position` and the two private helpers take it by reference and advance it, so nothing is copied per character. `Decoder::decode()` (`src/Decoder/Decoder.php`) loops:
 
-1. `findNextIdentifier()` shifts characters one at a time (via `Util\Str::shift()`, which mutates the string by reference) into a string candidate, resolves it with `Gs1ApplicationIdentifier::tryFrom()`, and returns a **new instance** of the first class the `IdentifierMap` matches. This means **the shortest matching prefix wins** — a 2-char code shadows every 3-char code starting with it. `310` is only reachable because neither `3` nor `31` is a case. `tryFrom()` is only a pre-filter: the map still decides, so removing a code from the map still stops it decoding.
+1. `findNextIdentifier()` tries the candidate at `$position` one character longer at a time, up to `Decoder::MAX_IDENTIFIER_CODE_LENGTH` (4, the longest code there is), resolves it with `Gs1ApplicationIdentifier::tryFrom()`, and returns a **new instance** of the first class the `IdentifierMap` matches. This means **the shortest matching prefix wins** — a 2-char code shadows every 3-char code starting with it. `310` is only reachable because neither `3` nor `31` is a case. `tryFrom()` is only a pre-filter: the map still decides, so removing a code from the map still stops it decoding — and lets a longer code behind it match instead.
+   Nothing matching within those 4 characters returns `null` and ends the scan. The candidate is never re-anchored, so **a single unreadable character strands the entire remainder of the barcode** — the scan cannot resynchronise, and only restarts cleanly after an identifier that did resolve. `DecoderScanBehaviourTest` pins this down; it is a quirk, not a goal, so change it deliberately if at all.
 2. For a `DecimalIdentifierInterface`, one extra character is consumed as the decimal position before the value.
-3. `getIdentifierValue()` consumes characters until it hits the delimiter (default `[FNC1]`, settable via `setDelimiter()`) or `getLength()` characters. For variable-length AIs `getLength()` returns `maxLength`, so an undelimited variable-length AI greedily eats up to `maxLength` characters and will swallow subsequent AIs.
+3. `getIdentifierValue()` takes the value up to the delimiter (default `[FNC1]`, settable via `setDelimiter()`) or `getLength()` characters, whichever comes first, found with a single `strpos()`. A delimiter at exactly `getLength()` is consumed; one past it is left in place, stranding what follows. For variable-length AIs `getLength()` returns `maxLength`, so an undelimited variable-length AI greedily eats up to `maxLength` characters and will swallow subsequent AIs. An **empty** delimiter matches at every position, so it yields an empty value for every AI and decodes nothing at all.
 4. Result is a `Barcode` (`src/Barcode/Barcode.php`) — a map keyed by AI code, so a repeated AI code overwrites the earlier one (last wins).
+
+`Util\Str::shift()` is what the scan used before and is no longer used anywhere in `src/`; it stays because it is public API.
 
 The decoder deliberately does not validate; it decodes what it can and returns partial results. `NotEnoughCharactersException` aborts the scan (`break`, keeping identifiers found so far); any other `Gs1DecoderException` (e.g. an unparseable date) skips that segment and continues. An empty decoded value drops the identifier. All exceptions extend `Exception\Gs1DecoderException` (a `RuntimeException`), and named constructors are the convention for creating them.
 
@@ -99,7 +102,7 @@ Because `getCode()` returns an enum case, a custom AI class can only carry a cod
 
 ### Identifier map
 
-`IdentifierMap\IdentifierMap` hard-codes the default `code => class` array in its constructor, keyed by `Gs1ApplicationIdentifier::X->value`; passing an array to the constructor replaces it entirely. `addIdentifierClass()` throws `DuplicateIdentifierCodeException` on an existing code, so overriding a shipped AI means `removeIdentifierClass()` first. The enum and this array are two hand-maintained lists — `IdentifierMapTest::testEveryEnumCaseIsInDefaultMap` is the guard against them drifting apart.
+`IdentifierMap\IdentifierMap` hard-codes the default `code => class` array in its constructor, keyed by `Gs1ApplicationIdentifier::X->value`; passing an array to the constructor replaces it entirely. The literal is assigned through a `private static ?array $defaultMap` memo, so it is built once per process and copied into each instance — keep it a by-value assignment, since taking a reference to the memo would let one instance's `addIdentifierClass()` corrupt the default for every later one. `addIdentifierClass()` throws `DuplicateIdentifierCodeException` on an existing code, so overriding a shipped AI means `removeIdentifierClass()` first. The enum and this array are two hand-maintained lists — `IdentifierMapTest::testEveryEnumCaseIsInDefaultMap` is the guard against them drifting apart.
 
 ### Docs generation
 
