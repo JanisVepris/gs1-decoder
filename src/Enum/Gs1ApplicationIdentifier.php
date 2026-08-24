@@ -211,4 +211,5 @@ enum Gs1ApplicationIdentifier: string
     case Iban = '8007';
     case OpticallyReadableSensorIndicator = '8009';
     case Cpid = '8010';
+    case CpidSerialNumber = '8011';
 }
