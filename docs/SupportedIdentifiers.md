@@ -40,6 +40,7 @@
 | 351 | Area, square feet |
 | 352 | Area, square yards |
 | 353 | Area, square inches, logistic |
+| 354 | Area, square feet, logistic |
 | 400 | Order number |
 | 402 | Global Shipment Identification Number (GSIN) |
 | 403 | Routing code (Route) |
