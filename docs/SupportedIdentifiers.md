@@ -16,6 +16,7 @@
 | 20 | Internal product variant |
 | 21 | Serial number |
 | 22 | Consumer product variant |
+| 30 | Variable count of items |
 | 235 | Third party controlled, serialised extension of GTIN (TPX) |
 | 240 | Additional product identification assigned by the manufacturer |
 | 241 | Customer part number |

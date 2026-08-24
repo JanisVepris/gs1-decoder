@@ -32,6 +32,7 @@ enum Gs1ApplicationIdentifier: string
     case Gdti = '253';
     case GlnExtensionComponent = '254';
     case Gcn = '255';
+    case VariableCountOfItems = '30';
 
     case NetWeightKg = '310';
     case LengthMetres = '311';
