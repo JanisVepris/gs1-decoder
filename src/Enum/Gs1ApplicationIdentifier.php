@@ -222,4 +222,5 @@ enum Gs1ApplicationIdentifier: string
     case DigitalSignature = '8030';
     case CouponCodeNorthAmerica = '8110';
     case CouponLoyaltyPoints = '8111';
+    case PositiveOfferFileCouponCodeNorthAmerica = '8112';
 }
