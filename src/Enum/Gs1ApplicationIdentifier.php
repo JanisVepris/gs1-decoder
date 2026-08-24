@@ -150,4 +150,5 @@ enum Gs1ApplicationIdentifier: string
     case MinimumTemperatureCelsius = '4333';
     case NatoStockNumber = '7001';
     case MeatCarcassesAndCutsClassification = '7002';
+    case ExpirationDateAndTime = '7003';
 }
