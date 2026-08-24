@@ -28,6 +28,7 @@
 | 322 | Length or first dimension, feet |
 | 323 | Length or first dimension, yards |
 | 324 | Width, diameter, or second dimension, inches |
+| 325 | Width, diameter, or second dimension, feet |
 | 330 | Logistics weight, kilograms |
 | 331 | Logistics length or first dimension, metres |
 | 332 | Logistics width, diameter, or second dimension, metres |

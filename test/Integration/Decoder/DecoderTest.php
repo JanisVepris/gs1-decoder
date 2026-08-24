@@ -329,6 +329,11 @@ class DecoderTest extends TestCase
                 'englishTitle' => 'Width, diameter, or second dimension, inches',
                 'expected' => 12.3,
             ],
+            'AI 325' => [
+                'code' => '325',
+                'englishTitle' => 'Width, diameter, or second dimension, feet',
+                'expected' => 12.3,
+            ],
             'AI 331' => [
                 'code' => '331',
                 'englishTitle' => 'Logistics length or first dimension, metres',
