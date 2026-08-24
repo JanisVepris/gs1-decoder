@@ -30,6 +30,7 @@
 | 324 | Width, diameter, or second dimension, inches |
 | 325 | Width, diameter, or second dimension, feet |
 | 326 | Width, diameter, or second dimension, yards |
+| 327 | Depth, thickness, height, or third dimension, inches |
 | 330 | Logistics weight, kilograms |
 | 331 | Logistics length or first dimension, metres |
 | 332 | Logistics width, diameter, or second dimension, metres |
