@@ -165,3 +165,4 @@
 | 710 | National Healthcare Reimbursement Number (NHRN) - Germany PZN |
 | 711 | National Healthcare Reimbursement Number (NHRN) - France CIP |
 | 712 | National Healthcare Reimbursement Number (NHRN) - Spain CN |
+| 713 | National Healthcare Reimbursement Number (NHRN) - Brazil DRN |

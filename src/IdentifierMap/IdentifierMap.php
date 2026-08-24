@@ -184,6 +184,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::NhrnGermanyPzn->value => ApplicationIdentifier\NhrnGermanyPzn::class,
             Gs1ApplicationIdentifier::NhrnFranceCip->value => ApplicationIdentifier\NhrnFranceCip::class,
             Gs1ApplicationIdentifier::NhrnSpainCn->value => ApplicationIdentifier\NhrnSpainCn::class,
+            Gs1ApplicationIdentifier::NhrnBrazilDrn->value => ApplicationIdentifier\NhrnBrazilDrn::class,
         ];
     }
 }

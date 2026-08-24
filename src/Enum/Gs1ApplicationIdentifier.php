@@ -175,4 +175,5 @@ enum Gs1ApplicationIdentifier: string
     case NhrnGermanyPzn = '710';
     case NhrnFranceCip = '711';
     case NhrnSpainCn = '712';
+    case NhrnBrazilDrn = '713';
 }
