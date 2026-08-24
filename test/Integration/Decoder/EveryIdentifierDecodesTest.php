@@ -1,0 +1,133 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Janisvepris\Gs1Decoder\Test\Integration\Decoder;
+
+use DateTime;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\ApplicationIdentifierInterface;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DateIdentifierInterface;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DecimalIdentifierInterface;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\VariableLengthIdentifierInterface;
+use Janisvepris\Gs1Decoder\Decoder\Decoder;
+use Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier;
+use Janisvepris\Gs1Decoder\IdentifierMap\IdentifierMap;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\TestCase;
+
+/**
+ * Every supported application identifier must decode on its own and consume exactly the characters it
+ * declares - no more, no less. A trailing sentinel identifier is appended to prove the exact consumption:
+ * if the identifier under test were to over- or under-consume, the sentinel would not decode.
+ *
+ * The provider is driven off the enum, so a newly added identifier is covered here automatically.
+ */
+class EveryIdentifierDecodesTest extends TestCase
+{
+    private const DECIMAL_POSITION = 1;
+    private const DATE_INPUT = '250827';
+    private const DATE_EXPECTED = '2025-08-27 23:59:59.999999';
+
+    #[DataProvider('dpTestIdentifierDecodes')]
+    public function testIdentifierDecodes(Gs1ApplicationIdentifier $identifierCode): void
+    {
+        $identifier = self::identifierFor($identifierCode);
+        [$payload, $expected] = self::payloadFor($identifier);
+
+        $sentinel = $identifierCode === Gs1ApplicationIdentifier::Gtin
+            ? Gs1ApplicationIdentifier::Sscc
+            : Gs1ApplicationIdentifier::Gtin;
+        $sentinelValue = str_repeat('4', self::identifierFor($sentinel)->getLength());
+
+        $input = $identifierCode->value.$payload.$sentinel->value.$sentinelValue;
+
+        $result = (new Decoder())->decode($input);
+
+        static::assertSame(
+            2,
+            $result->getIdentifierCount(),
+            sprintf(
+                'AI %s did not decode alongside the trailing AI %s from input "%s"',
+                $identifierCode->value,
+                $sentinel->value,
+                $input,
+            ),
+        );
+
+        $decoded = $result->getIdentifier($identifierCode);
+
+        static::assertNotNull($decoded);
+        static::assertSame($identifierCode, $decoded->getCode());
+        static::assertNotSame('', $decoded->getEnglishTitle());
+
+        if ($expected instanceof DateTime) {
+            static::assertEquals($expected, $decoded->getValue());
+        } else {
+            static::assertSame($expected, $decoded->getValue());
+        }
+
+        $trailing = $result->getIdentifier($sentinel);
+
+        static::assertNotNull($trailing);
+        static::assertSame($sentinelValue, $trailing->getValue());
+    }
+
+    /** @return array<string, array{identifierCode: Gs1ApplicationIdentifier}> */
+    public static function dpTestIdentifierDecodes(): array
+    {
+        $cases = [];
+
+        foreach (Gs1ApplicationIdentifier::cases() as $identifierCode) {
+            $cases['AI '.$identifierCode->value] = ['identifierCode' => $identifierCode];
+        }
+
+        return $cases;
+    }
+
+    private static function identifierFor(Gs1ApplicationIdentifier $identifierCode): ApplicationIdentifierInterface
+    {
+        $identifierClass = (new IdentifierMap())->getIdentifierClass($identifierCode);
+
+        static::assertNotNull(
+            $identifierClass,
+            sprintf('AI %s is not in the default identifier map', $identifierCode->value),
+        );
+
+        return new $identifierClass();
+    }
+
+    /**
+     * Builds the payload that follows the identifier code, together with the value it must decode to.
+     *
+     * @return array{0: string, 1: DateTime|float|string}
+     */
+    private static function payloadFor(ApplicationIdentifierInterface $identifier): array
+    {
+        if ($identifier instanceof DecimalIdentifierInterface) {
+            $digits = str_pad('123', $identifier->getLength(), '0', STR_PAD_LEFT);
+
+            return [
+                self::DECIMAL_POSITION.$digits,
+                123 / (10 ** self::DECIMAL_POSITION),
+            ];
+        }
+
+        if ($identifier instanceof DateIdentifierInterface) {
+            $expected = DateTime::createFromFormat('Y-m-d H:i:s.u', self::DATE_EXPECTED);
+
+            static::assertInstanceOf(DateTime::class, $expected);
+
+            return [self::DATE_INPUT, $expected];
+        }
+
+        if ($identifier instanceof VariableLengthIdentifierInterface) {
+            $value = str_repeat('7', $identifier->getMinLength());
+
+            return [$value.'[FNC1]', $value];
+        }
+
+        $value = str_repeat('5', $identifier->getLength());
+
+        return [$value, $value];
+    }
+}
