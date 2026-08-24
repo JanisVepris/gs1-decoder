@@ -10,6 +10,6 @@ use Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier;
 class Gsin extends SimpleIdentifier
 {
     protected Gs1ApplicationIdentifier $code = Gs1ApplicationIdentifier::Gsin;
-    protected int $length = 14;
+    protected int $length = 17;
     protected string $englishTitle = 'Global Shipment Identification Number (GSIN)';
 }

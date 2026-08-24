@@ -67,6 +67,9 @@ $decoded->getIdentifier(Gs1ApplicationIdentifier::Gtin)->getValue();
 
 ### Fixed
 
+- AI `402` (GSIN) was declared as 14 digits instead of the 17 the GS1 General Specifications require, so a
+  real GSIN was silently truncated and its last three digits were left to be mis-parsed as a further
+  identifier. Present since `1.0.0`.
 - README examples referenced a wrong namespace (`JanisVepris\GS1Decoder\Decoder`) and showed an
   `addIdentifierClass()` call against the default map that would throw `DuplicateIdentifierCodeException`.
 

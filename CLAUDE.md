@@ -76,8 +76,25 @@ Because `getCode()` returns an enum case, a custom AI class can only carry a cod
 2. Add the class to `src/ApplicationIdentifier/`, extending the fitting abstract, assigning that case to `$code`.
 3. Register it in `IdentifierMap`'s default map — nothing decodes until the code is both a case and in the map.
 4. Check the prefix-shadowing rule above against existing codes.
-5. Run `composer generate-ai-list` and commit the regenerated doc.
-6. Cover decoding in `test/Integration/Decoder/DecoderTest.php`; `test/Unit/` mirrors `src/` for per-class behavior.
+5. Add a row to `IdentifierShapeTest::expectedShapes()` — `testEveryIdentifierHasAnExpectedShape` fails
+   until the table and the enum agree.
+6. Run `composer generate-ai-list` and commit the regenerated doc.
+7. Decode coverage is automatic (see below); add a case to `test/Integration/Decoder/DecoderTest.php` only
+   for behavior specific to the new identifier.
+
+## Exhaustive identifier tests
+
+Two suites cover all identifiers at once, both driven off `Gs1ApplicationIdentifier::cases()`, so a new
+identifier is picked up without editing them:
+
+- `test/Integration/Decoder/EveryIdentifierDecodesTest.php` decodes each identifier on its own, with a
+  trailing sentinel identifier appended to prove it consumed exactly the characters it declares. It builds
+  its input *from each identifier's own declaration*, so it cannot detect a declaration that disagrees with
+  the GS1 spec — it catches missing map entries, unreachable codes and decoder regressions.
+- `test/Unit/ApplicationIdentifier/IdentifierShapeTest.php` closes that gap: `expectedShapes()` is a
+  hand-transcribed copy of the GS1 spec (kind, length or min/max per code), so a typo'd `$length` or a
+  wrong abstract shows up as a failure. This is the test that caught AI `402` being declared 14 digits
+  instead of 17.
 
 ## Style
 

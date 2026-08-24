@@ -1,0 +1,167 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Janisvepris\Gs1Decoder\Test\Unit\ApplicationIdentifier;
+
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\ApplicationIdentifierInterface;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DateIdentifierInterface;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\DecimalIdentifierInterface;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\VariableLengthIdentifierInterface;
+use Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier;
+use Janisvepris\Gs1Decoder\IdentifierMap\IdentifierMap;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\TestCase;
+
+/**
+ * Pins the declared shape of every supported application identifier against the GS1 General
+ * Specifications, transcribed independently of the identifier classes themselves.
+ *
+ * EveryIdentifierDecodesTest derives its input from each identifier's own declaration, so it cannot
+ * catch a declaration that disagrees with the specification - that is what this test is for.
+ */
+class IdentifierShapeTest extends TestCase
+{
+    public function testEveryIdentifierHasAnExpectedShape(): void
+    {
+        $expected = array_map('strval', array_keys(self::expectedShapes()));
+        $actual = array_map(static fn (Gs1ApplicationIdentifier $c) => $c->value, Gs1ApplicationIdentifier::cases());
+
+        sort($expected);
+        sort($actual);
+
+        static::assertSame($actual, $expected, 'Every enum case needs a shape expectation, and vice versa');
+    }
+
+    #[DataProvider('dpTestIdentifierShape')]
+    public function testIdentifierShape(string $code, string $kind, int $length, ?int $maxLength): void
+    {
+        $identifier = self::identifierFor($code);
+
+        static::assertSame($kind, self::kindOf($identifier), sprintf('AI %s has the wrong kind', $code));
+
+        if ($identifier instanceof VariableLengthIdentifierInterface) {
+            static::assertSame($length, $identifier->getMinLength(), sprintf('AI %s has the wrong min length', $code));
+            static::assertSame($maxLength, $identifier->getMaxLength(), sprintf('AI %s has the wrong max length', $code));
+
+            return;
+        }
+
+        static::assertNull($maxLength, sprintf('AI %s is not variable length', $code));
+        static::assertSame($length, $identifier->getLength(), sprintf('AI %s has the wrong length', $code));
+    }
+
+    /** @return array<string, array{code: string, kind: string, length: int, maxLength: null|int}> */
+    public static function dpTestIdentifierShape(): array
+    {
+        $cases = [];
+
+        foreach (self::expectedShapes() as $code => [$kind, $length, $maxLength]) {
+            $cases['AI '.$code] = [
+                'code' => (string) $code,
+                'kind' => $kind,
+                'length' => $length,
+                'maxLength' => $maxLength,
+            ];
+        }
+
+        return $cases;
+    }
+
+    /**
+     * GS1 General Specifications, transcribed by hand: code => [kind, length or min length, max length].
+     *
+     * @return array<int|string, array{0: string, 1: int, 2: null|int}>
+     */
+    private static function expectedShapes(): array
+    {
+        $shapes = [
+            // identification
+            '00' => ['simple', 18, null],
+            '01' => ['simple', 14, null],
+            '02' => ['simple', 14, null],
+            '03' => ['simple', 14, null],
+            '10' => ['variable', 1, 20],
+
+            // dates, all N6
+            '11' => ['date', 6, null],
+            '12' => ['date', 6, null],
+            '13' => ['date', 6, null],
+            '15' => ['date', 6, null],
+            '16' => ['date', 6, null],
+            '17' => ['date', 6, null],
+
+            // variants and serials
+            '20' => ['simple', 2, null],
+            '21' => ['variable', 1, 20],
+            '22' => ['variable', 1, 20],
+
+            // logistics and references
+            '400' => ['variable', 1, 30],
+            '402' => ['simple', 17, null],
+            '403' => ['variable', 1, 30],
+
+            // global location numbers, all N13
+            '410' => ['simple', 13, null],
+            '411' => ['simple', 13, null],
+            '412' => ['simple', 13, null],
+            '413' => ['simple', 13, null],
+            '414' => ['simple', 13, null],
+            '415' => ['simple', 13, null],
+            '416' => ['simple', 13, null],
+            '417' => ['simple', 13, null],
+
+            // countries
+            '422' => ['simple', 3, null],
+            '423' => ['variable', 3, 15],
+            '424' => ['simple', 3, null],
+            '425' => ['variable', 3, 15],
+            '426' => ['simple', 3, null],
+            '427' => ['variable', 1, 3],
+        ];
+
+        // every trade and logistics measure is N6 following the decimal point position
+        $measures = array_merge(
+            range(310, 316),
+            range(320, 329),
+            range(330, 337),
+            range(340, 349),
+            range(350, 357),
+            range(360, 369),
+        );
+
+        foreach ($measures as $code) {
+            $shapes[(string) $code] = ['decimal', 6, null];
+        }
+
+        return $shapes;
+    }
+
+    private static function kindOf(ApplicationIdentifierInterface $identifier): string
+    {
+        if ($identifier instanceof DecimalIdentifierInterface) {
+            return 'decimal';
+        }
+        if ($identifier instanceof DateIdentifierInterface) {
+            return 'date';
+        }
+        if ($identifier instanceof VariableLengthIdentifierInterface) {
+            return 'variable';
+        }
+
+        return 'simple';
+    }
+
+    private static function identifierFor(string $code): ApplicationIdentifierInterface
+    {
+        $identifierCode = Gs1ApplicationIdentifier::tryFrom($code);
+
+        static::assertNotNull($identifierCode, sprintf('AI %s is not a known application identifier', $code));
+
+        $identifierClass = (new IdentifierMap())->getIdentifierClass($identifierCode);
+
+        static::assertNotNull($identifierClass, sprintf('AI %s is not in the default identifier map', $code));
+
+        return new $identifierClass();
+    }
+}
