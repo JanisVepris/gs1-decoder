@@ -6,6 +6,7 @@ namespace Janisvepris\Gs1Decoder\Test\Integration\Decoder;
 
 use DateTime;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Abstract\DateIdentifier;
+use Janisvepris\Gs1Decoder\ApplicationIdentifier\Contract\CurrencyIdentifierInterface;
 use Janisvepris\Gs1Decoder\Decoder\Decoder;
 use Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -297,6 +298,58 @@ class DecoderTest extends TestCase
                 'count' => 2,
             ],
         ];
+    }
+
+    #[DataProvider('dpTestCurrencyAmountIdentifier')]
+    public function testCurrencyAmountIdentifier(string $input, string $currencyCode, float $expected): void
+    {
+        $subject = new Decoder();
+
+        $result = $subject->decode($input);
+
+        $identifier = $result->getIdentifier(Gs1ApplicationIdentifier::AmountPayableWithIsoCurrency);
+
+        static::assertNotNull($identifier);
+        static::assertInstanceOf(CurrencyIdentifierInterface::class, $identifier);
+        static::assertSame($currencyCode, $identifier->getCurrencyCode());
+        static::assertSame($expected, $identifier->getValue());
+    }
+
+    /** @return array<string, array{input: string, currencyCode: string, expected: float}> */
+    public static function dpTestCurrencyAmountIdentifier(): array
+    {
+        $amount = Gs1ApplicationIdentifier::AmountPayableWithIsoCurrency->value;
+
+        return [
+            'Euro with two decimals' => [
+                'input' => $amount.'2978123456[FNC1]',
+                'currencyCode' => '978',
+                'expected' => 1234.56,
+            ],
+            'US dollars without decimals' => [
+                'input' => $amount.'0840000199[FNC1]',
+                'currencyCode' => '840',
+                'expected' => 199.0,
+            ],
+            'Leading zero currency code is preserved' => [
+                'input' => $amount.'20365[FNC1]'.Gs1ApplicationIdentifier::Gtin->value.'98410843114508',
+                'currencyCode' => '036',
+                'expected' => 0.05,
+            ],
+        ];
+    }
+
+    public function testCurrencyAmountWithoutAnAmountIsIgnored(): void
+    {
+        $subject = new Decoder();
+
+        $input = Gs1ApplicationIdentifier::AmountPayableWithIsoCurrency->value.'0978[FNC1]'
+            .Gs1ApplicationIdentifier::Gtin->value.'98410843114508';
+
+        $result = $subject->decode($input);
+
+        static::assertFalse($result->hasIdentifier(Gs1ApplicationIdentifier::AmountPayableWithIsoCurrency));
+        static::assertTrue($result->hasIdentifier(Gs1ApplicationIdentifier::Gtin));
     }
 
     #[DataProvider('dpTestMeasureIdentifier')]
