@@ -23,8 +23,7 @@ Application identifier codes are no longer plain strings. Every code is now a ca
   volume in metric units (`331`-`337`) and imperial units (`341`-`349`); trade and logistic areas together
   with troy-ounce and ounce weights (`350`-`357`); and trade and logistic volumes (`360`-`369`). All are
   decimal identifiers, so the digit following the code is the decimal point position. Cases carrying a
-  `Logistic` prefix distinguish these from the trade measures in the `31nn`/`32nn` ranges, which remain
-  unsupported.
+  `Logistics` prefix distinguish these from their trade counterparts in the `31nn`/`32nn` ranges.
 
 ### Changed
 
@@ -34,6 +33,10 @@ Application identifier codes are no longer plain strings. Every code is now a ca
   `IdentifierMap::__construct()` is still keyed by the code string, now written as
   `Gs1ApplicationIdentifier::Gtin->value`.
 - **Breaking:** identifier classes declare their code as `protected Gs1ApplicationIdentifier $code`.
+- **Breaking:** every logistics measure identifier is prefixed with `Logistics`, in both the class/case
+  name and the English title. This renames AI `330` from `GrossWeightKg` to `LogisticsWeightKg` and AI `340`
+  from `GrossWeightPounds` to `LogisticsWeightPounds`, whose titles become "Logistics weight, kilograms"
+  and "Logistics weight, pounds".
 - **Breaking:** a custom identifier class can only carry a code the enum lists. The decoder resolves each
   candidate with `Gs1ApplicationIdentifier::tryFrom()` before consulting the map, so decoding an unlisted
   code now requires adding a case to the enum.

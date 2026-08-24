@@ -7,9 +7,9 @@ namespace Janisvepris\Gs1Decoder\ApplicationIdentifier;
 use Janisvepris\Gs1Decoder\ApplicationIdentifier\Abstract\DecimalIdentifier;
 use Janisvepris\Gs1Decoder\Enum\Gs1ApplicationIdentifier;
 
-class LogisticVolumeCubicYards extends DecimalIdentifier
+class LogisticsAreaSquareInches extends DecimalIdentifier
 {
-    protected Gs1ApplicationIdentifier $code = Gs1ApplicationIdentifier::LogisticVolumeCubicYards;
-    protected string $englishTitle = 'Logistic volume, cubic yards';
+    protected Gs1ApplicationIdentifier $code = Gs1ApplicationIdentifier::LogisticsAreaSquareInches;
+    protected string $englishTitle = 'Logistics area, square inches';
     protected int $length = 6;
 }

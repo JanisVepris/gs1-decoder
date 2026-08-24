@@ -19,42 +19,42 @@
 | 310 | Net weight, KG |
 | 311 | Length or first dimension, metres |
 | 320 | Net weight, Pounds |
-| 330 | Gross weight, KG |
-| 331 | Length or first dimension, metres, logistic |
-| 332 | Width, diameter, or second dimension, metres, logistic |
-| 333 | Depth, thickness, height, or third dimension, metres, logistic |
-| 334 | Area, square metres, logistic |
-| 335 | Logistic volume, litres |
-| 336 | Logistic volume, cubic metres |
-| 337 | Kilograms per square metre |
-| 340 | Gross weight, Pounds |
-| 341 | Length or first dimension, inches, logistic |
-| 342 | Length or first dimension, feet, logistic |
-| 343 | Length or first dimension, yards, logistic |
-| 344 | Width, diameter, or second dimension, inches, logistic |
-| 345 | Width, diameter, or second dimension, feet, logistic |
-| 346 | Width, diameter, or second dimension, yards, logistic |
-| 347 | Depth, thickness, height, or third dimension, inches, logistic |
-| 348 | Depth, thickness, height, or third dimension, feet, logistic |
-| 349 | Depth, thickness, height, or third dimension, yards, logistic |
+| 330 | Logistics weight, kilograms |
+| 331 | Logistics length or first dimension, metres |
+| 332 | Logistics width, diameter, or second dimension, metres |
+| 333 | Logistics depth, thickness, height, or third dimension, metres |
+| 334 | Logistics area, square metres |
+| 335 | Logistics volume, litres |
+| 336 | Logistics volume, cubic metres |
+| 337 | Logistics kilograms per square metre |
+| 340 | Logistics weight, pounds |
+| 341 | Logistics length or first dimension, inches |
+| 342 | Logistics length or first dimension, feet |
+| 343 | Logistics length or first dimension, yards |
+| 344 | Logistics width, diameter, or second dimension, inches |
+| 345 | Logistics width, diameter, or second dimension, feet |
+| 346 | Logistics width, diameter, or second dimension, yards |
+| 347 | Logistics depth, thickness, height, or third dimension, inches |
+| 348 | Logistics depth, thickness, height, or third dimension, feet |
+| 349 | Logistics depth, thickness, height, or third dimension, yards |
 | 350 | Area, square inches |
 | 351 | Area, square feet |
 | 352 | Area, square yards |
-| 353 | Area, square inches, logistic |
-| 354 | Area, square feet, logistic |
-| 355 | Area, square yards, logistic |
+| 353 | Logistics area, square inches |
+| 354 | Logistics area, square feet |
+| 355 | Logistics area, square yards |
 | 356 | Net weight, troy ounces |
 | 357 | Net weight (or volume), ounces |
 | 360 | Net volume, quarts |
 | 361 | Net volume, gallons U.S. |
-| 362 | Logistic volume, quarts |
-| 363 | Logistic volume, gallons U.S. |
+| 362 | Logistics volume, quarts |
+| 363 | Logistics volume, gallons U.S. |
 | 364 | Net volume, cubic inches |
 | 365 | Net volume, cubic feet |
 | 366 | Net volume, cubic yards |
-| 367 | Logistic volume, cubic inches |
-| 368 | Logistic volume, cubic feet |
-| 369 | Logistic volume, cubic yards |
+| 367 | Logistics volume, cubic inches |
+| 368 | Logistics volume, cubic feet |
+| 369 | Logistics volume, cubic yards |
 | 400 | Order number |
 | 402 | Global Shipment Identification Number (GSIN) |
 | 403 | Routing code (Route) |

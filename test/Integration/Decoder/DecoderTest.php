@@ -286,82 +286,82 @@ class DecoderTest extends TestCase
             ],
             'AI 331' => [
                 'code' => '331',
-                'englishTitle' => 'Length or first dimension, metres, logistic',
+                'englishTitle' => 'Logistics length or first dimension, metres',
                 'expected' => 12.3,
             ],
             'AI 332' => [
                 'code' => '332',
-                'englishTitle' => 'Width, diameter, or second dimension, metres, logistic',
+                'englishTitle' => 'Logistics width, diameter, or second dimension, metres',
                 'expected' => 12.3,
             ],
             'AI 333' => [
                 'code' => '333',
-                'englishTitle' => 'Depth, thickness, height, or third dimension, metres, logistic',
+                'englishTitle' => 'Logistics depth, thickness, height, or third dimension, metres',
                 'expected' => 12.3,
             ],
             'AI 334' => [
                 'code' => '334',
-                'englishTitle' => 'Area, square metres, logistic',
+                'englishTitle' => 'Logistics area, square metres',
                 'expected' => 12.3,
             ],
             'AI 335' => [
                 'code' => '335',
-                'englishTitle' => 'Logistic volume, litres',
+                'englishTitle' => 'Logistics volume, litres',
                 'expected' => 12.3,
             ],
             'AI 336' => [
                 'code' => '336',
-                'englishTitle' => 'Logistic volume, cubic metres',
+                'englishTitle' => 'Logistics volume, cubic metres',
                 'expected' => 12.3,
             ],
             'AI 337' => [
                 'code' => '337',
-                'englishTitle' => 'Kilograms per square metre',
+                'englishTitle' => 'Logistics kilograms per square metre',
                 'expected' => 12.3,
             ],
             'AI 341' => [
                 'code' => '341',
-                'englishTitle' => 'Length or first dimension, inches, logistic',
+                'englishTitle' => 'Logistics length or first dimension, inches',
                 'expected' => 12.3,
             ],
             'AI 342' => [
                 'code' => '342',
-                'englishTitle' => 'Length or first dimension, feet, logistic',
+                'englishTitle' => 'Logistics length or first dimension, feet',
                 'expected' => 12.3,
             ],
             'AI 343' => [
                 'code' => '343',
-                'englishTitle' => 'Length or first dimension, yards, logistic',
+                'englishTitle' => 'Logistics length or first dimension, yards',
                 'expected' => 12.3,
             ],
             'AI 344' => [
                 'code' => '344',
-                'englishTitle' => 'Width, diameter, or second dimension, inches, logistic',
+                'englishTitle' => 'Logistics width, diameter, or second dimension, inches',
                 'expected' => 12.3,
             ],
             'AI 345' => [
                 'code' => '345',
-                'englishTitle' => 'Width, diameter, or second dimension, feet, logistic',
+                'englishTitle' => 'Logistics width, diameter, or second dimension, feet',
                 'expected' => 12.3,
             ],
             'AI 346' => [
                 'code' => '346',
-                'englishTitle' => 'Width, diameter, or second dimension, yards, logistic',
+                'englishTitle' => 'Logistics width, diameter, or second dimension, yards',
                 'expected' => 12.3,
             ],
             'AI 347' => [
                 'code' => '347',
-                'englishTitle' => 'Depth, thickness, height, or third dimension, inches, logistic',
+                'englishTitle' => 'Logistics depth, thickness, height, or third dimension, inches',
                 'expected' => 12.3,
             ],
             'AI 348' => [
                 'code' => '348',
-                'englishTitle' => 'Depth, thickness, height, or third dimension, feet, logistic',
+                'englishTitle' => 'Logistics depth, thickness, height, or third dimension, feet',
                 'expected' => 12.3,
             ],
             'AI 349' => [
                 'code' => '349',
-                'englishTitle' => 'Depth, thickness, height, or third dimension, yards, logistic',
+                'englishTitle' => 'Logistics depth, thickness, height, or third dimension, yards',
                 'expected' => 12.3,
             ],
             'AI 350' => [
@@ -381,17 +381,17 @@ class DecoderTest extends TestCase
             ],
             'AI 353' => [
                 'code' => '353',
-                'englishTitle' => 'Area, square inches, logistic',
+                'englishTitle' => 'Logistics area, square inches',
                 'expected' => 12.3,
             ],
             'AI 354' => [
                 'code' => '354',
-                'englishTitle' => 'Area, square feet, logistic',
+                'englishTitle' => 'Logistics area, square feet',
                 'expected' => 12.3,
             ],
             'AI 355' => [
                 'code' => '355',
-                'englishTitle' => 'Area, square yards, logistic',
+                'englishTitle' => 'Logistics area, square yards',
                 'expected' => 12.3,
             ],
             'AI 356' => [
@@ -416,12 +416,12 @@ class DecoderTest extends TestCase
             ],
             'AI 362' => [
                 'code' => '362',
-                'englishTitle' => 'Logistic volume, quarts',
+                'englishTitle' => 'Logistics volume, quarts',
                 'expected' => 12.3,
             ],
             'AI 363' => [
                 'code' => '363',
-                'englishTitle' => 'Logistic volume, gallons U.S.',
+                'englishTitle' => 'Logistics volume, gallons U.S.',
                 'expected' => 12.3,
             ],
             'AI 364' => [
@@ -441,17 +441,17 @@ class DecoderTest extends TestCase
             ],
             'AI 367' => [
                 'code' => '367',
-                'englishTitle' => 'Logistic volume, cubic inches',
+                'englishTitle' => 'Logistics volume, cubic inches',
                 'expected' => 12.3,
             ],
             'AI 368' => [
                 'code' => '368',
-                'englishTitle' => 'Logistic volume, cubic feet',
+                'englishTitle' => 'Logistics volume, cubic feet',
                 'expected' => 12.3,
             ],
             'AI 369' => [
                 'code' => '369',
-                'englishTitle' => 'Logistic volume, cubic yards',
+                'englishTitle' => 'Logistics volume, cubic yards',
                 'expected' => 12.3,
             ],
         ];
