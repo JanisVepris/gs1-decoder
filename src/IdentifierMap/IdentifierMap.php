@@ -198,6 +198,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::FullName->value => ApplicationIdentifier\FullName::class,
             Gs1ApplicationIdentifier::PersonAddress->value => ApplicationIdentifier\PersonAddress::class,
             Gs1ApplicationIdentifier::BabyBirthSequenceIndicator->value => ApplicationIdentifier\BabyBirthSequenceIndicator::class,
+            Gs1ApplicationIdentifier::BabyOfFamilyName->value => ApplicationIdentifier\BabyOfFamilyName::class,
         ];
     }
 }

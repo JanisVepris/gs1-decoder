@@ -189,4 +189,5 @@ enum Gs1ApplicationIdentifier: string
     case FullName = '7256';
     case PersonAddress = '7257';
     case BabyBirthSequenceIndicator = '7258';
+    case BabyOfFamilyName = '7259';
 }
