@@ -184,4 +184,5 @@ enum Gs1ApplicationIdentifier: string
     case VersionControlNumber = '7242';
     case BiologicalSex = '7252';
     case FamilyName = '7253';
+    case GivenName = '7254';
 }
