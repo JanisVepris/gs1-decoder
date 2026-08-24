@@ -208,6 +208,7 @@ class IdentifierShapeTest extends TestCase
             '716' => ['variable', 1, 20],
             '7230' => ['certification-reference', 3, 30],
             '7231' => ['certification-reference', 3, 30],
+            '7232' => ['certification-reference', 3, 30],
             '7240' => ['variable', 1, 20],
             '7241' => ['simple', 2, null],
             '7242' => ['variable', 1, 25],
