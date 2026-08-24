@@ -21,6 +21,7 @@
 | 312 | Width, diameter, or second dimension, metres |
 | 313 | Depth, thickness, height, or third dimension, metres |
 | 314 | Area, square metres |
+| 315 | Net volume, litres |
 | 320 | Net weight, Pounds |
 | 330 | Logistics weight, kilograms |
 | 331 | Logistics length or first dimension, metres |
