@@ -24,6 +24,15 @@ Application identifier codes are no longer plain strings. Every code is now a ca
   with troy-ounce and ounce weights (`350`-`357`); and trade and logistic volumes (`360`-`369`). All are
   decimal identifiers, so the digit following the code is the decimal point position. Cases carrying a
   `Logistics` prefix distinguish these from their trade counterparts in the `31nn`/`32nn` ranges.
+- Support for the remaining 34 AIs, completing the GS1 application identifier set: `8001`-`8014`,
+  `8017`-`8020`, `8026`, `8030`, `8110`-`8112`, `8200` and `90`-`99`.
+- `Abstract\ItipIdentifier` and `Contract\ItipIdentifierInterface` for the individual trade item piece
+  AIs (`8006`, `8026`, `N14+N2+N2`). `getValue()` is the whole eighteen digit field; `getGtin()`,
+  `getPieceNumber()` and `getTotalPieces()` expose the parts, and `toArray()` gains keys for each.
+- `Abstract\AssetTypePrefixedIdentifier` for the GRAI (`8003`, `N14+X..16`). `getAssetType()` returns the
+  fourteen digit asset type and `getValue()` the serial, which is an empty string when absent.
+- `Abstract\ProductionDateTimeIdentifier` and `Contract\ProductionDateTimeIdentifierInterface` for the
+  production date and time (`8008`, `N8+N..4`): `YYMMDDHH` with optional minutes and then seconds.
 - Support for all 56 AIs beginning with `7`: `7001`-`7011` (NSN, meat cut classification, expiration
   date and time, active potency, catch area, first freeze date, harvest date, aquatic species, fishing
   gear type, production method, test by date), `7020`-`7023` (refurbishment lot, functional status,
@@ -86,6 +95,11 @@ Application identifier codes are no longer plain strings. Every code is now a ca
   `IdentifierMap::__construct()` is still keyed by the code string, now written as
   `Gs1ApplicationIdentifier::Gtin->value`.
 - **Breaking:** identifier classes declare their code as `protected Gs1ApplicationIdentifier $code`.
+- **Breaking:** the prefix splitting shared by AIs 421, 7030-7039, 7230-7239 and 8003 moved into
+  `Abstract\PrefixedIdentifier`, and the per-shape `CountryPrefixedIdentifierException` and
+  `CertificationReferenceIdentifierException` were replaced by a single `PrefixedIdentifierException`.
+  The domain accessors (`getCountryCode()`, `getSchemeId()`, `getAssetType()`) and the `toArray()` keys
+  are unchanged.
 - **Breaking:** every logistics measure identifier is prefixed with `Logistics`, in both the class/case
   name and the English title. This renames AI `330` from `GrossWeightKg` to `LogisticsWeightKg` and AI `340`
   from `GrossWeightPounds` to `LogisticsWeightPounds`, whose titles become "Logistics weight, kilograms"

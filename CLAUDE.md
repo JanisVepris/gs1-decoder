@@ -71,9 +71,15 @@ Concrete AIs in `src/ApplicationIdentifier/` are thin declarations — a `$code`
   `BaseIdentifier`, not `VariableLengthIdentifier`, because a subclass cannot narrow that class's
   `string $value` to `float`.
 
-- `CertificationReferenceIdentifier` — `X2+X..28` (`7230`-`7239`): a 2-char scheme prefix plus reference.
-  `getSchemeId()` / `getValue()`. Duplicates the prefix-splitting of `CountryPrefixedIdentifier`; if a third
-  prefixed shape appears, extract a shared base rather than copying again.
+- `PrefixedIdentifier` — the shared base for every "prefix plus value" shape: declare `$prefixLength`, name
+  the prefix in your own terms, and add it to `toArray()` under a **literal** key (a dynamic key makes the
+  documented array shape unprovable at level 9). `$requiresValueAfterPrefix = false` allows an empty
+  remainder, which only `8003` needs. `CountryPrefixedIdentifier` (3), `CertificationReferenceIdentifier`
+  (2) and `AssetTypePrefixedIdentifier` (14) are its subclasses.
+- `ItipIdentifier` — `N14+N2+N2` (`8006`/`8026`): `getValue()` is the whole 18-digit field, with
+  `getGtin()` / `getPieceNumber()` / `getTotalPieces()` alongside.
+- `ProductionDateTimeIdentifier` — `N8+N..4` (`8008`): only 8, 10 and 12 are valid lengths, since minutes
+  and seconds arrive in pairs.
 - `LongDateIdentifier` — four-digit-year dates (`7250`/`7251`). Subclasses declare `$dateFormat` (`!Ymd`,
   `!YmdHi`) and `$length`.
 - `OptionalTimeDateIdentifier` — `N6..10` (`7011`): bare date runs to end-of-day, date+time kept as given,
