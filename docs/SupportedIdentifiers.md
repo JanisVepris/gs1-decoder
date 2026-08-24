@@ -128,3 +128,4 @@
 | 4319 | Return to telephone number |
 | 4320 | Service code description |
 | 4321 | Dangerous goods flag |
+| 4322 | Authority to leave flag |
