@@ -155,4 +155,34 @@ class IdentifierMapTest extends TestCase
         $subject->addIdentifierClass(Gs1ApplicationIdentifier::Gtin, Gtin::class);
         $subject->addIdentifierClass(Gs1ApplicationIdentifier::Gtin, ProductionDate::class);
     }
+
+    public function testMutatingOneDefaultMapDoesNotAffectAnother(): void
+    {
+        $first = new IdentifierMap();
+        $originalCount = $first->getElementCount();
+
+        $first->removeIdentifierClass(Gs1ApplicationIdentifier::Gtin);
+        $first->addIdentifierClass(Gs1ApplicationIdentifier::Gtin, ProductionDate::class);
+
+        $second = new IdentifierMap();
+
+        static::assertSame($originalCount, $second->getElementCount());
+        static::assertSame(Gtin::class, $second->getIdentifierClass(Gs1ApplicationIdentifier::Gtin));
+        static::assertSame(ProductionDate::class, $first->getIdentifierClass(Gs1ApplicationIdentifier::Gtin));
+    }
+
+    public function testADefaultMapBuiltAfterAnotherWasMutatedIsStillComplete(): void
+    {
+        $mutated = new IdentifierMap();
+        $mutated->removeIdentifierClass(Gs1ApplicationIdentifier::Sscc);
+
+        $fresh = new IdentifierMap();
+
+        foreach (Gs1ApplicationIdentifier::cases() as $case) {
+            static::assertTrue(
+                $fresh->hasIdentifierClass($case),
+                sprintf('Identifier code "%s" is missing from a freshly constructed default map', $case->value),
+            );
+        }
+    }
 }
