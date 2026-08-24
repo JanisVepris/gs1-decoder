@@ -156,3 +156,4 @@
 | 7032 | Approval number of processor with ISO country code (2) |
 | 7033 | Approval number of processor with ISO country code (3) |
 | 7034 | Approval number of processor with ISO country code (4) |
+| 7035 | Approval number of processor with ISO country code (5) |
