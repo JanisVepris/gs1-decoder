@@ -169,6 +169,7 @@
 | 714 | National Healthcare Reimbursement Number (NHRN) - Portugal AIM |
 | 715 | National Healthcare Reimbursement Number (NHRN) - United States NDC |
 | 716 | National Healthcare Reimbursement Number (NHRN) - Italy AIC |
+| 7230 | Certification reference (0) |
 | 7240 | Protocol ID |
 | 7241 | AIDC media type |
 | 7242 | Version Control Number (VCN) |

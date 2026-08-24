@@ -179,6 +179,7 @@ enum Gs1ApplicationIdentifier: string
     case NhrnPortugalAim = '714';
     case NhrnUnitedStatesNdc = '715';
     case NhrnItalyAic = '716';
+    case CertificationReference0 = '7230';
     case ProtocolId = '7240';
     case AidcMediaType = '7241';
     case VersionControlNumber = '7242';
