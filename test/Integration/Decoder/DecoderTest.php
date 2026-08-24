@@ -359,6 +359,11 @@ class DecoderTest extends TestCase
                 'englishTitle' => 'Depth, thickness, height, or third dimension, yards, logistic',
                 'expected' => 12.3,
             ],
+            'AI 350' => [
+                'code' => '350',
+                'englishTitle' => 'Area, square inches',
+                'expected' => 12.3,
+            ],
         ];
     }
 }
