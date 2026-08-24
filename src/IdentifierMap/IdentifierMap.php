@@ -58,6 +58,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::LogisticAreaSquareInches->value => ApplicationIdentifier\LogisticAreaSquareInches::class,
             Gs1ApplicationIdentifier::LogisticAreaSquareFeet->value => ApplicationIdentifier\LogisticAreaSquareFeet::class,
             Gs1ApplicationIdentifier::LogisticAreaSquareYards->value => ApplicationIdentifier\LogisticAreaSquareYards::class,
+            Gs1ApplicationIdentifier::NetWeightTroyOunces->value => ApplicationIdentifier\NetWeightTroyOunces::class,
 
             Gs1ApplicationIdentifier::OrderNumber->value => ApplicationIdentifier\OrderNumber::class,
             Gs1ApplicationIdentifier::Gsin->value => ApplicationIdentifier\Gsin::class,
