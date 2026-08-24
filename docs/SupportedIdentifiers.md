@@ -160,3 +160,4 @@
 | 7036 | Approval number of processor with ISO country code (6) |
 | 7037 | Approval number of processor with ISO country code (7) |
 | 7038 | Approval number of processor with ISO country code (8) |
+| 7039 | Approval number of processor with ISO country code (9) |
