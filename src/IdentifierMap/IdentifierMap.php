@@ -168,6 +168,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::ProductionMethod->value => ApplicationIdentifier\ProductionMethod::class,
             Gs1ApplicationIdentifier::RefurbishmentLotId->value => ApplicationIdentifier\RefurbishmentLotId::class,
             Gs1ApplicationIdentifier::FunctionalStatus->value => ApplicationIdentifier\FunctionalStatus::class,
+            Gs1ApplicationIdentifier::RevisionStatus->value => ApplicationIdentifier\RevisionStatus::class,
         ];
     }
 }

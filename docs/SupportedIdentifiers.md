@@ -149,3 +149,4 @@
 | 7010 | Production method |
 | 7020 | Refurbishment lot ID |
 | 7021 | Functional status |
+| 7022 | Revision status |
