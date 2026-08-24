@@ -304,6 +304,11 @@ class DecoderTest extends TestCase
                 'englishTitle' => 'Net volume, litres',
                 'expected' => 12.3,
             ],
+            'AI 316' => [
+                'code' => '316',
+                'englishTitle' => 'Net volume, cubic metres',
+                'expected' => 12.3,
+            ],
             'AI 331' => [
                 'code' => '331',
                 'englishTitle' => 'Logistics length or first dimension, metres',
