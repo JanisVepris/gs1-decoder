@@ -81,6 +81,7 @@
 | 368 | Logistics volume, cubic feet |
 | 369 | Logistics volume, cubic yards |
 | 37 | Count of trade items or trade item pieces contained in a logistic unit |
+| 390 | Applicable amount payable or coupon value, local currency |
 | 400 | Order number |
 | 402 | Global Shipment Identification Number (GSIN) |
 | 403 | Routing code (Route) |
