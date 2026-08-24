@@ -134,4 +134,5 @@ enum Gs1ApplicationIdentifier: string
     case ReturnToLocality = '4315';
     case ReturnToRegion = '4316';
     case ReturnToCountryCode = '4317';
+    case ReturnToPostalCode = '4318';
 }
