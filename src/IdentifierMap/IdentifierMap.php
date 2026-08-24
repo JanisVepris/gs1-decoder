@@ -219,6 +219,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::PricePerUnitOfMeasure->value => ApplicationIdentifier\PricePerUnitOfMeasure::class,
             Gs1ApplicationIdentifier::Iban->value => ApplicationIdentifier\Iban::class,
             Gs1ApplicationIdentifier::OpticallyReadableSensorIndicator->value => ApplicationIdentifier\OpticallyReadableSensorIndicator::class,
+            Gs1ApplicationIdentifier::Cpid->value => ApplicationIdentifier\Cpid::class,
         ];
     }
 }

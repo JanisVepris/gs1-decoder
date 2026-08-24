@@ -200,3 +200,4 @@
 | 8005 | Price per unit of measure |
 | 8007 | International Bank Account Number (IBAN) |
 | 8009 | Optically readable sensor indicator |
+| 8010 | Component / Part Identifier (CPID) |
