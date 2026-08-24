@@ -84,6 +84,7 @@
 | 390 | Applicable amount payable or coupon value, local currency |
 | 391 | Applicable amount payable with ISO currency code |
 | 392 | Applicable amount payable, single monetary area |
+| 393 | Applicable amount payable with ISO currency code, single monetary area |
 | 394 | Percentage discount of a coupon |
 | 395 | Amount payable per unit of measure, single monetary area |
 | 400 | Order number |
