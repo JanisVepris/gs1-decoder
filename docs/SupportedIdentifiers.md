@@ -37,6 +37,7 @@
 | 348 | Depth, thickness, height, or third dimension, feet, logistic |
 | 349 | Depth, thickness, height, or third dimension, yards, logistic |
 | 350 | Area, square inches |
+| 351 | Area, square feet |
 | 400 | Order number |
 | 402 | Global Shipment Identification Number (GSIN) |
 | 403 | Routing code (Route) |
