@@ -24,6 +24,11 @@ Application identifier codes are no longer plain strings. Every code is now a ca
   with troy-ounce and ounce weights (`350`-`357`); and trade and logistic volumes (`360`-`369`). All are
   decimal identifiers, so the digit following the code is the decimal point position. Cases carrying a
   `Logistics` prefix distinguish these from their trade counterparts in the `31nn`/`32nn` ranges.
+- Support for the 10 remaining AIs beginning with `2`, all variable length: `235` third party controlled
+  serialised GTIN extension (TPX), `240` additional product identification, `241` customer part number,
+  `242` Made-to-Order variation number, `243` packaging component number, `250` secondary serial number,
+  `251` reference to source entity, `253` GDTI, `254` GLN extension component and `255` GCN. Together with
+  the existing `20`, `21` and `22`, the `2nn` range is now complete.
 - Support for 15 trade measure AIs in the `31nn`/`32nn` ranges: length, width, depth, area and net volume
   in metric units (`311`-`316`), and length, width and depth in imperial units (`321`-`329`). These are the
   trade counterparts of the logistics measures above and carry no prefix, so `311` is
