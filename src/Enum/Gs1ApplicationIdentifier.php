@@ -151,4 +151,5 @@ enum Gs1ApplicationIdentifier: string
     case NatoStockNumber = '7001';
     case MeatCarcassesAndCutsClassification = '7002';
     case ExpirationDateAndTime = '7003';
+    case ActivePotency = '7004';
 }

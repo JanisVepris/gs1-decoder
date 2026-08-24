@@ -160,6 +160,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::NatoStockNumber->value => ApplicationIdentifier\NatoStockNumber::class,
             Gs1ApplicationIdentifier::MeatCarcassesAndCutsClassification->value => ApplicationIdentifier\MeatCarcassesAndCutsClassification::class,
             Gs1ApplicationIdentifier::ExpirationDateAndTime->value => ApplicationIdentifier\ExpirationDateAndTime::class,
+            Gs1ApplicationIdentifier::ActivePotency->value => ApplicationIdentifier\ActivePotency::class,
         ];
     }
 }

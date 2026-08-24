@@ -141,3 +141,4 @@
 | 7001 | NATO Stock Number (NSN) |
 | 7002 | UN/ECE meat carcasses and cuts classification |
 | 7003 | Expiration date and time |
+| 7004 | Active potency |
