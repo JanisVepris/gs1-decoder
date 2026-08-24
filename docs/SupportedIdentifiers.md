@@ -144,3 +144,4 @@
 | 7004 | Active potency |
 | 7005 | Catch area |
 | 7006 | First freeze date |
+| 7008 | Species for fishery purposes |

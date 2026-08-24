@@ -154,4 +154,5 @@ enum Gs1ApplicationIdentifier: string
     case ActivePotency = '7004';
     case CatchArea = '7005';
     case FirstFreezeDate = '7006';
+    case AquaticSpecies = '7008';
 }
