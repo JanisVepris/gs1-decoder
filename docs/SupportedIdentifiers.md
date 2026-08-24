@@ -199,6 +199,7 @@
 | 8003 | Global Returnable Asset Identifier (GRAI) |
 | 8004 | Global Individual Asset Identifier (GIAI) |
 | 8005 | Price per unit of measure |
+| 8006 | Identification of an individual trade item piece (ITIP) |
 | 8007 | International Bank Account Number (IBAN) |
 | 8009 | Optically readable sensor indicator |
 | 8010 | Component / Part Identifier (CPID) |

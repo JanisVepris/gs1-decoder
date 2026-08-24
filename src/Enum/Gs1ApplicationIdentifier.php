@@ -209,6 +209,7 @@ enum Gs1ApplicationIdentifier: string
     case Grai = '8003';
     case Giai = '8004';
     case PricePerUnitOfMeasure = '8005';
+    case Itip = '8006';
     case Iban = '8007';
     case OpticallyReadableSensorIndicator = '8009';
     case Cpid = '8010';
