@@ -198,3 +198,4 @@
 | 8002 | Cellular mobile telephone identifier |
 | 8004 | Global Individual Asset Identifier (GIAI) |
 | 8005 | Price per unit of measure |
+| 8007 | International Bank Account Number (IBAN) |

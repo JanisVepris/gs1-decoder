@@ -208,4 +208,5 @@ enum Gs1ApplicationIdentifier: string
     case CellularMobileTelephoneIdentifier = '8002';
     case Giai = '8004';
     case PricePerUnitOfMeasure = '8005';
+    case Iban = '8007';
 }

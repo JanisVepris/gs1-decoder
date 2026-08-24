@@ -217,6 +217,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::CellularMobileTelephoneIdentifier->value => ApplicationIdentifier\CellularMobileTelephoneIdentifier::class,
             Gs1ApplicationIdentifier::Giai->value => ApplicationIdentifier\Giai::class,
             Gs1ApplicationIdentifier::PricePerUnitOfMeasure->value => ApplicationIdentifier\PricePerUnitOfMeasure::class,
+            Gs1ApplicationIdentifier::Iban->value => ApplicationIdentifier\Iban::class,
         ];
     }
 }
