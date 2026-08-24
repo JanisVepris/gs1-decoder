@@ -129,3 +129,4 @@
 | 4320 | Service code description |
 | 4321 | Dangerous goods flag |
 | 4322 | Authority to leave flag |
+| 4323 | Signature required flag |

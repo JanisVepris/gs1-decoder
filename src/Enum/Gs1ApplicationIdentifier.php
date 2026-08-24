@@ -139,4 +139,5 @@ enum Gs1ApplicationIdentifier: string
     case ServiceCodeDescription = '4320';
     case DangerousGoodsFlag = '4321';
     case AuthorityToLeaveFlag = '4322';
+    case SignatureRequiredFlag = '4323';
 }
