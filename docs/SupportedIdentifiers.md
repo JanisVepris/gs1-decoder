@@ -204,3 +204,4 @@
 | 8011 | Component / Part Identifier serial number |
 | 8012 | Software version |
 | 8013 | Global Model Number (GMN) |
+| 8014 | Highly Individualised Device Registration Identifier (MUDI) |
