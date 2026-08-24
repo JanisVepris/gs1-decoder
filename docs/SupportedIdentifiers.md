@@ -137,3 +137,4 @@
 | 4330 | Maximum temperature in Fahrenheit |
 | 4331 | Maximum temperature in Celsius |
 | 4332 | Minimum temperature in Fahrenheit |
+| 4333 | Minimum temperature in Celsius |

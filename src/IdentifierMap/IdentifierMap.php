@@ -156,6 +156,7 @@ final class IdentifierMap extends AbstractIdentifierMap
             Gs1ApplicationIdentifier::MaximumTemperatureFahrenheit->value => ApplicationIdentifier\MaximumTemperatureFahrenheit::class,
             Gs1ApplicationIdentifier::MaximumTemperatureCelsius->value => ApplicationIdentifier\MaximumTemperatureCelsius::class,
             Gs1ApplicationIdentifier::MinimumTemperatureFahrenheit->value => ApplicationIdentifier\MinimumTemperatureFahrenheit::class,
+            Gs1ApplicationIdentifier::MinimumTemperatureCelsius->value => ApplicationIdentifier\MinimumTemperatureCelsius::class,
         ];
     }
 }
