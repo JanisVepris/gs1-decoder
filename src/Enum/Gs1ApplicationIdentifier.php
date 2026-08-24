@@ -128,4 +128,5 @@ enum Gs1ApplicationIdentifier: string
     case ShipToGeoLocation = '4309';
     case ReturnToCompanyName = '4310';
     case ReturnToContact = '4311';
+    case ReturnToAddressLine1 = '4312';
 }
